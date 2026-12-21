@@ -16,3 +16,4 @@ tools/
 proof/*.mp4
 *.log
 app/.claude/
+x/
