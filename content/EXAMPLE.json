@@ -1,0 +1,176 @@
+{
+  "track": { "id": "office", "name": "Office work", "blurb": "Emails, slides and reports that land the first time." },
+  "missions": [
+    {
+      "id": "office-01",
+      "level": 1,
+      "mode": "mission",
+      "title": "The 4 pm sales update",
+      "situation": "Your manager wants a 5-slide update on last month's sales by 4 pm. You have the numbers in a sheet.",
+      "resultKind": "slides",
+      "focus": ["reader", "output"],
+      "extraSkills": [],
+      "weakBrief": "Make a presentation about last month's sales.",
+      "weakResult": {
+        "kind": "slides",
+        "title": "Sales Overview",
+        "slides": [
+          { "title": "Introduction", "bullets": ["Overview of sales performance", "Purpose of this presentation"] },
+          { "title": "Sales Performance", "bullets": ["Total sales: [insert figure]", "Comparison with previous period"] },
+          { "title": "Key Trends", "bullets": ["Trend 1", "Trend 2", "Trend 3"] },
+          { "title": "Challenges", "bullets": ["Market conditions", "Competition"] },
+          { "title": "Conclusion", "bullets": ["Summary", "Thank you"] }
+        ]
+      },
+      "weakScores": [
+        { "skill": "goal", "score": 2, "reason": "The AI knows the thing and the subject, but not what it is for.", "quote": "Make a presentation about last month's sales" },
+        { "skill": "context", "score": 0, "reason": "No numbers, so the AI left blanks.", "quote": "not said" },
+        { "skill": "reader", "score": 0, "reason": "The AI does not know who will read this.", "quote": "not said" },
+        { "skill": "output", "score": 1, "reason": "You named the form, not how many slides or what goes on them.", "quote": "a presentation" },
+        { "skill": "limits", "score": 0, "reason": "No deadline, tone or things to leave out.", "quote": "not said" },
+        { "skill": "example", "score": 0, "reason": "No sample of what good looks like.", "quote": "not said" },
+        { "skill": "done", "score": 0, "reason": "You did not say how you will judge it.", "quote": "not said" },
+        { "skill": "order", "score": 1, "reason": "Too little said to have an order yet.", "quote": "" }
+      ],
+      "modelBrief": "I need a five slide update on last month's sales for my manager, so she can set next month's targets. We sold 420 units, up 12 percent on September, but the north region fell by 8 percent. She is busy and only cares about the total, the trend and the one problem. Slide one is the headline number, then the trend, the regions, the problem and next steps. Keep it plain, no jargon, and no more than three bullets a slide, like our weekly update. It is right if she can read it in two minutes.",
+      "strongResult": {
+        "kind": "slides",
+        "title": "October sales: 420 units, up 12%",
+        "slides": [
+          { "title": "420 units sold, up 12% on September", "bullets": ["Best month this quarter", "One problem: North is down 8%"] },
+          { "title": "The trend is up", "bullets": ["September: 375 units", "October: 420 units", "Three months of growth"] },
+          { "title": "Regions", "bullets": ["South, East and West all grew", "North fell 8%"] },
+          { "title": "The North problem", "bullets": ["The only region that fell", "Needs a closer look before targets are set"] },
+          { "title": "Next steps", "bullets": ["Agree November targets", "Review North this week"] }
+        ]
+      },
+      "strongScores": [
+        { "skill": "goal", "score": 3, "reason": "You said what you want and what it is for.", "quote": "so she can set next month's targets" },
+        { "skill": "context", "score": 3, "reason": "Real numbers, so the AI has nothing to make up.", "quote": "We sold 420 units, up 12 percent on September" },
+        { "skill": "reader", "score": 3, "reason": "You named the reader and what she cares about.", "quote": "She is busy and only cares about the total, the trend and the one problem" },
+        { "skill": "output", "score": 3, "reason": "The count and the order of the slides are clear.", "quote": "Slide one is the headline number, then the trend, the regions, the problem and next steps" },
+        { "skill": "limits", "score": 3, "reason": "Clear limits, with what to leave out.", "quote": "no jargon, and no more than three bullets a slide" },
+        { "skill": "example", "score": 2, "reason": "You pointed to a sample to follow.", "quote": "like our weekly update" },
+        { "skill": "done", "score": 3, "reason": "A check anyone could test.", "quote": "It is right if she can read it in two minutes" },
+        { "skill": "order", "score": 3, "reason": "One clear line from goal to done check.", "quote": "" }
+      ],
+      "takeaway": "Name the reader and the AI knows what to leave out."
+    },
+    {
+      "id": "office-02",
+      "level": 1,
+      "mode": "fix",
+      "title": "The leaking tap",
+      "situation": "Your landlord has not fixed a leaking tap for three weeks. A friend wrote this brief for an AI. Say a better one.",
+      "resultKind": "email",
+      "focus": ["context", "limits"],
+      "extraSkills": [],
+      "given": "Write an email to my landlord about the tap.",
+      "weakBrief": "Write an email to my landlord about the tap.",
+      "weakResult": {
+        "kind": "email",
+        "subject": "Regarding the tap",
+        "body": "Dear Landlord,\n\nI hope this email finds you well. I am writing to you about the tap in my home. There is an issue with it and I would appreciate it if you could look into the matter at your earliest convenience.\n\nThank you for your time.\n\nBest regards,\n[Your name]"
+      },
+      "weakScores": [
+        { "skill": "goal", "score": 2, "reason": "The AI knows it is an email about a tap, not what you want done.", "quote": "Write an email to my landlord about the tap" },
+        { "skill": "context", "score": 0, "reason": "The AI does not know what happened or for how long.", "quote": "not said" },
+        { "skill": "reader", "score": 2, "reason": "You named the reader.", "quote": "to my landlord" },
+        { "skill": "output", "score": 1, "reason": "You named the form, not the length.", "quote": "an email" },
+        { "skill": "limits", "score": 0, "reason": "No tone, so the AI chose a stiff one.", "quote": "not said" },
+        { "skill": "example", "score": 0, "reason": "No sample of what good looks like.", "quote": "not said" },
+        { "skill": "done", "score": 0, "reason": "You did not say what reply you need.", "quote": "not said" },
+        { "skill": "order", "score": 1, "reason": "Too little said to have an order yet.", "quote": "" }
+      ],
+      "modelBrief": "Please write an email to my landlord, Mr Rao, asking him to fix the leaking kitchen tap this week. I told him about it three weeks ago, on the 2nd, and nothing has happened, and it now drips all day. He is friendly but slow, so keep the tone polite and firm, with no threats. Keep it under 120 words, with a clear subject line, and ask him for a date. It is right if he can reply with a day and a time.",
+      "strongResult": {
+        "kind": "email",
+        "subject": "Leaking kitchen tap: can you fix it this week?",
+        "body": "Dear Mr Rao,\n\nI first told you about the leaking kitchen tap on the 2nd, three weeks ago. It has not been fixed yet and it now drips all day.\n\nCould you please arrange the repair this week? I am at home most evenings after 6 pm.\n\nPlease reply with a day and a time that suits you.\n\nThank you,\n[Your name]"
+      },
+      "strongScores": [
+        { "skill": "goal", "score": 3, "reason": "You said exactly what you want him to do.", "quote": "asking him to fix the leaking kitchen tap this week" },
+        { "skill": "context", "score": 3, "reason": "The date and the delay are both there.", "quote": "I told him about it three weeks ago, on the 2nd, and nothing has happened" },
+        { "skill": "reader", "score": 3, "reason": "You said what he is like, so the tone fits him.", "quote": "He is friendly but slow" },
+        { "skill": "output", "score": 3, "reason": "Form, length and shape are clear.", "quote": "under 120 words, with a clear subject line" },
+        { "skill": "limits", "score": 3, "reason": "A clear tone and one thing to leave out.", "quote": "keep the tone polite and firm, with no threats" },
+        { "skill": "example", "score": 0, "reason": "No sample given; fine for a short email.", "quote": "not said" },
+        { "skill": "done", "score": 3, "reason": "A check anyone could test.", "quote": "It is right if he can reply with a day and a time" },
+        { "skill": "order", "score": 3, "reason": "One clear line from goal to done check.", "quote": "" }
+      ],
+      "takeaway": "Give the facts and the tone, and the email writes itself."
+    },
+    {
+      "id": "office-03",
+      "level": 2,
+      "mode": "askback",
+      "title": "Three quick answers",
+      "situation": "You asked an AI to plan a team lunch for a colleague who is leaving. Before it starts, it asks you three questions.",
+      "resultKind": "plan",
+      "focus": ["context"],
+      "extraSkills": ["answers"],
+      "given": "How many people are coming, and when?\nWhat is the budget for each person?\nAny food needs I should know about?",
+      "weakBrief": "Quite a few of us, some time next week, and it should not cost too much. People eat different things.",
+      "weakResult": {
+        "kind": "plan",
+        "title": "Team lunch plan",
+        "steps": [
+          { "when": "Soon", "what": "Confirm how many people are coming" },
+          { "when": "Next week", "what": "Choose a restaurant with a varied menu" },
+          { "when": "Before the lunch", "what": "Check the budget and food needs" }
+        ]
+      },
+      "weakScores": [
+        { "skill": "answers", "score": 1, "reason": "You answered each question, but the AI still has to guess every number.", "quote": "it should not cost too much" }
+      ],
+      "modelBrief": "Nine people, on Friday the 14th at one o'clock. The budget is 600 rupees each, paid by the team. Two people are vegetarian and one cannot eat nuts.",
+      "strongResult": {
+        "kind": "plan",
+        "title": "Farewell lunch: Friday 14th, 1 pm, 9 people",
+        "steps": [
+          { "when": "Today", "what": "Shortlist three places within 600 rupees a head with good vegetarian choices" },
+          { "when": "Tomorrow", "what": "Call the first choice, book a table for nine at 1 pm, and tell them about the nut allergy" },
+          { "when": "Wednesday", "what": "Send the invite with the place, the time and the menu link" },
+          { "when": "Friday 1 pm", "what": "Lunch; the team budget covers up to 5,400 rupees" }
+        ]
+      },
+      "strongScores": [
+        { "skill": "answers", "score": 3, "reason": "Each answer is one short sentence with the exact detail asked for.", "quote": "Two people are vegetarian and one cannot eat nuts" }
+      ],
+      "takeaway": "Answer with a number, a date or a name."
+    },
+    {
+      "id": "office-04",
+      "level": 2,
+      "mode": "spot",
+      "title": "Check the total",
+      "situation": "You asked an AI for a table of this week's shop sales to send to the owner. Look at what it made and say what needs fixing.",
+      "resultKind": "table",
+      "focus": ["done"],
+      "extraSkills": ["check"],
+      "given": "The total row says 5,400 but the five days add up to 4,900.",
+      "faultKeywords": ["total", "add up", "4,900", "4900", "sum"],
+      "weakBrief": "Something looks a bit off in the numbers, can you check it again?",
+      "weakResult": {
+        "kind": "table",
+        "title": "Shop sales this week",
+        "columns": ["Day", "Sales (rupees)"],
+        "rows": [["Monday", "900"], ["Tuesday", "1,100"], ["Wednesday", "800"], ["Thursday", "1,000"], ["Friday", "1,100"], ["Total", "5,400"]]
+      },
+      "weakScores": [
+        { "skill": "check", "score": 1, "reason": "You sensed a fault but did not name it, so the AI must hunt for it.", "quote": "Something looks a bit off in the numbers" }
+      ],
+      "modelBrief": "The total needs fixing. The five days add up to 4,900, but the total row says 5,400. Please correct the total and keep everything else as it is.",
+      "strongResult": {
+        "kind": "table",
+        "title": "Shop sales this week",
+        "columns": ["Day", "Sales (rupees)"],
+        "rows": [["Monday", "900"], ["Tuesday", "1,100"], ["Wednesday", "800"], ["Thursday", "1,000"], ["Friday", "1,100"], ["Total", "4,900"]]
+      },
+      "strongScores": [
+        { "skill": "check", "score": 3, "reason": "You named the fault, showed why, and said what should be there.", "quote": "The five days add up to 4,900, but the total row says 5,400" }
+      ],
+      "takeaway": "Add up the numbers yourself before you trust a total."
+    }
+  ]
+}

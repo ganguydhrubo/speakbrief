@@ -1,0 +1,20 @@
+{
+  "parts": [
+    { "id": "goal", "n": 1, "name": "Goal", "ask": "What do you want, and why?" },
+    { "id": "context", "n": 2, "name": "Context", "ask": "What must the AI know — who you are, the situation, the material?" },
+    { "id": "reader", "n": 3, "name": "Reader", "ask": "Who is the result for?" },
+    { "id": "output", "n": 4, "name": "Output", "ask": "What form, length, sections, file type?" },
+    { "id": "limits", "n": 5, "name": "Limits", "ask": "Must have, must not have, tone, time, budget, tools?" },
+    { "id": "example", "n": 6, "name": "Example", "ask": "What does good look like — or what should it avoid?" },
+    { "id": "done", "n": 7, "name": "Done check", "ask": "How will you judge that it is right?" },
+    { "id": "order", "n": 8, "name": "Order", "ask": "Said in a clear order, without circling back?" }
+  ],
+  "conversation": [
+    { "id": "answers", "n": 9, "name": "Answer well", "ask": "Answer the AI's questions short and exact." },
+    { "id": "correct", "n": 10, "name": "Correct, don't restart", "ask": "Keep X, change only Y, because Z." },
+    { "id": "breakdown", "n": 11, "name": "Break it down", "ask": "Split a big job into steps." },
+    { "id": "steer", "n": 12, "name": "Steer the AI", "ask": "Ask it to ask you questions, plan first, or show options." },
+    { "id": "check", "n": 13, "name": "Check the result", "ask": "Spot a wrong fact, a missing part, a made-up number." },
+    { "id": "team", "n": 14, "name": "Brief a team", "ask": "Roles, handoffs, approvals, when to stop." }
+  ]
+}

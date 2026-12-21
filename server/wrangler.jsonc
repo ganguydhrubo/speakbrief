@@ -1,0 +1,19 @@
+{
+  "name": "speakbrief-coach",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": {
+    "bindings": [{ "name": "COUNTER", "class_name": "TryCounter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TryCounter"] }],
+  "vars": {
+    // "groq", "gemini" or "mock". Empty picks whichever key is present, else the mock coach.
+    "PROVIDER": "",
+    "DAILY_LIMIT": "15",
+    // Tries across all devices in a day. Groq's free allowance is about 100 requests a day,
+    // and one try can use two (a retry), so 45 keeps the service inside it.
+    "GLOBAL_DAILY_LIMIT": "45"
+  }
+  // Keys are secrets, never vars: `npx wrangler secret put GROQ_API_KEY` for the live Worker,
+  // and a .dev.vars file (not committed) for local runs.
+}
