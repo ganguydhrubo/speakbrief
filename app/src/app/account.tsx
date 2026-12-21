@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, TextInput, View } from 'react-native';
+import { Alert, View } from 'react-native';
 import { deleteAccount, finishSignIn, getConfig, redeemCoupon, refreshAccount, serverUrl, signOut, startSignIn, type ServerConfig } from '../api.ts';
 import { isPro } from '../progress.ts';
 import { useNow, useStore } from '../store.ts';
 import { S, fill } from '../strings.ts';
 import { radius, space, type, useTheme } from '../theme.ts';
-import { Button, Card, Icon, Label, Pill, Row, Screen, TopBar, Txt, tap } from '../ui.tsx';
+import { Field, Button, Card, Icon, Label, Pill, Row, Screen, TopBar, Txt, tap } from '../ui.tsx';
 
 // Sign-in by a one-time email code, the plan, and a place to use a coupon code.
 export default function Account() {
@@ -100,7 +100,7 @@ export default function Account() {
         <Txt color={c.soft}>{S.account.why}</Txt>
         {sentTo === null ? (
           <Card style={{ gap: space.m }}>
-            <TextInput
+            <Field
               value={email}
               onChangeText={setEmail}
               placeholder={S.account.email}
@@ -119,7 +119,7 @@ export default function Account() {
           <Card style={{ gap: space.m }}>
             <Txt>{fill(S.account.codeSent, { email: sentTo })}</Txt>
             {devCode ? <Pill text={fill(S.account.testCode, { code: devCode })} tone="mid" /> : null}
-            <TextInput
+            <Field digits
               value={code}
               onChangeText={(t) => setCode(t.replace(/\D/g, '').slice(0, 6))}
               placeholder={S.account.code}
@@ -190,7 +190,7 @@ export default function Account() {
 
       <Card style={{ gap: space.m }}>
         <Txt v="heading">{S.account.haveCode}</Txt>
-        <TextInput
+        <Field
           value={coupon}
           onChangeText={(t) => setCoupon(t.toUpperCase())}
           placeholder={S.account.codePlaceholder}

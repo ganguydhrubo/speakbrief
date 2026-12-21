@@ -2,12 +2,13 @@ import * as Clipboard from 'expo-clipboard';
 import { router } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import * as Speech from 'expo-speech';
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { Alert, BackHandler, Pressable, View } from 'react-native';
-import Animated, { Easing, FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { Alert, BackHandler, Pressable, View, useWindowDimensions, PanResponder } from 'react-native';
+import Animated, { Easing, FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withDelay, useReducedMotion, withSpring, withTiming } from 'react-native-reanimated';
 import { captureRef } from 'react-native-view-shot';
 import { saveProgress } from '../api.ts';
 import { askCoach, type Coached } from '../coach.ts';
+import { readAloud } from '../voice.ts';
 import { PartsMeter, ScoreDial } from '../components/Meter.tsx';
 import { ResultView } from '../components/ResultView.tsx';
 import { SpeakPanel } from '../components/SpeakPanel.tsx';
@@ -16,8 +17,8 @@ import { NOT_SAID, briefScore, cleanForDisplay, levelFor, wantedSkills, wordCoun
 import { dayOf, finishRound, xpFor } from '../progress.ts';
 import { getState, setState, useStore } from '../store.ts';
 import { APP_NAME, S, SKILL_ASKS, SKILL_NAMES, fill } from '../strings.ts';
-import { radius, space, useTheme } from '../theme.ts';
-import { Button, Card, Icon, Label, Pill, Row, Screen, TopBar, Txt, tap } from '../ui.tsx';
+import { radius, space, springs, useTheme } from '../theme.ts';
+import { Button, Card, Icon, Label, Mark, Pill, Row, Screen, TopBar, Txt, tap } from '../ui.tsx';
 
 type Step = 'card' | 'speak' | 'thinking' | 'result' | 'gap' | 'side' | 'model' | 'end';
 
@@ -140,14 +141,14 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
   // 1. Mission card
   if (step === 'card' && lesson) {
     return (
-      <Screen header={header} footer={<Button title={mode === 'spot' ? S.round.speakFault : mode === 'askback' ? S.round.speakAnswers : S.round.speak} icon={<Icon name="mic" color={c.onAccent} />} onPress={() => setStep('speak')} />}>
-        <Animated.View entering={FadeInDown.duration(380)} style={{ gap: space.l }}>
+      <Screen header={header} footer={<Button title={mode === 'spot' ? S.round.speakFault : mode === 'askback' ? S.round.speakAnswers : S.round.speak} icon={<Icon name="mic" color={c.onCta} />} onPress={() => setStep('speak')} />}>
+        <Deal>
           <Row gap={space.s} style={{ flexWrap: 'wrap' }}>
             <Pill text={S.modes[lesson.mode].name} tone="accent" />
             <Pill text={S.levels[lesson.level]} />
           </Row>
           <Card tone="hero">
-            <Label color={c.onHeroSoft}>{S.round.mission}</Label>
+            <Row style={{justifyContent:'space-between'}}><Label color={c.cta}>{S.round.mission}</Label><Mark size={32} bubble={c.cta} bars={c.onCta} /></Row>
             <Txt v="heading" color={c.onHero} style={{ marginTop: space.s, fontSize: 22, lineHeight: 30 }}>
               {lesson.situation}
             </Txt>
@@ -194,7 +195,7 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
               </Row>
             ))}
           </View>
-        </Animated.View>
+        </Deal>
       </Screen>
     );
   }
@@ -299,7 +300,7 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
           <>
             <Button
               title={S.round.tryAgain}
-              icon={<Icon name="mic" color={c.onAccent} />}
+              icon={<Icon name="mic" color={c.onCta} />}
               onPress={() => {
                 setText('');
                 setStep('speak');
@@ -320,7 +321,7 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
           <PartsMeter scores={co.scores} />
           {mode === 'spot' ? <SourceNote text={first.source === 'live' || first.source === 'own' ? null : note(first)} live={false} /> : null}
           {weak.map((s, i) => (
-            <Animated.View key={s.skill} entering={FadeInDown.delay(500 + i * 140).duration(360)}>
+            <Animated.View key={s.skill} entering={FadeInDown.delay(80 + i * 40).duration(260)}>
               <GapCard s={s} tip={co.fixes.find((f) => f.skill === s.skill)?.tip} />
             </Animated.View>
           ))}
@@ -477,15 +478,38 @@ function GapCard({ s, tip }: { s: SkillScore; tip?: string }) {
   );
 }
 
+function Deal({children}: {children:React.ReactNode}) {
+  const reduced = useReducedMotion();
+  const p = useSharedValue(0);
+  useEffect(() => { p.value = withSpring(1,springs.smooth); }, [p]);
+  const style = useAnimatedStyle(() => {
+    const t = reduced ? 0 : 1-p.value;
+    return {opacity:p.value, transform:[{perspective:850},{translateY:16*t},{rotateX:`${-5*t}deg`},{rotateZ:`${-2*t}deg`},{scale:1-0.045*t}]};
+  });
+  return <Animated.View style={[{gap:space.l},style]}>{children}</Animated.View>;
+}
+
 function Thinking() {
+  return <Row gap={6} style={{height:78,alignItems:'center'}}>
+    {Array.from({length:8},(_,i) => <PartBar key={i} i={i} />)}
+  </Row>;
+}
+
+function PartBar({i}: {i:number}) {
   const { c } = useTheme();
-  return (
-    <Row gap={space.m}>
-      {[0, 1, 2].map((i) => (
-        <ThinkingDot key={i} delay={i * 160} color={c.accent} />
-      ))}
-    </Row>
-  );
+  const reduced = useReducedMotion();
+  const p = useSharedValue(0);
+  useEffect(() => {
+    p.value = withDelay(i*40,withTiming(1,{duration:300,easing:Easing.out(Easing.cubic)}));
+  },[p,i]);
+  const style = useAnimatedStyle(() => {
+    const t = reduced ? 0 : 1-p.value;
+    return {
+      opacity: i < 3 ? 1 : p.value,
+      transform:[{translateX:t*(2.5 - Math.max(0,i-2))*19},{scaleY:1 + (i%3-1)*0.48*t}],
+    };
+  });
+  return <Animated.View style={[{width:13,height:38,borderRadius:7,backgroundColor:i%3===2 ? c.cta : c.ink},style]} />;
 }
 
 // On a weak network the wait can be long; say so rather than leave the learner guessing.
@@ -503,56 +527,43 @@ function SlowNote() {
   );
 }
 
-function ThinkingDot({ delay, color }: { delay: number; color: string }) {
-  const y = useSharedValue(0);
-  useEffect(() => {
-    y.value = withDelay(delay, withRepeat(withSequence(withTiming(-14, { duration: 320, easing: Easing.out(Easing.quad) }), withTiming(0, { duration: 320, easing: Easing.in(Easing.quad) }), withTiming(0, { duration: 260 })), -1));
-  }, [delay, y]);
-  const style = useAnimatedStyle(() => ({ transform: [{ translateY: y.value }] }));
-  return <Animated.View style={[{ width: 16, height: 16, borderRadius: 8, backgroundColor: color }, style]} />;
-}
-
 // The moment the app exists for: the same job, the learner's two briefs, and what each made.
 function SideBySide({ first, second, before }: { first: Coached; second: Coached; before: Result }) {
   const { c } = useTheme();
   const a = briefScore(first.coach.scores);
   const b = briefScore(second.coach.scores);
-  const [showing, setShowing] = useState<'before' | 'after'>('before');
-  const [revealed, setRevealed] = useState(false);
-
-  useEffect(() => {
-    // Hold on the first try for a beat, then turn to the second with the score.
-    const t = setTimeout(() => {
-      setRevealed(true);
-      setShowing('after');
-    }, 900);
-    return () => clearTimeout(t);
-  }, []);
+  const [showing, setShowing] = useState<'before' | 'after'>('after');
+  const {width} = useWindowDimensions();
+  const dialSize = Math.max(58, Math.min(96, (width-182)/2));
+  const swipe = useMemo(() => PanResponder.create({
+    onMoveShouldSetPanResponder: (_,g) => Math.abs(g.dx)>16 && Math.abs(g.dx)>2*Math.abs(g.dy),
+    onPanResponderRelease: (_,g) => {
+      if (Math.abs(g.dx)<30) return;
+      tap('select');
+      setShowing(g.dx < 0 ? 'after' : 'before');
+    },
+  }), []);
 
   const change = b > a ? fill(S.round.scoreUp, { n: b - a }) : b === a ? S.round.scoreSame : fill(S.round.scoreDown, { n: a - b });
 
   return (
     <View style={{ gap: space.l }}>
       <Txt v="title">{S.round.sideTitle}</Txt>
-      <Card tone="hero" style={{ gap: space.l }}>
-        <Row style={{ justifyContent: 'space-evenly' }}>
-          <DialOnHero score={a} label={S.round.before} muted />
+      <Card tone="hero" style={{ gap: space.m, paddingHorizontal:space.m }}>
+        <View {...swipe.panHandlers}>
+        <Row gap={space.xs} style={{ justifyContent: 'space-evenly' }}>
+          <DialOnHero size={dialSize} score={a} label={S.round.before} muted />
           <Icon name="chevron" color={c.onHeroSoft} size={28} />
-          <DialOnHero score={revealed ? b : a} from={a} label={S.round.after} />
+          <DialOnHero size={dialSize} score={b} from={a} label={S.round.after} />
         </Row>
-        {revealed ? (
-          <Animated.View entering={FadeInDown.delay(700).duration(360)} style={{ alignItems: 'center' }}>
-            <Txt v="heading" color={c.onHero} accessibilityLiveRegion="polite" style={{ textAlign: 'center' }}>
-              {change}
-            </Txt>
-          </Animated.View>
-        ) : null}
+        </View>
+          <ScoreChange delta={b-a} label={change} />
       </Card>
-      <PartsMeter scores={revealed ? second.coach.scores : first.coach.scores} was={first.coach.scores} />
-      <Row gap={space.m} style={{ alignItems: 'stretch' }}>
+      <PartsMeter scores={second.coach.scores} was={first.coach.scores} />
+      <View {...swipe.panHandlers} style={{ flexDirection:'row', gap:space.m, alignItems:'stretch', marginVertical:space.s }}>
         <Thumb label={S.round.before} score={a} result={before} on={showing === 'before'} onPress={() => setShowing('before')} />
         <Thumb label={S.round.after} score={b} result={second.coach.result} on={showing === 'after'} onPress={() => setShowing('after')} />
-      </Row>
+      </View>
       <Animated.View key={showing} entering={FadeIn.duration(260)} style={{ gap: space.s }}>
         <Label color={showing === 'after' ? c.accent : c.soft}>{showing === 'after' ? S.round.after : S.round.before}</Label>
         <ResultView result={showing === 'after' ? second.coach.result : before} />
@@ -562,12 +573,33 @@ function SideBySide({ first, second, before }: { first: Coached; second: Coached
   );
 }
 
-function DialOnHero({ score, from, label, muted }: { score: number; from?: number; label: string; muted?: boolean }) {
+function ScoreChange({delta,label}: {delta:number;label:string}) {
+  const { c } = useTheme();
+  const reduced = useReducedMotion();
+  const p = useSharedValue(0);
+  useEffect(() => {p.value = withDelay(100, withSpring(1,springs.smooth));},[p]);
+  const style = useAnimatedStyle(() => {
+    const t = reduced ? 0 : 1-p.value;
+    return {opacity:p.value, transform:[{translateX: -16*t},{translateY: 9*t},{scale:1-0.15*t}]};
+  });
+  return (
+    <View accessible accessibilityLiveRegion="polite" accessibilityLabel={label} style={{alignItems:'center'}}>
+      <Animated.View style={[{flexDirection:'row',justifyContent:'center',alignItems:'center',gap:space.s,backgroundColor:delta>0 ? c.cta : c.card,borderRadius:radius.pill,paddingHorizontal:space.l,paddingVertical:space.s},style]}>
+        {delta > 0 && <Icon name="arrowUp" color={c.onCta} size={20} />}
+        <Txt v="heading" style={{flexShrink:1,textAlign:'center',fontVariant:['tabular-nums']}} color={delta > 0 ? c.onCta : c.ink}>
+          {delta>0 ? '+' + delta : label}
+        </Txt>
+      </Animated.View>
+    </View>
+  );
+}
+
+function DialOnHero({ score, from, label, muted, size }: { size: number; score: number; from?: number; label: string; muted?: boolean }) {
   const { c } = useTheme();
   return (
     <View style={{ alignItems: 'center', gap: space.s }}>
       <View style={{ backgroundColor: c.card, borderRadius: 60, padding: 6 }}>
-        <ScoreDial score={score} from={from ?? score} size={96} muted={muted} />
+        <ScoreDial score={score} from={from ?? score} size={size} muted={muted} />
       </View>
       <Txt v="label" color={c.onHeroSoft} style={{ textTransform: 'uppercase' }}>
         {label}
@@ -583,7 +615,16 @@ const THUMB_SCALE = 0.5;
 function Thumb({ label, score, result, on, onPress }: { label: string; score: number; result: Result; on: boolean; onPress: () => void }) {
   const { c } = useTheme();
   const [w, setW] = useState(0);
+  const reduced = useReducedMotion();
+  const active = useSharedValue(on ? 1 : 0);
+  useEffect(() => {active.value = withSpring(on ? 1 : 0, springs.smooth);}, [active,on]);
+  const direction = label === S.round.before ? -1 : 1;
+  const tilt = useAnimatedStyle(() => {
+    const t = reduced ? 0 : 1-active.value;
+    return { transform:[{ perspective:750 }, {rotateY:`${-6*t*direction}deg`}, {rotateZ:`${2.5*t*direction}deg`}, {translateY:6*t}, {scale:1-0.045*t}] };
+  });
   return (
+    <Animated.View style={[{flex:1},tilt]}>
     <Pressable
       accessibilityRole="tab"
       accessibilityState={{ selected: on }}
@@ -594,11 +635,11 @@ function Thumb({ label, score, result, on, onPress }: { label: string; score: nu
       }}
       onLayout={(e) => setW(e.nativeEvent.layout.width)}
       style={{ flex: 1, borderRadius: radius.m, borderWidth: 2, borderColor: on ? c.accent : c.line, backgroundColor: c.sunk, overflow: 'hidden' }}>
-      <Row style={{ justifyContent: 'space-between', paddingHorizontal: space.m, paddingVertical: space.s }}>
-        <Txt v="label" color={on ? c.accent : c.soft}>
+      <Row gap={4} style={{ justifyContent:'space-between', flexWrap:'wrap', paddingHorizontal:space.s, paddingVertical:space.s }}>
+        <Txt v="label" style={{letterSpacing:0,flexShrink:1}} color={on ? c.accent : c.soft}>
           {label}
         </Txt>
-        <Txt v="label" color={c.ink}>
+        <Txt v="label" style={{letterSpacing:0}} color={c.ink}>
           {score}
         </Txt>
       </Row>
@@ -610,6 +651,7 @@ function Thumb({ label, score, result, on, onPress }: { label: string; score: nu
         ) : null}
       </View>
     </Pressable>
+    </Animated.View>
   );
 }
 
@@ -624,12 +666,12 @@ function ModelBrief({ text }: { text: string }) {
     }
     setPlaying(true);
     // The model briefs are written in English, so they are read in English.
-    Speech.speak(text, { language: 'en', rate: 0.95, onDone: () => setPlaying(false), onStopped: () => setPlaying(false), onError: () => setPlaying(false) });
+    readAloud(text, () => setPlaying(false));
   };
   return (
     <Card tone="accent" style={{ gap: space.m }}>
       <Txt style={{ fontSize: 18, lineHeight: 27 }}>{text}</Txt>
-      <Button kind="primary" title={playing ? S.round.stop : S.round.listen} icon={<Icon name={playing ? 'stop' : 'play'} color={c.onAccent} size={20} />} onPress={toggle} style={{ alignSelf: 'flex-start', minHeight: 48 }} />
+      <Button kind="primary" title={playing ? S.round.stop : S.round.listen} icon={<Icon name={playing ? 'stop' : 'play'} color={c.onCta} size={20} />} onPress={toggle} style={{ alignSelf: 'flex-start', minHeight: 48 }} />
     </Card>
   );
 }
@@ -648,7 +690,7 @@ function CleanBrief({ text, live }: { text: string; live: boolean }) {
       <Txt selectable>{text}</Txt>
       <Button
         title={copied ? S.free.copied : S.free.copy}
-        icon={<Icon name={copied ? 'check' : 'copy'} color={c.onAccent} size={20} />}
+        icon={<Icon name={copied ? 'check' : 'copy'} color={c.onCta} size={20} />}
         onPress={async () => {
           await Clipboard.setStringAsync(text);
           tap('success');
@@ -686,6 +728,7 @@ function End({ lesson, first, second, last, saved }: { lesson: Lesson | null; fi
       </View>
       {saved ? (
         <Row gap={space.s} style={{ flexWrap: 'wrap' }}>
+          <Reward />
           <Pill text={fill(S.round.xp, { n: saved.xp })} tone="accent" />
           <Pill text={fill(S.round.streakDay, { n: saved.streak })} tone="good" />
           {saved.levelUp ? <Pill text={fill(S.round.levelUp, { n: saved.levelUp })} tone="mid" /> : null}
@@ -743,4 +786,21 @@ function ShareNumber({ n, label, color, big }: { n: number; label: string; color
       </Txt>
     </View>
   );
+}
+
+function Reward() {
+  const { c } = useTheme();
+  return <View pointerEvents="none" style={{position:'absolute',top:-8,left:48,width:1,height:1}}>
+    {[-3,-2,-1,0,1,2,3].map(i=><Petal key={i} i={i} color={c.cta} />)}
+  </View>;
+}
+function Petal({i,color}:{i:number;color:string}) {
+  const p = useSharedValue(0);
+  const reduced = useReducedMotion();
+  useEffect(() => {p.value = withTiming(1,{duration:560});},[p]);
+  const style = useAnimatedStyle(() => ({
+    opacity:reduced ? 0 : 1-p.value,
+    transform:[{translateX:i*15*p.value},{translateY: -Math.sin(p.value*2.6)*(54-6*Math.abs(i))},{rotate:`${i*78*p.value}deg`}],
+  }));
+  return <Animated.View style={[{position:'absolute',width:5,height:10,borderRadius:1,backgroundColor:color},style]} />;
 }

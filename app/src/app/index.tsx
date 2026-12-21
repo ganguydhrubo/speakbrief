@@ -8,7 +8,7 @@ import { dayOf, isLocked, liveStreak, pickDrill, weekScore } from '../progress.t
 import { useNow, useStore } from '../store.ts';
 import { S, fill } from '../strings.ts';
 import { TOUCH, radius, space, useTheme } from '../theme.ts';
-import { Button, Card, Icon, Label, Pill, Row, Screen, Txt, tap } from '../ui.tsx';
+import { Button, Card, Icon, Label, Wordmark, VoiceArt, Emblem, Pill, Row, Screen, Txt, tap } from '../ui.tsx';
 
 export default function Home() {
   const { c } = useTheme();
@@ -33,10 +33,8 @@ export default function Home() {
 
   return (
     <Screen footer={<BottomNav active="home" />}>
-      <Row style={{ justifyContent: 'space-between' }}>
-        <Txt v="title" accessibilityRole="header">
-          {S.home.hello}
-        </Txt>
+      <Row style={{ justifyContent: 'space-between', flexWrap:'wrap' }}>
+        <Wordmark size={19} />
         <Row gap={space.xs}>
           <View
             accessible
@@ -56,6 +54,7 @@ export default function Home() {
         </Row>
       </Row>
 
+      <Label>{S.home.hello}</Label>
       <Animated.View entering={FadeInDown.duration(360)}>
         <Card tone="hero" style={{ gap: space.m }}>
           <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap' }} gap={space.s}>
@@ -64,15 +63,16 @@ export default function Home() {
               {S.tracks[drill.track]}
             </Txt>
           </Row>
-          <Txt v="title" color={c.onHero}>
-            {drill.title}
-          </Txt>
+          <Row style={{ flexWrap: 'wrap' }}>
+            <Txt v="title" color={c.onHero} style={{ flex:1, minWidth: 122 }}>{drill.title}</Txt>
+            <VoiceArt hero size={100} />
+          </Row>
           <Txt color={c.onHeroSoft} numberOfLines={3}>
             {drill.situation}
           </Txt>
           <Button
             title={doneToday ? S.home.again : S.home.start}
-            icon={<Icon name="mic" color={c.onAccent} />}
+            icon={<Icon name="mic" color={c.onCta} />}
             onPress={() => router.push({ pathname: '/round/[id]', params: { id: drill.id } })}
             style={{ marginTop: space.s }}
           />
@@ -96,7 +96,7 @@ export default function Home() {
       </Card>
 
       <Label>{S.home.tracks}</Label>
-      {TRACKS.map((t) => {
+      {TRACKS.map((t, index) => {
         const n = t.missions.filter((m) => done.has(m.id)).length;
         return (
           <Pressable
@@ -109,6 +109,7 @@ export default function Home() {
             }}
             style={({ pressed }) => ({ backgroundColor: c.card, borderRadius: radius.m, borderWidth: 1, borderColor: c.line, padding: space.l, gap: space.s, opacity: pressed ? 0.85 : 1 })}>
             <Row style={{ justifyContent: 'space-between' }}>
+              <Emblem index={index} />
               <Txt v="heading" style={{ flex: 1 }}>
                 {t.track.name}
               </Txt>

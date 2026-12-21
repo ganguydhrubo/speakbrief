@@ -16,11 +16,11 @@ export function LessonRow({ lesson, best, showMode, locked }: { lesson: Lesson; 
         if (locked) router.push('/account');
         else router.push({ pathname: '/round/[id]', params: { id: lesson.id } });
       }}
-      style={({ pressed }) => ({ backgroundColor: c.card, borderRadius: radius.m, borderWidth: 1, borderColor: c.line, padding: space.l, opacity: pressed ? 0.85 : 1 })}>
+      style={({ pressed }) => ({ backgroundColor: locked ? c.sunk : c.card, borderRadius: radius.l, borderWidth: 1, borderColor: c.line, padding: space.l, opacity: pressed ? 0.85 : 1 })}>
       <Row gap={space.m}>
         <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: best === null ? c.sunk : best >= 67 ? c.goodSoft : c.midSoft, alignItems: 'center', justifyContent: 'center' }}>
           {best === null ? (
-            <Icon name="mic" color={c.soft} size={20} />
+            <Icon name={locked ? 'lock' : 'mic'} color={c.soft} size={20} />
           ) : (
             <Txt v="strong" maxFontSizeMultiplier={1.2} color={best >= 67 ? c.good : c.mid}>
               {best}

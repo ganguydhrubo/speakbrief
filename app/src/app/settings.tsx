@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, TextInput } from 'react-native';
+import { Alert, Pressable } from 'react-native';
 import { getConfig } from '../api.ts';
 import { refreshQuota } from '../coach.ts';
 import { LanguagePicker, ReminderPicker } from '../components/Pickers.tsx';
@@ -9,7 +9,7 @@ import { setReminder } from '../reminder.ts';
 import { eraseAll, setState, useStore } from '../store.ts';
 import { S, fill } from '../strings.ts';
 import { radius, space, type, useTheme } from '../theme.ts';
-import { Button, Card, Icon, Row, Screen, TopBar, Txt, tap } from '../ui.tsx';
+import { Field, Button, Card, Icon, Row, Screen, TopBar, Txt, tap } from '../ui.tsx';
 
 const THEMES = [
   ['system', S.settings.themeSystem],
@@ -75,7 +75,7 @@ export default function Settings() {
         <Txt v="small" color={c.soft}>
           {S.settings.coachBody}
         </Txt>
-        <TextInput
+        <Field
           value={url}
           onChangeText={setUrl}
           onEndEditing={() => {

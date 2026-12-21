@@ -9,8 +9,10 @@ export const S = {
   promise: 'Say it once, get it right.',
 
   welcome: {
-    title: 'Learn to tell an AI exactly what you want.',
-    body: 'Speak a job. See what an AI makes of it. Then see what a better brief makes.',
+    lead: 'Say it once,',
+    punch: 'get it right.',
+    body: 'Learn to tell AI exactly what you want. Speak or type a brief, see what is missing, and try again.',
+    chips: ['60 lessons', '2 to 4 minute rounds', 'Works offline'],
     start: 'Try your first one',
     time: 'Takes 2 minutes. No sign-up.',
   },
@@ -165,6 +167,7 @@ export const S = {
   },
 
   progress: {
+    history: 'Round scores',
     title: 'Progress',
     level: 'Level {n}',
     toNext: '{n} points to level {next}',

@@ -6,7 +6,7 @@ import { bestFor, isLocked } from '../../progress.ts';
 import { useNow, useStore } from '../../store.ts';
 import { S } from '../../strings.ts';
 import { useTheme } from '../../theme.ts';
-import { Screen, TopBar, Txt } from '../../ui.tsx';
+import { Card, Emblem, Row, Screen, TopBar, Txt } from '../../ui.tsx';
 
 // A list of lessons: one of the six tracks, or one of the four practice modes ("mode-fix").
 export default function TrackScreen() {
@@ -23,7 +23,12 @@ export default function TrackScreen() {
   const list = mode ? LESSONS.filter((l) => l.mode === mode) : LESSONS.filter((l) => l.track === id);
   return (
     <Screen header={<TopBar title={mode ? S.modes[mode].name : track!.track.name} />}>
-      <Txt color={c.soft}>{mode ? S.modes[mode].blurb : track!.track.blurb}</Txt>
+      <Card tone="hero">
+        <Row>
+          <Emblem index={mode ? MISSION_MODES.indexOf(mode) : TRACKS.indexOf(track!)} />
+          <Txt color={c.onHero} style={{flex:1}}>{mode ? S.modes[mode].blurb : track!.track.blurb}</Txt>
+        </Row>
+      </Card>
       {list.map((l) => (
         <LessonRow key={l.id} lesson={l} best={bestFor(attempts, l.id)} showMode={!mode} locked={isLocked({ account, paywall }, l.level, now)} />
       ))}

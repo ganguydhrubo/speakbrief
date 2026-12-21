@@ -3,7 +3,7 @@ import { LanguagePicker, ReminderPicker } from '../components/Pickers.tsx';
 import { setState } from '../store.ts';
 import { S } from '../strings.ts';
 import { space, useTheme } from '../theme.ts';
-import { Button, Card, Screen, Txt } from '../ui.tsx';
+import { Wordmark, Button, Card, Screen, Txt } from '../ui.tsx';
 
 // Shown once, after the first side by side. These are the only two things the app asks.
 export default function Setup() {
@@ -19,6 +19,7 @@ export default function Setup() {
           }}
         />
       }>
+      <Wordmark size={20} />
       <Txt v="title" accessibilityRole="header">
         {S.setup.title}
       </Txt>

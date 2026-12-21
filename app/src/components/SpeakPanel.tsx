@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Linking, Pressable, TextInput, View } from 'react-native';
-import Animated, { Easing, useAnimatedProps, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, type SharedValue, useReducedMotion, useAnimatedProps, useAnimatedStyle, useSharedValue, cancelAnimation, withRepeat, withTiming } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 import { MAX_TRANSCRIPT_CHARS, cleanForDisplay } from '../core.ts';
 import { S, fill } from '../strings.ts';
@@ -9,6 +9,15 @@ import { radius, space, type, useTheme } from '../theme.ts';
 import { Button, Icon, Row, Txt, tap } from '../ui.tsx';
 import { MAX_SECONDS, useSpeech } from '../useSpeech.ts';
 
+function VoiceBar({ level, idle, i }: { level: SharedValue<number>; idle: SharedValue<number>; i: number }) {
+  const { c } = useTheme();
+  const reduced = useReducedMotion();
+  const style = useAnimatedStyle(() => ({
+    opacity: reduced ? 0.65 + 0.35 * level.value : 1,
+    transform: [{ scaleY: reduced ? 0.42+i*0.22 : 0.26 + i*0.16 + (0.7-i*0.14) * Math.min(1, level.value * (1.6 - i*0.28)) + idle.value*0.045 }],
+  }));
+  return <Animated.View style={[{width:13,height:63,borderRadius:9,backgroundColor:c.cta, transformOrigin:'bottom center'}, style]} />;
+}
 const SIZE = 148;
 const RING = 6;
 const ARing = Animated.createAnimatedComponent(Circle);
@@ -33,15 +42,17 @@ export function SpeakPanel({ value, onText, placeholder }: { value: string; onTe
 
   const pulse = useSharedValue(0);
   const idle = useSharedValue(0);
+  const reduce = useReducedMotion();
   useEffect(() => {
     pulse.value = withTiming(listening ? speech.level : 0, { duration: 140 });
   }, [speech.level, listening, pulse]);
   useEffect(() => {
-    idle.value = listening ? 0 : withRepeat(withTiming(1, { duration: 1600, easing: Easing.inOut(Easing.quad) }), -1, true);
-  }, [listening, idle]);
+    idle.value = listening || reduce || typing ? 0 : withRepeat(withTiming(1, { duration: 1600, easing: Easing.inOut(Easing.quad) }), -1, true);
+    return () => cancelAnimation(idle);
+  }, [listening, idle, reduce, typing]);
 
   const halo = useAnimatedStyle(() => ({
-    transform: [{ scale: 1 + 0.32 * pulse.value + 0.06 * idle.value }],
+    transform: [{ scale: reduce ? 1 : 1 + 0.32 * pulse.value + 0.06 * idle.value }],
     opacity: listening ? 0.28 + 0.3 * pulse.value : 0.16 + 0.1 * idle.value,
   }));
 
@@ -60,7 +71,8 @@ export function SpeakPanel({ value, onText, placeholder }: { value: string; onTe
   };
 
   // Filler sounds are tidied in what is shown. What is sent for scoring is what was really said.
-  const shown = cleanForDisplay(value, locale);
+  const shown = useMemo(() => cleanForDisplay(value, locale), [value, locale]);
+  const last = useMemo(() => listening ? shown.match(/\S+\s*$/)?.index : undefined, [shown, listening]);
   const problemText = speech.problem ? S.errors[speech.problem] : null;
 
   return (
@@ -83,7 +95,7 @@ export function SpeakPanel({ value, onText, placeholder }: { value: string; onTe
           />
         ) : (
           <Txt color={shown ? c.ink : c.low} accessibilityLiveRegion="polite">
-            {shown || placeholder}
+            {last === undefined ? shown || placeholder : <>{shown.slice(0,last)}<Txt v="strong" color={c.accent} style={{backgroundColor:c.accentSoft}}>{shown.slice(last)}</Txt></>}
           </Txt>
         )}
       </View>
@@ -100,9 +112,10 @@ export function SpeakPanel({ value, onText, placeholder }: { value: string; onTe
       {!typing || listening ? (
         <View style={{ alignItems: 'center', gap: space.m }}>
           <View style={{ width: SIZE + 20, height: SIZE + 20, alignItems: 'center', justifyContent: 'center' }}>
-            <Animated.View style={[{ position: 'absolute', width: SIZE, height: SIZE, borderRadius: SIZE / 2, backgroundColor: c.accent }, halo]} />
+            <Animated.View style={[{ position: 'absolute', width: SIZE, height: SIZE, borderRadius: SIZE / 2, backgroundColor: c.cta }, halo]} />
             {listening ? (
               <Svg width={SIZE + 20} height={SIZE + 20} style={{ position: 'absolute', transform: [{ rotate: '-90deg' }] }}>
+                <Circle cx={(SIZE + 20)/2} cy={(SIZE+20)/2} r={r} stroke={c.line} strokeWidth={RING} fill="none" />
                 <ARing cx={(SIZE + 20) / 2} cy={(SIZE + 20) / 2} r={r} stroke={c.accent} strokeWidth={RING} strokeLinecap="round" fill="none" strokeDasharray={round} animatedProps={ring} />
               </Svg>
             ) : null}
@@ -114,15 +127,18 @@ export function SpeakPanel({ value, onText, placeholder }: { value: string; onTe
                 width: SIZE - 20,
                 height: SIZE - 20,
                 borderRadius: SIZE / 2,
-                backgroundColor: c.accent,
+                backgroundColor: c.hero,
                 alignItems: 'center',
                 justifyContent: 'center',
-                transform: [{ scale: pressed ? 0.95 : 1 }],
+                transform: [{ scale: pressed && !reduce ? 0.97 : 1 }],
               })}>
-              <Icon name={listening ? 'stop' : 'mic'} color={c.onAccent} size={52} />
+              <View pointerEvents="none" style={{flexDirection:'row', gap:8, marginTop:-9}}>
+                {[0,1,2].map(i => <VoiceBar key={i} level={pulse} idle={idle} i={i} />)}
+              </View>
+              <View style={{ marginTop:8 }}><Icon name={listening ? 'stop' : 'mic'} color={c.onHero} size={21} /></View>
             </Pressable>
           </View>
-          <Txt v="strong" accessibilityLiveRegion="polite">
+          <Txt v="strong" color={listening ? c.accent : c.ink} accessibilityLiveRegion="polite">
             {listening ? (speech.secondsLeft <= 15 ? fill(S.round.secondsLeft, { n: speech.secondsLeft }) : S.round.tapToStop) : value ? S.round.tapToAdd : S.round.tapToSpeak}
           </Txt>
         </View>

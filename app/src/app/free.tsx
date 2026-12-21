@@ -5,7 +5,7 @@ import { Round } from '../round/Round.tsx';
 import { getState } from '../store.ts';
 import { S } from '../strings.ts';
 import { useTheme } from '../theme.ts';
-import { Button, Screen, TopBar, Txt } from '../ui.tsx';
+import { Card, Button, Screen, TopBar, Txt } from '../ui.tsx';
 
 export default function FreeScreen() {
   const { c } = useTheme();
@@ -14,8 +14,10 @@ export default function FreeScreen() {
   if (allowed) return <Round lesson={null} />;
   return (
     <Screen header={<TopBar title={S.free.title} />} footer={<Button title={S.account.seePlan} onPress={() => router.replace('/account')} />}>
+      <Card tone="accent">
       <Txt v="heading">{S.account.freeUsed}</Txt>
       <Txt color={c.soft}>{S.account.proPoints[1]}</Txt>
+      </Card>
     </Screen>
   );
 }

@@ -1,11 +1,13 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
-import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { memo, useState, type ReactNode } from 'react';
+import Animated, { useAnimatedStyle, useSharedValue, useReducedMotion, withSpring, useAnimatedScrollHandler } from 'react-native-reanimated';
+import { Image, TextInput, type TextInputProps, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Circle, Path, Rect } from 'react-native-svg';
-import { S } from './strings.ts';
-import { TOUCH, radius, space, type, useTheme } from './theme.ts';
+import Svg, { Circle, Defs, Path, RadialGradient, Stop, Rect } from 'react-native-svg';
+import { interFor } from './fonts.ts';
+import { APP_NAME, S } from './strings.ts';
+import { TOUCH, radius, space, type, useTheme, springs, depth } from './theme.ts';
 
 type Variant = keyof typeof type;
 
@@ -15,7 +17,34 @@ const GROW: Record<Variant, number> = { display: 1.25, title: 1.3, heading: 1.5,
 
 export function Txt({ v = 'body', color, style, ...rest }: TextProps & { v?: Variant; color?: string }) {
   const { c } = useTheme();
-  return <Text maxFontSizeMultiplier={GROW[v]} {...rest} style={[type[v], { color: color ?? c.ink }, style as StyleProp<TextStyle>]} />;
+  // Each Inter weight is its own font file, so the weight asked for picks the family and the
+  // weight itself is cleared: Android would otherwise thicken the letters a second time.
+  const flat = StyleSheet.flatten([type[v], style as StyleProp<TextStyle>]) as TextStyle;
+  const own = flat.fontFamily && !flat.fontFamily.startsWith('Inter_');
+  const face: TextStyle = { fontFamily: own ? flat.fontFamily : interFor(flat.fontWeight, flat.fontStyle === 'italic'), fontWeight: 'normal', fontStyle: 'normal' };
+  return <Text maxFontSizeMultiplier={GROW[v]} {...rest} style={[type[v], { color: color ?? c.ink }, style as StyleProp<TextStyle>, face]} />;
+}
+
+// The brand mark from the website: a speech bubble holding three rising bars.
+export function Mark({ size = 32, bubble, bars }: { size?: number; bubble?: string; bars?: string }) {
+  const { c, dark } = useTheme();
+  return (
+    <Svg width={size} height={(size * 38) / 40} viewBox="0 0 40 38" accessibilityElementsHidden importantForAccessibility="no">
+      <Path fill={bubble ?? (dark ? c.cta : c.ink)} d="M0 9Q0 1 8 1H32Q40 1 40 9V21Q40 29 32 29H20L10 36Q8 37 8 35V29Q0 29 0 21Z" />
+      <Path stroke={bars ?? (dark ? c.onCta : c.cta)} strokeWidth={4.6} strokeLinecap="round" d="M11.7 17v4m8.3-9v9m8.3-14v14" />
+    </Svg>
+  );
+}
+
+export function Wordmark({ size = 24 }: { size?: number }) {
+  return (
+    <View accessible accessibilityRole="header" accessibilityLabel={APP_NAME} style={{ flexDirection: 'row', alignItems: 'center', gap: size * 0.4 }}>
+      <Mark size={size * 1.45} />
+      <Txt v="title" maxFontSizeMultiplier={1.2} style={{ fontSize: size, lineHeight: size * 1.25, letterSpacing: -size * 0.058 }}>
+        {APP_NAME}
+      </Txt>
+    </View>
+  );
 }
 
 export function Label({ children, color }: { children: ReactNode; color?: string }) {
@@ -34,6 +63,8 @@ export function tap(kind: 'light' | 'medium' | 'success' | 'select' = 'light') {
   else Haptics.impactAsync(kind === 'medium' ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light).catch(() => {});
 }
 
+const Touch = Animated.createAnimatedComponent(Pressable);
+
 export function Button({
   title,
   onPress,
@@ -50,10 +81,15 @@ export function Button({
   style?: StyleProp<ViewStyle>;
 }) {
   const { c } = useTheme();
-  const bg = kind === 'primary' ? c.accent : kind === 'quiet' ? c.sunk : 'transparent';
-  const fg = kind === 'primary' ? c.onAccent : c.ink;
+  const reduce = useReducedMotion();
+  const scale = useSharedValue(1);
+  const press = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  const bg = kind === 'primary' ? c.cta : kind === 'quiet' ? c.sunk : 'transparent';
+  const fg = kind === 'primary' ? c.onCta : c.ink;
   return (
-    <Pressable
+    <Touch
+      onPressIn={() => { if (!reduce) scale.set(withSpring(0.97, springs.snappy)); }}
+      onPressOut={() => { scale.set(withSpring(1, springs.snappy)); }}
       accessibilityRole="button"
       accessibilityLabel={title}
       accessibilityState={{ disabled: !!disabled }}
@@ -62,7 +98,7 @@ export function Button({
         tap(kind === 'primary' ? 'medium' : 'light');
         onPress();
       }}
-      style={({ pressed }) => [
+      style={[
         {
           minHeight: kind === 'ghost' ? TOUCH : 58,
           borderRadius: radius.pill,
@@ -73,23 +109,23 @@ export function Button({
           alignItems: 'center',
           justifyContent: 'center',
           gap: space.s,
-          opacity: disabled ? 0.45 : pressed ? 0.85 : 1,
-          transform: [{ scale: pressed ? 0.98 : 1 }],
+          opacity: disabled ? 0.6 : 1,
+          ...(kind === 'primary' ? depth(c) : {}),
         },
-        style,
+        style, press,
       ]}>
       {icon}
       <Txt v="strong" color={fg} style={{ textAlign: 'center', flexShrink: 1 }}>
         {title}
       </Txt>
-    </Pressable>
+    </Touch>
   );
 }
 
 export function Card({ children, style, tone = 'card' }: { children: ReactNode; style?: StyleProp<ViewStyle>; tone?: 'card' | 'sunk' | 'hero' | 'accent' }) {
   const { c } = useTheme();
   const bg = tone === 'hero' ? c.hero : tone === 'sunk' ? c.sunk : tone === 'accent' ? c.accentSoft : c.card;
-  return <View style={[{ backgroundColor: bg, borderRadius: radius.l, padding: space.xl, borderWidth: tone === 'card' ? 1 : 0, borderColor: c.line }, style]}>{children}</View>;
+  return <View style={[tone === 'sunk' ? null : depth(c, tone === 'hero'), { backgroundColor: bg, borderRadius: radius.l, padding: space.xl, borderWidth: tone === 'card' ? 1 : 0, borderColor: c.line }, style]}>{children}</View>;
 }
 
 export function Pill({ text, tone = 'low' }: { text: string; tone?: 'low' | 'good' | 'mid' | 'accent' }) {
@@ -98,7 +134,7 @@ export function Pill({ text, tone = 'low' }: { text: string; tone?: 'low' | 'goo
   const fg = { low: c.soft, good: c.good, mid: c.mid, accent: c.accent }[tone];
   return (
     <View style={{ backgroundColor: bg, borderRadius: radius.pill, paddingHorizontal: space.m, paddingVertical: 5, alignSelf: 'flex-start' }}>
-      <Txt v="label" color={fg}>
+      <Txt v="label" color={fg} style={{ letterSpacing: 0.2 }}>
         {text}
       </Txt>
     </View>
@@ -121,16 +157,20 @@ export function Screen({
   pad?: boolean;
 }) {
   const { c } = useTheme();
+  const reduce = useReducedMotion();
+  const offset = useSharedValue(0);
+  const onScroll = useAnimatedScrollHandler(e => { offset.value = Math.max(0, Math.min(1, e.contentOffset.y / 72)); });
+  const title = useAnimatedStyle(() => ({ transform: [{scale: reduce ? 1 : 1 - offset.value * 0.035}] }));
   const body = { paddingHorizontal: pad ? space.xl : 0, paddingTop: space.m, paddingBottom: space.xl, gap: space.l };
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.ground }} edges={['top', 'bottom', 'left', 'right']}>
       {/* Keeps the one main button above the keyboard when the learner types. */}
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-        {header}
+        {header ? <Animated.View style={title}>{header}</Animated.View> : null}
       {scroll ? (
-        <ScrollView contentContainerStyle={[body, { flexGrow: 1 }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+        <Animated.ScrollView onScroll={header ? onScroll : undefined} scrollEventThrottle={16} contentContainerStyle={[body, { flexGrow: 1 }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           {children}
-        </ScrollView>
+        </Animated.ScrollView>
       ) : (
         <View style={[body, { flex: 1 }]}>{children}</View>
       )}
@@ -150,7 +190,7 @@ export function TopBar({ title, onBack, right, close }: { title?: string; onBack
         onPress={onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/')))}
         hitSlop={8}
         style={{ width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center' }}>
-        <Icon name={close ? 'close' : 'back'} color={c.ink} />
+        <View style={{ width: 36, height: 36, borderRadius: 18, borderColor: c.ink, borderWidth: 1.4, alignItems: 'center', justifyContent: 'center' }}><Icon size={20} name={close ? 'close' : 'back'} color={c.ink} /></View>
       </Pressable>
       <View style={{ flex: 1, paddingHorizontal: space.xs }}>
         {title ? (
@@ -215,4 +255,71 @@ export function Dot({ color, size = 8 }: { color: string; size?: number }) {
 
 export function Row({ children, style, gap = space.m }: { children: ReactNode; style?: StyleProp<ViewStyle>; gap?: number }) {
   return <View style={[{ flexDirection: 'row', alignItems: 'center', gap }, style]}>{children}</View>;
+}
+
+// Android decodes the bundled source at display size. Keep geometry and the source ID
+// outside React so Home and Welcome share the resource and constant wire paths.
+const voiceArt = require('../assets/images/voice.webp');
+const wirePaths = Array.from({length:16}, (_,i) =>
+  `M0 ${165 - i*3} C85 ${10 + i*7} 217 ${281 - i*5} 360 ${32 + i*4}`);
+export const VoiceArt = memo(function VoiceArt({ size, hero = false }: { size: number; hero?: boolean }) {
+  const { c, dark } = useTheme();
+  const h = size * 0.77;
+  return (
+    <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+      style={{ width: size, height: h, alignItems: 'center', justifyContent: 'center' }}>
+      <Svg width={size * 1.35} height={h * 1.16} viewBox="0 0 360 232" style={{ position: 'absolute' }}>
+        <Defs>
+          <RadialGradient id="aura" cx="50%" cy="48%" rx="51%" ry="52%">
+            <Stop offset="0" stopColor={c.glow} stopOpacity={hero || dark ? 0.34 : 0.68} />
+            <Stop offset="1" stopColor={c.glow} stopOpacity={0} />
+          </RadialGradient>
+        </Defs>
+        <Rect width="360" height="232" fill="url(#aura)" />
+        {Array.from({ length: hero ? 6 : 16 }, (_, i) =>
+          <Path key={i} d={wirePaths[i]}
+            fill="none" stroke={c.cta} strokeOpacity={0.21 + i * 0.012} strokeWidth={0.8} />)}
+        <Path d="M53 32 Q54 47 68 48 Q54 49 53 64 Q52 49 38 48 Q52 47 53 32Z" fill={hero ? c.onHero : c.ink} />
+        <Path d="M37 57 Q38 65 46 66 Q38 67 37 75 Q36 67 28 66 Q36 65 37 57Z" fill={c.cta} />
+      </Svg>
+      <Image resizeMethod="resize" source={voiceArt} resizeMode="contain" fadeDuration={0} style={{ width: size, height: h }} />
+    </View>
+  );
+});
+
+export function Field({ style, onFocus, onBlur, digits, ...props }: TextInputProps & { digits?: boolean }) {
+  const { c } = useTheme();
+  const [focus, setFocus] = useState(false);
+  const value = props.value ?? '';
+  const input = <TextInput {...props} onFocus={e => { setFocus(true); onFocus?.(e); }}
+    onBlur={e => { setFocus(false); onBlur?.(e); }} selectionColor={c.accent}
+    style={digits ? [StyleSheet.absoluteFill, { opacity: 0.01 }] : [style, { minHeight: 56, borderWidth: 1.5, borderRadius: radius.m, borderColor: focus ? c.accent : c.line, backgroundColor: focus ? c.card : c.sunk }]} />;
+  if (!digits) return input;
+  return (
+    <View>
+      <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flexDirection:'row', gap: 5 }}>
+        {Array.from({ length: 6 }, (_, i) =>
+          <View key={i} style={{ flex: 1, minHeight: 56, borderRadius: radius.s, borderWidth: 1.5, justifyContent: 'center', alignItems: 'center',
+            backgroundColor: value[i] ? c.accentSoft : c.sunk, borderColor: focus && Math.min(5,value.length) === i ? c.accent : c.line }}>
+            <Txt v="heading" maxFontSizeMultiplier={1.2}>{value[i] ?? ''}</Txt>
+          </View>)}
+      </View>
+      {input}
+    </View>
+  );
+}
+
+const emblems = [
+  'M5 17V9m5 11V4m5 12V8m5 6v-4',
+  'M3 13h5l3-8 4 14 3-7h3',
+  'M4 5h9m-9 7h16M4 19h12',
+  'M5 18 18 5M8 5h10v10M5 9v9h9',
+  'm3 12 6 6L21 5M3 6h5m8 13h5',
+  'M3 5h12v10H9l-4 3v-3H3ZM18 9h3v11l-4-2h-5',
+];
+export function Emblem({ index }: { index: number }) {
+  const { c } = useTheme();
+  return <View style={{ width: 42, height: 42, alignItems:'center', justifyContent:'center', borderRadius: 15, backgroundColor:c.accentSoft }}>
+    <Svg width={25} height={25} viewBox="0 0 24 24"><Path d={emblems[index % emblems.length]} stroke={c.accent} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" fill="none" /></Svg>
+  </View>;
 }

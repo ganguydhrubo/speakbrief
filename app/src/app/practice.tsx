@@ -5,7 +5,7 @@ import { LESSONS } from '../content.ts';
 import { MISSION_MODES } from '../core.ts';
 import { S, fill } from '../strings.ts';
 import { radius, space, useTheme } from '../theme.ts';
-import { Button, Card, Icon, Label, Row, Screen, Txt, tap } from '../ui.tsx';
+import { Emblem, Button, Card, Icon, Label, Row, Screen, Txt, tap } from '../ui.tsx';
 
 export default function Practice() {
   const { c } = useTheme();
@@ -19,10 +19,10 @@ export default function Practice() {
           {S.practice.freeTitle}
         </Txt>
         <Txt color={c.onHeroSoft}>{S.practice.freeBody}</Txt>
-        <Button title={S.practice.freeStart} icon={<Icon name="mic" color={c.onAccent} />} onPress={() => router.push('/free')} />
+        <Button title={S.practice.freeStart} icon={<Icon name="mic" color={c.onCta} />} onPress={() => router.push('/free')} />
       </Card>
       <Label>{S.practice.modesTitle}</Label>
-      {MISSION_MODES.map((m) => (
+      {MISSION_MODES.map((m, index) => (
         <Pressable
           key={m}
           accessibilityRole="button"
@@ -33,6 +33,7 @@ export default function Practice() {
           }}
           style={({ pressed }) => ({ backgroundColor: c.card, borderRadius: radius.m, borderWidth: 1, borderColor: c.line, padding: space.l, opacity: pressed ? 0.85 : 1 })}>
           <Row style={{ justifyContent: 'space-between' }}>
+            <Emblem index={index} />
             <Txt v="heading" style={{ flex: 1 }}>
               {S.modes[m].name}
             </Txt>

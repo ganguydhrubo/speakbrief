@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { ScrollView, View } from 'react-native';
 import type { Result } from '../core.ts';
 import { KIND_NAMES } from '../strings.ts';
@@ -7,19 +8,19 @@ import { Icon, Label, Row, Txt } from '../ui.tsx';
 // Draws what the AI made as the thing itself: slides look like slides, a table like a table.
 // The same component draws the first try, the second try and the lesson samples, so a
 // side-by-side comparison is always like for like.
-export function ResultView({ result }: { result: Result }) {
+export const ResultView = memo(function ResultView({ result }: { result: Result }) {
   const { c } = useTheme();
   return (
-    <View accessible={false} style={{ backgroundColor: c.card, borderRadius: radius.m, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }}>
-      <View style={{ paddingHorizontal: space.l, paddingTop: space.m, paddingBottom: space.s }}>
-        <Label>{KIND_NAMES[result.kind]}</Label>
+    <View accessible={false} style={{ backgroundColor: c.card, borderRadius: radius.l, borderWidth: 1, borderColor: c.line, overflow: 'hidden' }}>
+      <View style={{ paddingHorizontal: space.l, paddingVertical: space.m, backgroundColor:c.hero, marginBottom:space.m }}>
+        <Label color={c.cta}>{KIND_NAMES[result.kind]}</Label>
       </View>
       <View style={{ paddingHorizontal: space.l, paddingBottom: space.l, gap: space.m }}>
         <Body result={result} />
       </View>
     </View>
   );
-}
+});
 
 function Body({ result: r }: { result: Result }) {
   const { c } = useTheme();

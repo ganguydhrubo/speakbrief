@@ -1,14 +1,14 @@
 import * as Crypto from 'expo-crypto';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { Pressable, TextInput, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { AI_PRESETS, AiError, listModels, type AiPreset } from '../../../shared/ai.ts';
 import { serverUrl } from '../api.ts';
 import { loadSecrets, setAiKey } from '../secrets.ts';
 import { setState, useStore } from '../store.ts';
 import { APP_NAME, S } from '../strings.ts';
 import { radius, space, type, useTheme } from '../theme.ts';
-import { Button, Card, Icon, Label, Pill, Row, Screen, TopBar, Txt, tap } from '../ui.tsx';
+import { Field, Button, Card, Icon, Label, Pill, Row, Screen, TopBar, Txt, tap } from '../ui.tsx';
 
 const b64url = (b64: string) => b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
@@ -174,7 +174,7 @@ export default function Connect() {
           </Pressable>
           {open === p.id ? (
             <View style={{ gap: space.m }}>
-              <TextInput
+              <Field
                 value={key}
                 onChangeText={setKey}
                 placeholder={S.connect.key}

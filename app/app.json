@@ -75,7 +75,8 @@
       ],
       "expo-secure-store",
       "expo-web-browser",
-      "./plugins/short-native-path.js"
+      "./plugins/short-native-path.js",
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true,

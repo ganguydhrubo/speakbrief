@@ -128,6 +128,9 @@ test('every text and ground pair the app uses meets AA (4.5:1) in light and dark
   for (const [name, p] of Object.entries(palettes)) {
     const pairs: [string, string, string][] = [
       ['ink on ground', p.ink, p.ground],
+      ['ink on swash', p.ink, p.swash],
+      ['saffron on ink', p.cta, p.hero],
+      ['accent on sunk', p.accent, p.sunk],
       ['ink on card', p.ink, p.card],
       ['ink on sunk', p.ink, p.sunk],
       ['soft on ground', p.soft, p.ground],
@@ -139,6 +142,7 @@ test('every text and ground pair the app uses meets AA (4.5:1) in light and dark
       ['ink on accentSoft', p.ink, p.accentSoft],
       ['soft on accentSoft', p.soft, p.accentSoft],
       ['onAccent on accent', p.onAccent, p.accent],
+      ['onCta on cta', p.onCta, p.cta],
       ['good on goodSoft', p.good, p.goodSoft],
       ['mid on midSoft', p.mid, p.midSoft],
       ['ink on midSoft', p.ink, p.midSoft],

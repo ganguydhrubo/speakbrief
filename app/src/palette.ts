@@ -1,12 +1,14 @@
-// Ink and saffron: a deep ink ground with one warm accent. Every text pair used in the app
+// Ink and saffron, the same values as the website: ink, paper, one saffron for main buttons
+// (cta) and rust for small accents. Every text pair used in the app
 // meets WCAG AA (4.5:1); the ratios are checked in palette.test.ts.
 export const palettes = {
   light: {
     ground: '#FBF7F0',
+    glow: '#FFCB77', swash: '#FFAE42', shadow: '#14213D',
     card: '#FFFFFF',
     sunk: '#F1EADD',
     ink: '#14213D',
-    soft: '#4E5872',
+    soft: '#455069',
     line: '#DDD3C2',
     accent: '#9A4508',
     onAccent: '#FFFFFF',
@@ -21,9 +23,12 @@ export const palettes = {
     hero: '#14213D',
     onHero: '#FBF7F0',
     onHeroSoft: '#C7CEDF',
+    cta: '#FFB454',
+    onCta: '#14213D',
   },
   dark: {
     ground: '#0C1322',
+    glow: '#FFBE62', swash: '#7A4A10', shadow: '#030813',
     card: '#172238',
     sunk: '#101A2D',
     ink: '#F4EFE6',
@@ -42,6 +47,8 @@ export const palettes = {
     hero: '#1D2B49',
     onHero: '#F4EFE6',
     onHeroSoft: '#B9C2D8',
+    cta: '#FFB454',
+    onCta: '#14213D',
   },
 } as const;
 
