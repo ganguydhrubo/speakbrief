@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Pressable, TextInput } from 'react-native';
+import { getConfig } from '../api.ts';
 import { refreshQuota } from '../coach.ts';
 import { LanguagePicker, ReminderPicker } from '../components/Pickers.tsx';
 import { setReminder } from '../reminder.ts';
@@ -79,6 +80,7 @@ export default function Settings() {
           onChangeText={setUrl}
           onEndEditing={() => {
             setState((s) => ({ ...s, settings: { ...s.settings, coachUrl: url.trim() }, quota: null }));
+            getConfig();
             refreshQuota();
           }}
           placeholder="https://"
@@ -91,6 +93,8 @@ export default function Settings() {
         />
       </Card>
 
+      <Button kind="quiet" title={S.account.title} icon={<Icon name="user" color={c.ink} size={20} />} onPress={() => router.push('/account')} />
+      <Button kind="quiet" title={S.connect.title} icon={<Icon name="link" color={c.ink} size={20} />} onPress={() => router.push('/connect')} />
       <Button kind="quiet" title={S.settings.privacy} icon={<Icon name="check" color={c.ink} size={20} />} onPress={() => router.push('/privacy')} />
       <Button kind="ghost" title={S.settings.erase} onPress={erase} />
       <Txt v="small" color={c.soft} style={{ textAlign: 'center' }}>

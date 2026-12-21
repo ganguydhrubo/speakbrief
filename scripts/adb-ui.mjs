@@ -40,7 +40,9 @@ export function find(label, list = nodes()) {
   // Labels are drawn in capitals in places, so matching ignores case.
   const low = typeof label === 'string' ? label.toLowerCase() : null;
   const has = (n) => (low !== null ? n.text.toLowerCase().startsWith(low) || n.desc.toLowerCase().startsWith(low) : label.test(n.text) || label.test(n.desc));
-  return list.find(has);
+  // An exact match wins over a longer text that merely starts the same way.
+  const exact = low !== null ? list.find((n) => n.text.toLowerCase() === low || n.desc.toLowerCase() === low) : undefined;
+  return exact ?? list.find(has);
 }
 
 export async function waitFor(label, ms = 20000) {

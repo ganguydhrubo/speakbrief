@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Alert, BackHandler, Pressable, View } from 'react-native';
 import Animated, { Easing, FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { captureRef } from 'react-native-view-shot';
+import { saveProgress } from '../api.ts';
 import { askCoach, type Coached } from '../coach.ts';
 import { PartsMeter, ScoreDial } from '../components/Meter.tsx';
 import { ResultView } from '../components/ResultView.tsx';
@@ -108,6 +109,8 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
       const a = { missionId: lesson?.id ?? 'free', day: dayOf(new Date()), first: briefScore(first.coach.scores), best: briefScore(best.coach.scores) };
       const before = getState();
       setState((s) => ({ ...finishRound(s, a, best.coach.scores), firstRunDone: true }));
+      // Sent to the account if there is one; a failure here costs nothing, it is sent next time.
+      saveProgress();
       const after = getState();
       const lv = levelFor(after.xp).level;
       setSaved({
@@ -124,7 +127,9 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
 
   const note = (coached: Coached): string | null => {
     if (!coached.coach.safe) return S.round.unsafe;
-    if (coached.source === 'live') return S.round.resultFromYou;
+    if (coached.source === 'live' || coached.source === 'own') return S.round.resultFromYou;
+    if (coached.source === 'ownFailed') return S.errors.ownFailed;
+    if (coached.source === 'fallback' && getState().ai) return S.errors.ownDown;
     if (coached.source === 'limit') return fill(S.errors.limit, { limit: coached.quota?.limit ?? 15 });
     if (coached.source === 'fallback') return S.errors.coachDown;
     return lesson ? S.round.resultSample : S.free.onPhone;
@@ -260,7 +265,7 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.xl }}>
           <Thinking />
           <Txt v="heading" style={{ textAlign: 'center' }} accessibilityLiveRegion="polite">
-            {!lesson && getState().settings.coachUrl ? S.round.thinking : S.round.thinkingPhone}
+            {getState().ai || (!lesson && getState().settings.coachUrl) ? S.round.thinking : S.round.thinkingPhone}
           </Txt>
           <SlowNote />
         </View>
@@ -276,7 +281,7 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
           <Txt v="title">{S.round.resultTitle}</Txt>
           <Quote text={cleanForDisplay(firstText, locale)} />
           <ResultView result={first.coach.result} />
-          <SourceNote text={note(first)} live={first.source === 'live'} />
+          <SourceNote text={note(first)} live={first.source === 'live' || first.source === 'own'} />
         </Animated.View>
       </Screen>
     );
@@ -313,13 +318,13 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
             </View>
           </Row>
           <PartsMeter scores={co.scores} />
-          {mode === 'spot' ? <SourceNote text={first.source === 'live' ? null : note(first)} live={false} /> : null}
+          {mode === 'spot' ? <SourceNote text={first.source === 'live' || first.source === 'own' ? null : note(first)} live={false} /> : null}
           {weak.map((s, i) => (
             <Animated.View key={s.skill} entering={FadeInDown.delay(500 + i * 140).duration(360)}>
               <GapCard s={s} tip={co.fixes.find((f) => f.skill === s.skill)?.tip} />
             </Animated.View>
           ))}
-          {!lesson ? <CleanBrief text={co.betterBrief} live={first.source === 'live'} /> : null}
+          {!lesson ? <CleanBrief text={co.betterBrief} live={first.source === 'live' || first.source === 'own'} /> : null}
         </Animated.View>
       </Screen>
     );
@@ -331,7 +336,7 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
     return (
       <Screen header={header} footer={<Button title={lesson ? S.round.seeModel : S.round.finish} onPress={() => (lesson ? setStep('model') : finish())} />}>
         <SideBySide first={first} second={second} before={before} />
-        {!lesson ? <CleanBrief text={second.coach.betterBrief} live={second.source === 'live'} /> : null}
+        {!lesson ? <CleanBrief text={second.coach.betterBrief} live={second.source === 'live' || second.source === 'own'} /> : null}
       </Screen>
     );
   }
@@ -552,7 +557,7 @@ function SideBySide({ first, second, before }: { first: Coached; second: Coached
         <Label color={showing === 'after' ? c.accent : c.soft}>{showing === 'after' ? S.round.after : S.round.before}</Label>
         <ResultView result={showing === 'after' ? second.coach.result : before} />
       </Animated.View>
-      {second.source !== 'live' ? <SourceNote text={second.coach.safe ? (second.source === 'phone' ? S.round.resultSample : S.errors.coachDown) : S.round.unsafe} live={false} /> : <SourceNote text={S.round.resultFromYou} live />}
+      {second.source === 'live' || second.source === 'own' ? <SourceNote text={S.round.resultFromYou} live /> : <SourceNote text={second.coach.safe ? (second.source === 'phone' ? S.round.resultSample : second.source === 'ownFailed' ? S.errors.ownFailed : S.errors.coachDown) : S.round.unsafe} live={false} />}
     </View>
   );
 }

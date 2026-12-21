@@ -2,8 +2,9 @@ import Constants from 'expo-constants';
 import * as Crypto from 'expo-crypto';
 import * as Localization from 'expo-localization';
 import Storage from 'expo-sqlite/kv-store';
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { freshState, type State } from './progress.ts';
+import { setAiKey, setSessionToken } from './secrets.ts';
 
 const KEY = 'speakbrief.state.v1';
 
@@ -52,6 +53,13 @@ export function useStore<T>(pick: (s: State) => T): T {
   );
 }
 
+// The time a screen opened. Plans and locks are judged against this one moment, so a screen
+// does not change under the learner's thumb.
+export function useNow(): number {
+  const [now] = useState(() => Date.now());
+  return now;
+}
+
 // "Erase my data": everything goes, including the device id.
 export function eraseAll(): void {
   const coachUrl = (Constants.expoConfig?.extra?.coachUrl as string | undefined) ?? '';
@@ -61,6 +69,8 @@ export function eraseAll(): void {
   } catch {
     // Nothing to remove.
   }
+  setSessionToken(null);
+  setAiKey(null);
   state = freshState(Crypto.randomUUID(), locale, coachUrl);
   listeners.forEach((l) => l());
 }

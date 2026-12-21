@@ -5,15 +5,16 @@ import { KIND_NAMES, S } from '../strings.ts';
 import { radius, space, useTheme } from '../theme.ts';
 import { Icon, Row, Txt, tap } from '../ui.tsx';
 
-export function LessonRow({ lesson, best, showMode }: { lesson: Lesson; best: number | null; showMode?: boolean }) {
+export function LessonRow({ lesson, best, showMode, locked }: { lesson: Lesson; best: number | null; showMode?: boolean; locked?: boolean }) {
   const { c } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${lesson.title}. ${S.levels[lesson.level]}.${best !== null ? ` ${best}` : ''}`}
+      accessibilityLabel={`${lesson.title}. ${S.levels[lesson.level]}.${best !== null ? ` ${best}` : ''}${locked ? ` ${S.account.locked}` : ''}`}
       onPress={() => {
         tap();
-        router.push({ pathname: '/round/[id]', params: { id: lesson.id } });
+        if (locked) router.push('/account');
+        else router.push({ pathname: '/round/[id]', params: { id: lesson.id } });
       }}
       style={({ pressed }) => ({ backgroundColor: c.card, borderRadius: radius.m, borderWidth: 1, borderColor: c.line, padding: space.l, opacity: pressed ? 0.85 : 1 })}>
       <Row gap={space.m}>
@@ -32,7 +33,7 @@ export function LessonRow({ lesson, best, showMode }: { lesson: Lesson; best: nu
             {S.levels[lesson.level]} {'·'} {showMode && lesson.mode !== 'mission' ? S.modes[lesson.mode].name : KIND_NAMES[lesson.resultKind]}
           </Txt>
         </View>
-        <Icon name="chevron" color={c.soft} size={20} />
+        <Icon name={locked ? 'lock' : 'chevron'} color={c.soft} size={20} />
       </Row>
     </Pressable>
   );

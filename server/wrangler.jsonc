@@ -30,6 +30,8 @@
     // Shown by the app and the website. The price itself is set on the product in Dodo.
     "PRICE_LABEL": "",
     "WEBSITE_URL": "",
+    // "on" keeps harder lessons and unlimited free practice for the paid plan. "off" opens everything.
+    // Not set here so a local .dev.vars can turn it on. For the live Worker add "PAYWALL": "on" to this list.
     // "live" for real payments. Anything else uses Dodo's test site.
     "DODO_MODE": "test",
     "DODO_PRODUCT_ID": "",

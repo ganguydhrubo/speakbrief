@@ -164,7 +164,7 @@ export function TopBar({ title, onBack, right, close }: { title?: string; onBack
   );
 }
 
-export type IconName = 'back' | 'close' | 'mic' | 'stop' | 'play' | 'check' | 'flame' | 'home' | 'grid' | 'chart' | 'gear' | 'share' | 'copy' | 'keyboard' | 'chevron' | 'arrowUp' | 'moon';
+export type IconName = 'back' | 'close' | 'mic' | 'stop' | 'play' | 'check' | 'flame' | 'home' | 'grid' | 'chart' | 'gear' | 'share' | 'copy' | 'keyboard' | 'chevron' | 'arrowUp' | 'moon' | 'lock' | 'user' | 'link';
 
 const PATHS: Record<IconName, string> = {
   back: 'M15 5l-7 7 7 7',
@@ -184,6 +184,9 @@ const PATHS: Record<IconName, string> = {
   chevron: 'M9 5l7 7-7 7',
   arrowUp: 'M12 19V5M6 11l6-6 6 6',
   moon: 'M20 14a8 8 0 1 1-9-10 6.500 6.500 0 0 0 9 10z',
+  lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0',
+  link: 'M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1',
 };
 
 export function Icon({ name, color, size = 24, filled }: { name: IconName; color: string; size?: number; filled?: boolean }) {

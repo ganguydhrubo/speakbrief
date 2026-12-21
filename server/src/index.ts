@@ -36,6 +36,7 @@ type Env = ProviderEnv &
     DEV_AUTH?: string;
     PRICE_LABEL?: string;
     WEBSITE_URL?: string;
+    PAYWALL?: string;
   };
 
 // One small object per counting key ("2026-12-21:<device or account>"). A Durable Object
@@ -172,8 +173,20 @@ export default {
           billing: billingState(env),
           priceLabel: env.PRICE_LABEL || '',
           websiteUrl: env.WEBSITE_URL || '',
+          // "on" makes lessons above the first level and unlimited free practice paid features.
+          paywall: ['on', '1', 'true', 'yes'].includes(String(env.PAYWALL ?? '').toLowerCase()),
           limits: { free: freeLimit, pro: proLimit },
         });
+
+      // Sign in with OpenRouter: OpenRouter sends the browser here with a one-time code, and
+      // this hands it to the app. The code is useless without the secret the app kept, so the
+      // server never has the means to get the learner's key.
+      case 'GET /oauth/openrouter': {
+        const code = url.searchParams.get('code') ?? '';
+        const state = url.searchParams.get('state') ?? '';
+        if (!/^[A-Za-z0-9._~-]{1,400}$/.test(code) || !/^[A-Za-z0-9._~-]{1,200}$/.test(state)) return refuse(400, 'bad_request', 'The sign-in did not complete.');
+        return new Response(null, { status: 302, headers: { location: `speakbrief://connect?provider=openrouter&code=${encodeURIComponent(code)}&state=${encodeURIComponent(state)}`, 'cache-control': 'no-store' } });
+      }
 
       case 'GET /quota': {
         const deviceId = url.searchParams.get('deviceId') ?? '';

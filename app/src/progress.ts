@@ -36,7 +36,35 @@ export type State = {
   streak: Streak;
   xp: number;
   quota: { used: number; limit: number; day: string } | null;
+  // The signed-in account, as last told by the server. The session token itself is kept in
+  // the phone's secure store, not here.
+  account: { email: string; proUntil: number | null; proSource: string | null } | null;
+  // The learner's own AI, if they connected one. The key is kept in the secure store.
+  ai: { presetId: string; name: string; kind: 'openai' | 'anthropic' | 'gemini'; baseUrl: string; model: string; via: 'key' | 'openrouter' } | null;
+  // Free practice rounds done today, for the free plan's daily allowance.
+  freeRounds: { day: string; used: number };
+  // True when the server says some lessons are for the paid plan. Off by default.
+  paywall: boolean;
 };
+
+// What the free plan includes. Everything else needs the paid plan.
+export const FREE_LEVEL = 1;
+export const FREE_PRACTICE_PER_DAY = 1;
+
+export function isPro(state: Pick<State, 'account'>, nowMs: number): boolean {
+  return !!state.account && state.account.proUntil !== null && state.account.proUntil * 1000 > nowMs;
+}
+
+// A lesson is locked only when the paywall is on, the lesson is above the free level, and the
+// account has no paid time.
+export function isLocked(state: Pick<State, 'account' | 'paywall'>, level: number, nowMs: number): boolean {
+  return state.paywall && level > FREE_LEVEL && !isPro(state, nowMs);
+}
+
+export function freePracticeLeft(state: Pick<State, 'freeRounds' | 'account' | 'paywall'>, today: string, nowMs: number): number | null {
+  if (!state.paywall || isPro(state, nowMs)) return null; // no limit
+  return Math.max(0, FREE_PRACTICE_PER_DAY - (state.freeRounds.day === today ? state.freeRounds.used : 0));
+}
 
 export const MAX_RESTS = 2;
 export const REST_EVERY = 5;
@@ -54,6 +82,10 @@ export function freshState(deviceId: string, locale: string, coachUrl = ''): Sta
     streak: { count: 0, lastDay: null, rests: 0, usedRest: false },
     xp: 0,
     quota: null,
+    account: null,
+    ai: null,
+    freeRounds: { day: '', used: 0 },
+    paywall: false,
   };
 }
 
@@ -134,8 +166,10 @@ export function xpFor(first: number, best: number): number {
 }
 
 export function finishRound(state: State, a: Attempt, scores: SkillScore[]): State {
+  const free = a.missionId === 'free';
   return {
     ...state,
+    freeRounds: free ? { day: a.day, used: (state.freeRounds.day === a.day ? state.freeRounds.used : 0) + 1 } : state.freeRounds,
     attempts: [...state.attempts, a].slice(-400),
     skills: addScores(state.skills, scores),
     streak: bumpStreak(state.streak, a.day),

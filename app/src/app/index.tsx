@@ -1,12 +1,11 @@
 import { Redirect, router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
-import { triesLeft } from '../coach.ts';
 import { BottomNav } from '../components/BottomNav.tsx';
 import { ScoreDial } from '../components/Meter.tsx';
 import { LESSONS, TRACKS, lesson } from '../content.ts';
-import { dayOf, liveStreak, pickDrill, weekScore } from '../progress.ts';
-import { useStore } from '../store.ts';
+import { dayOf, isLocked, liveStreak, pickDrill, weekScore } from '../progress.ts';
+import { useNow, useStore } from '../store.ts';
 import { S, fill } from '../strings.ts';
 import { TOUCH, radius, space, useTheme } from '../theme.ts';
 import { Button, Card, Icon, Label, Pill, Row, Screen, Txt, tap } from '../ui.tsx';
@@ -16,18 +15,20 @@ export default function Home() {
   const firstRunDone = useStore((s) => s.firstRunDone);
   const attempts = useStore((s) => s.attempts);
   const streak = useStore((s) => s.streak);
-  // Read so the tries line redraws when the server's count or the coach address changes.
-  useStore((s) => s.quota);
-  useStore((s) => s.settings.coachUrl);
+  const ai = useStore((s) => s.ai);
+  const account = useStore((s) => s.account);
+  const paywall = useStore((s) => s.paywall);
+  const now = useNow();
 
   if (!firstRunDone) return <Redirect href="/welcome" />;
 
   const today = dayOf(new Date());
   const live = liveStreak(streak, today);
-  const drill = lesson(pickDrill(LESSONS, attempts, today)) ?? LESSONS[0];
+  // The drill is always a lesson this learner can open.
+  const open = LESSONS.filter((l) => !isLocked({ account, paywall }, l.level, now));
+  const drill = lesson(pickDrill(open, attempts, today)) ?? LESSONS[0];
   const doneToday = attempts.some((a) => a.day === today);
   const week = weekScore(attempts, today);
-  const tries = triesLeft();
   const done = new Set(attempts.map((a) => a.missionId));
 
   return (
@@ -46,6 +47,9 @@ export default function Home() {
               {live.count}
             </Txt>
           </View>
+          <Pressable accessibilityRole="button" accessibilityLabel={S.account.title} onPress={() => router.push('/account')} style={{ width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="user" color={c.ink} />
+          </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel={S.settings.title} onPress={() => router.push('/settings')} style={{ width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center' }}>
             <Icon name="gear" color={c.ink} />
           </Pressable>
@@ -78,7 +82,7 @@ export default function Home() {
       <Txt v="small" color={live.atRisk ? c.mid : c.soft}>
         {live.atRisk ? S.home.streakRisk : live.safe ? S.home.streakSafe : live.count > 0 ? fill(S.home.streak, { n: live.count }) : S.home.streakNone}
         {'  ·  '}
-        {tries ? fill(S.home.triesLeft, tries) : S.home.phoneCoach}
+        {ai ? fill(S.home.ownAi, { name: ai.name }) : S.home.phoneCoach}
       </Txt>
 
       <Card>
@@ -86,7 +90,7 @@ export default function Home() {
           {week.score !== null ? <ScoreDial score={week.score} size={84} /> : null}
           <View style={{ flex: 1, gap: 2 }}>
             <Label>{S.home.week}</Label>
-            <Txt color={c.soft}>{week.score !== null ? fill(S.home.weekRounds, { n: week.rounds }) : S.home.weekNone}</Txt>
+            <Txt color={c.soft}>{week.score !== null ? (week.rounds === 1 ? S.home.weekRound : fill(S.home.weekRounds, { n: week.rounds })) : S.home.weekNone}</Txt>
           </View>
         </Row>
       </Card>

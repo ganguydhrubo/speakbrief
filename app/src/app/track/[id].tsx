@@ -2,8 +2,8 @@ import { Redirect, useLocalSearchParams } from 'expo-router';
 import { LessonRow } from '../../components/LessonRow.tsx';
 import { LESSONS, TRACKS } from '../../content.ts';
 import { MISSION_MODES, type MissionMode } from '../../core.ts';
-import { bestFor } from '../../progress.ts';
-import { useStore } from '../../store.ts';
+import { bestFor, isLocked } from '../../progress.ts';
+import { useNow, useStore } from '../../store.ts';
 import { S } from '../../strings.ts';
 import { useTheme } from '../../theme.ts';
 import { Screen, TopBar, Txt } from '../../ui.tsx';
@@ -13,6 +13,9 @@ export default function TrackScreen() {
   const { c } = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const attempts = useStore((s) => s.attempts);
+  const account = useStore((s) => s.account);
+  const paywall = useStore((s) => s.paywall);
+  const now = useNow();
   const mode = id.startsWith('mode-') ? (id.slice(5) as MissionMode) : null;
   const track = TRACKS.find((t) => t.track.id === id);
   if (!track && !(mode && MISSION_MODES.includes(mode))) return <Redirect href="/" />;
@@ -22,7 +25,7 @@ export default function TrackScreen() {
     <Screen header={<TopBar title={mode ? S.modes[mode].name : track!.track.name} />}>
       <Txt color={c.soft}>{mode ? S.modes[mode].blurb : track!.track.blurb}</Txt>
       {list.map((l) => (
-        <LessonRow key={l.id} lesson={l} best={bestFor(attempts, l.id)} showMode={!mode} />
+        <LessonRow key={l.id} lesson={l} best={bestFor(attempts, l.id)} showMode={!mode} locked={isLocked({ account, paywall }, l.level, now)} />
       ))}
     </Screen>
   );
