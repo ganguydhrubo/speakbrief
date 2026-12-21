@@ -1,0 +1,20 @@
+2026-12-21T08:11:12.584Z
+Trained on 360 briefs; 90 held out and never trained on; second check on 40 separate briefs.
+Chosen by cross-validation inside the training set: l2=0.00003, epochs=30 (68.4%).
+
+Agreement with the labels on the seven parts the model scores (Order is worked out by rule from these):
+  held-out 90:   rules alone 51.7% exact, 77.8% within one   |   trained engine 69.5% exact, 88.9% within one
+  separate 40:    rules alone 72.5% exact, 86.4% within one   |   trained engine 80.7% exact, 91.4% within one
+
+By part, trained engine, held-out:
+  goal      72.2%   (rules alone 34.4%)
+  context   61.1%   (rules alone 31.1%)
+  reader    64.4%   (rules alone 41.1%)
+  output    63.3%   (rules alone 45.6%)
+  limits    61.1%   (rules alone 47.8%)
+  example   86.7%   (rules alone 88.9%)
+  done      77.8%   (rules alone 73.3%)
+By language, trained engine, held-out:
+  en  71.2% exact, 90.2% within one  (63 briefs)
+  hi  58.3% exact, 86.9% within one  (12 briefs)
+  bn  71.4% exact, 84.8% within one  (15 briefs)

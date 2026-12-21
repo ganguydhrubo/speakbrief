@@ -43,8 +43,10 @@ export async function askCoach(req: Omit<CoachRequest, 'deviceId'>, l: Lesson | 
   const full: CoachRequest = { ...req, deviceId: state.deviceId };
   const onPhone = (source: Source, quota: Quota | null = null): Coached => ({ coach: localCoach(full, bundleOf(l)), source, quota });
 
+  // Lessons are scored by the engine on the phone, with no network. Only the learner's own
+  // job (free practice) asks the shared coach, and only when one is set up.
   const url = coachUrl();
-  if (!url) return onPhone('phone');
+  if (l || !url) return onPhone('phone');
 
   try {
     const res = await fetchWithTimeout(`${url}/coach`, {

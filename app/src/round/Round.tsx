@@ -127,7 +127,7 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
     if (coached.source === 'live') return S.round.resultFromYou;
     if (coached.source === 'limit') return fill(S.errors.limit, { limit: coached.quota?.limit ?? 15 });
     if (coached.source === 'fallback') return S.errors.coachDown;
-    return lesson ? S.round.resultSample : S.free.needNet;
+    return lesson ? S.round.resultSample : S.free.onPhone;
   };
 
   const header = <TopBar close={step !== 'card'} onBack={leave} title={lesson ? lesson.title : S.free.title} right={step !== 'card' && step !== 'end' ? <Steps step={step} /> : null} />;
@@ -260,7 +260,7 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.xl }}>
           <Thinking />
           <Txt v="heading" style={{ textAlign: 'center' }} accessibilityLiveRegion="polite">
-            {getState().settings.coachUrl ? S.round.thinking : S.round.thinkingPhone}
+            {!lesson && getState().settings.coachUrl ? S.round.thinking : S.round.thinkingPhone}
           </Txt>
           <SlowNote />
         </View>
@@ -632,13 +632,12 @@ function ModelBrief({ text }: { text: string }) {
 function CleanBrief({ text, live }: { text: string; live: boolean }) {
   const { c } = useTheme();
   const [copied, setCopied] = useState(false);
-  if (!live) return <SourceNote text={S.free.needNet} live={false} />;
   return (
     <Card tone="accent" style={{ gap: space.m }}>
       <View style={{ gap: 2 }}>
         <Txt v="heading">{S.free.cleaned}</Txt>
         <Txt v="small" color={c.soft}>
-          {S.free.cleanedBody}
+          {live ? S.free.cleanedBody : S.free.cleanedBodyPhone}
         </Txt>
       </View>
       <Txt selectable>{text}</Txt>

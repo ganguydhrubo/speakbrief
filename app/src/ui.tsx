@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Platform, Pressable, ScrollView, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { S } from './strings.ts';
@@ -124,7 +124,9 @@ export function Screen({
   const body = { paddingHorizontal: pad ? space.xl : 0, paddingTop: space.m, paddingBottom: space.xl, gap: space.l };
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.ground }} edges={['top', 'bottom', 'left', 'right']}>
-      {header}
+      {/* Keeps the one main button above the keyboard when the learner types. */}
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+        {header}
       {scroll ? (
         <ScrollView contentContainerStyle={[body, { flexGrow: 1 }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           {children}
@@ -133,6 +135,7 @@ export function Screen({
         <View style={[body, { flex: 1 }]}>{children}</View>
       )}
       {footer ? <View style={{ paddingHorizontal: space.xl, paddingTop: space.s, paddingBottom: space.m, gap: space.s }}>{footer}</View> : null}
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

@@ -37,7 +37,8 @@ const NAMES: Record<string, string> = {
   'ko-KR': 'Korean',
 };
 
-const COMMON = ['en-IN', 'en-US', 'en-GB', 'hi-IN', 'bn-IN', 'bn-BD'];
+// Shown only when the phone will not say which languages it has.
+const COMMON = ['en-US', 'en-GB', 'en-IN', 'es-ES', 'fr-FR', 'de-DE', 'pt-BR'];
 
 // The languages offered are the ones this phone reports. When the phone reports none
 // (Android 12 and below, or no speech service), a short common list is shown and marked as

@@ -105,7 +105,7 @@ export const S = {
     slow: 'The network is slow. Still working. If it cannot get through, your phone will score the brief.',
     resultTitle: 'What the AI made',
     resultFromYou: 'Made from exactly your words',
-    resultSample: 'A sample of what a brief like yours gets. The live AI is not connected.',
+    resultSample: 'A sample of what a brief like yours gets from an AI.',
     resultNoNet: 'No network, so this is a sample result. Your score is real.',
     seeGap: 'See what was missing',
     gapTitle: 'Your brief, part by part',
@@ -158,7 +158,8 @@ export const S = {
     copy: 'Copy',
     copied: 'Copied',
     again: 'Practise another job',
-    needNet: 'Free practice needs the live coach to write your clean brief. Your score below was made on this phone.',
+    onPhone: 'Made on your phone from your own words. Nothing was sent anywhere.',
+    cleanedBodyPhone: 'These are your own sentences, put in order. Fill in each [add: ...] before you paste.',
   },
 
   progress: {

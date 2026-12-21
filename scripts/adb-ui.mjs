@@ -37,7 +37,9 @@ export function nodes() {
 export const texts = () => nodes().flatMap((n) => [n.text, n.desc]).filter(Boolean);
 
 export function find(label, list = nodes()) {
-  const has = (n) => (typeof label === 'string' ? n.text === label || n.desc === label || n.text.startsWith(label) || n.desc.startsWith(label) : label.test(n.text) || label.test(n.desc));
+  // Labels are drawn in capitals in places, so matching ignores case.
+  const low = typeof label === 'string' ? label.toLowerCase() : null;
+  const has = (n) => (low !== null ? n.text.toLowerCase().startsWith(low) || n.desc.toLowerCase().startsWith(low) : label.test(n.text) || label.test(n.desc));
   return list.find(has);
 }
 
@@ -64,9 +66,10 @@ export async function tap(label, ms = 20000) {
 }
 
 export function type(text) {
-  // adb's "input text" needs spaces as %s and dislikes some punctuation; send in small pieces.
-  for (const piece of text.match(/.{1,60}/g) ?? []) {
-    shell(`input text '${piece.replace(/'/g, '').replace(/ /g, '%s').replace(/([()&|;<>$`"\\])/g, '\\$1')}'`);
+  // One word at a time: a whole sentence sent at once gets mangled by the keyboard's suggestions.
+  for (const word of text.split(' ')) {
+    if (word) shell(`input text '${word.replace(/'/g, '').replace(/([()&|;<>$`"\\])/g, '\\$1')}'`);
+    shell('input keyevent 62');
   }
 }
 

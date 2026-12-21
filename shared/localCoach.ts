@@ -10,142 +10,17 @@ import {
   type SkillScore,
 } from './types.ts';
 import { weakest } from './score.ts';
+import { cleanForDisplay } from './text.ts';
 import { wantedSkills } from './validate.ts';
+import { evidence, predictParts } from './engine.ts';
+import { CUES, pieceAround, readPart, ruleReads, type PartRead } from './rules.ts';
+
+export { ruleReads };
 
 // A small rule-based coach that runs on the phone with no network and no AI.
 // It looks for the words people use when they say each part of a brief. It is rough: it is the
 // stand-in until the server has a key, and the fallback when the network is down. It only ever
 // quotes by cutting a piece out of the transcript, so it cannot invent a quote.
-
-type Cue = { re: RegExp; group: string };
-
-const c = (group: string, source: string): Cue => ({ re: new RegExp(source, 'iu'), group });
-// \b does not work around Devanagari or Bengali letters, so non-Latin cues use plain matching.
-const W = (words: string) => `(?<![\\p{L}])(?:${words})(?![\\p{L}])`;
-
-const CUES: Record<PartId, Cue[]> = {
-  goal: [
-    c('ask', W("i want|i need|i would like|i'd like|please|help me|can you|could you|make|create|build|write|prepare|draft|design|generate|plan|set up|give me")),
-    c('ask', 'चाहिए|चाहता|चाहती|बनाओ|बनाना|बना दो|बनाइए|लिखो|लिखना|तैयार कर|मदद'),
-    c('ask', 'চাই|বানাও|বানাতে|বানিয়ে|লিখে|লেখো|তৈরি কর|সাহায্য'),
-    c('ask', W('chahiye|banao|banana|bana do|likho|likhna|taiyar|madad')),
-    c('why', W('so that|because|in order to|the aim|the goal is|the point is|the purpose|so we can|so i can|so they can|so he can|so she can|i am trying to|we are trying to')),
-    c('why', 'ताकि|क्योंकि|इसलिए|मकसद|उद्देश्य|লক্ষ্য|যাতে|কারণ|উদ্দেশ্য'),
-    c('why', W('taki|kyunki|isliye|maksad')),
-  ],
-  context: [
-    c('who', W("i am a|i'm a|i am an|i'm an|i work|i run|i teach|i study|we are a|my team|my company|my shop|my class|my college|my school|our team|our company")),
-    c('who', 'मैं एक|मेरी टीम|मेरी कंपनी|मेरी दुकान|हमारी|आমি একজন|আমার দল|আমার দোকান|আমাদের'),
-    c('who', W('main ek|meri team|meri company|meri dukaan|hamari')),
-    c('situation', W('last month|last week|last year|this month|this week|this quarter|right now|currently|recently|yesterday|the situation|background|what happened|the problem is|we lost|we grew|we sold|we have|i have|there are|there is')),
-    c('situation', 'पिछले|इस महीने|इस हफ्ते|अभी|समस्या|हमारे पास|मेरे पास|গত|এই মাসে|এই সপ্তাহে|এখন|সমস্যা|আমাদের কাছে|আমার কাছে'),
-    c('situation', W('pichle|is mahine|abhi|samasya|hamare paas|mere paas')),
-    c('material', W('the data|the numbers|the figures|the notes|the file|the sheet|attached|here is|here are|use these|the points are|the facts')),
-    c('material', 'आंकड़े|डेटा|नोट्स|फ़ाइल|ডেটা|তথ্য|নোট|ফাইল|সংখ্যা'),
-  ],
-  reader: [
-    c('named', W('for my (?:manager|boss|teacher|professor|client|customer|customers|team|class|parents|students|investors|friend|friends|landlord|colleague|colleagues|director|principal|users)|for (?:the|our) (?:manager|boss|teacher|client|customers|team|class|students|investors|users|board|committee|panel)|audience is|the audience|the reader|readers are|it is for|this is for|who will read|will be read by|to my (?:manager|boss|teacher|professor|client|landlord|team)')),
-    c('named', 'मैनेजर के लिए|बॉस के लिए|टीचर के लिए|ग्राहक|ग्राहकों|छात्रों के लिए|टीम के लिए|पढ़ने वाले|के लिए है|ম্যানেজারের জন্য|বসের জন্য|শিক্ষকের জন্য|গ্রাহক|ছাত্রদের জন্য|দলের জন্য|পাঠক'),
-    c('named', W('manager ke liye|boss ke liye|teacher ke liye|customers ke liye|team ke liye')),
-    c('about', W("care about|cares about|only cares|who knows|doesn't know|don't know|do not know|does not know|new to|beginner|beginners|expert|experts|is busy|are busy|has no time|wants to see|want to see|already know|already knows|not technical|non technical|non-technical")),
-    c('about', 'नहीं जानते|व्यस्त|नए हैं|देखना चाहते|জানেন না|ব্যস্ত|নতুন|দেখতে চান'),
-    c('loose', W('for work|for office|for school|for college|for people')),
-  ],
-  output: [
-    c('form', W('presentation|slides?|deck|ppt|email|mail|letter|message|table|sheet|spreadsheet|report|chart|graph|screen|app|page|website|list|plan|summary|note|post|essay|script|timetable|schedule|poster|form|dashboard')),
-    c('form', 'प्रेजेंटेशन|स्लाइड|ईमेल|चिट्ठी|तालिका|टेबल|शीट|रिपोर्ट|चार्ट|सूची|योजना|सारांश|প্রেজেন্টেশন|স্লাইড|ইমেল|চিঠি|টেবিল|শিট|রিপোর্ট|চার্ট|তালিকা|পরিকল্পনা|সারাংশ'),
-    c('length', W('(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten)[ -](?:slides?|words?|pages?|rows?|minutes?|lines?|paragraphs?|points?|bullets?|screens?|columns?|sections?|steps?|sentences?)|one page|half a page|short|brief|under \\d+|no more than \\d+|at most \\d+')),
-    c('length', '(?:\\d+|एक|दो|तीन|चार|पांच|पाँच|छह|सात) (?:स्लाइड|शब्द|पेज|पन्ने|लाइन|बिंदु|मिनट)|छोटा|(?:\\d+|এক|দুই|তিন|চার|পাঁচ|ছয়|সাত)(?:টি|টা)? (?:স্লাইড|শব্দ|পাতা|লাইন|পয়েন্ট|মিনিট)|ছোট'),
-    c('shape', W('sections?|headings?|columns?|first slide|last slide|one slide|title|bullets?|bullet points|pdf|excel|word file|csv|google sheet|google doc|subject line|with a chart|with a table|start with|end with|then a')),
-    c('shape', 'शीर्षक|कॉलम|खंड|पहली स्लाइड|आखिरी स्लाइड|শিরোনাম|কলাম|প্রথম স্লাইড|শেষ স্লাইড|অংশ'),
-  ],
-  limits: [
-    c('must', W('must|has to|have to|make sure|be sure to|always include|need to include')),
-    c('not', W("must not|should not|shouldn't|do not|don't|no jargon|avoid|without|leave out|never|not more than|no more than|at most|only")),
-    c('time', W('by (?:\\d|today|tomorrow|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|noon|evening|morning|the end)|deadline|due|before \\d|in \\d+ (?:minutes?|hours?|days?)')),
-    c('tone', W('tone|formal|informal|friendly|polite|warm|firm|professional|simple words|simple language|plain english|plain language|respectful|casual')),
-    c('means', W('budget|under (?:rs|rupees|\\$|₹)|within (?:rs|rupees|\\$|₹)|free tools?|use (?:excel|google|python|canva|powerpoint|word)|on my phone')),
-    c('loose', W('keep it simple|keep it short|nothing fancy|not too long')),
-    c('must', 'ज़रूर|जरूर|होना चाहिए|অবশ্যই|থাকতে হবে'),
-    c('not', 'नहीं होना|मत|बिना|सिर्फ|केवल|से ज़्यादा नहीं|থাকবে না|ছাড়া|শুধু|বেশি নয়|না হয়'),
-    c('time', 'बजे तक|कल तक|आज तक|समय सीमा|টার মধ্যে|কালকের মধ্যে|আজকের মধ্যে|সময়সীমা'),
-    c('tone', 'विनम्र|औपचारिक|सरल भाषा|आसान शब्द|বিনয়ী|আনুষ্ঠানিক|সহজ ভাষা|সহজ শব্দ'),
-  ],
-  example: [
-    c('sample', W('like (?:the|last|our|my|that|this)|similar to|same style|same as|for example|such as|for instance|as in|the way (?:we|i|they)|sample|template|reference|in the style of')),
-    c('avoid', W('not like|unlike|avoid the|do not make it like|not the usual')),
-    c('sample', 'जैसा|जैसे|उदाहरण|नमूना|की तरह|মতো|যেমন|উদাহরণ|নমুনা'),
-    c('loose', W('as usual|the usual|as always|you know the kind')),
-  ],
-  done: [
-    c('check', W("it is (?:right|good|done|ready) (?:if|when)|it's (?:right|good|done|ready) (?:if|when)|i will (?:check|know|judge)|i'll (?:check|know|judge)|should be able to|must be able to|done when|success is|it works if|check that|i can tell|good enough (?:if|when)|will be happy if")),
-    c('check', 'तब सही|तभी ठीक|मैं जांच|समझ सके|समझ आ जाए|ঠিক হবে যদি|আমি দেখব|বুঝতে পারে|বুঝতে পারলে'),
-    c('loose', W('should be good|should be perfect|make it nice|make it good|best quality')),
-  ],
-  order: [],
-};
-
-const DIGIT = /\d|[०-९]|[০-৯]/u;
-
-function pieceAround(transcript: string, index: number, length: number): string {
-  // Cut a window of about four words either side of the match, on word boundaries.
-  let start = index;
-  let spaces = 0;
-  while (start > 0 && spaces < 5) {
-    start--;
-    if (/\s/.test(transcript[start])) spaces++;
-  }
-  if (start > 0) start++;
-  let end = index + length;
-  spaces = 0;
-  while (end < transcript.length && spaces < 5) {
-    if (/\s/.test(transcript[end])) spaces++;
-    if (spaces < 5) end++;
-  }
-  return transcript.slice(start, end).trim();
-}
-
-type PartRead = { score: Score; quote: string; groups: Set<string> };
-
-function readPart(part: Exclude<PartId, 'order'>, transcript: string): PartRead {
-  const groups = new Set<string>();
-  let quote = NOT_SAID;
-  for (const cue of CUES[part]) {
-    const m = cue.re.exec(transcript);
-    if (!m) continue;
-    groups.add(cue.group);
-    if (quote === NOT_SAID && cue.group !== 'loose') quote = pieceAround(transcript, m.index, m[0].length);
-    else if (quote === NOT_SAID) quote = pieceAround(transcript, m.index, m[0].length);
-  }
-  const strong = [...groups].filter((g) => g !== 'loose');
-  const hasNumber = DIGIT.test(transcript);
-  let score: Score = 0;
-  switch (part) {
-    case 'goal':
-      score = groups.has('ask') ? (groups.has('why') ? 3 : transcript.trim().split(/\s+/).length >= 7 ? 2 : 1) : groups.has('why') ? 1 : 0;
-      break;
-    case 'context':
-      score = strong.length >= 2 ? (hasNumber || strong.length === 3 ? 3 : 2) : strong.length === 1 ? (hasNumber ? 2 : 1) : 0;
-      break;
-    case 'reader':
-      score = groups.has('named') ? (groups.has('about') ? 3 : 2) : groups.has('about') ? 2 : groups.has('loose') ? 1 : 0;
-      break;
-    case 'output':
-      score = groups.has('form') ? ((1 + (groups.has('length') ? 1 : 0) + (groups.has('shape') ? 1 : 0)) as Score) : strong.length > 0 ? 1 : 0;
-      break;
-    case 'limits':
-      score = strong.length >= 2 && (groups.has('not') || groups.has('time')) ? 3 : strong.length >= 1 ? 2 : groups.has('loose') ? 1 : 0;
-      break;
-    case 'example':
-      score = strong.length >= 2 ? 3 : strong.length === 1 ? 2 : groups.has('loose') ? 1 : 0;
-      break;
-    case 'done':
-      score = groups.has('check') ? (hasNumber ? 3 : 2) : groups.has('loose') ? 1 : 0;
-      break;
-  }
-  if (score === 0) quote = NOT_SAID;
-  return { score, quote, groups };
-}
 
 function readOrder(transcript: string, partsSaid: number): Score {
   const words = transcript.toLowerCase().split(/\s+/).filter(Boolean);
@@ -222,6 +97,67 @@ function readAnswers(transcript: string): SkillScore {
 
 export type Bundle = { weak: Result; strong: Result; modelBrief: string; faultKeywords?: string[] };
 
+const ADD: Record<Exclude<PartId, 'order'>, string> = {
+  goal: '[add: what you want, and why]',
+  context: '[add: the facts the AI must use]',
+  reader: '[add: who this is for and what they care about]',
+  output: '[add: the form and the size, such as "five slides"]',
+  limits: '[add: a deadline, a tone, or what to leave out]',
+  example: '[add: a sample of what good looks like]',
+  done: '[add: how you will judge it, such as "it is right if ..."]',
+};
+
+const GUESS: Record<Exclude<PartId, 'order'>, string> = {
+  goal: 'It is not told clearly what you want, so it will pick the most common request that fits your words.',
+  context: 'It has none of your facts, so it will leave blanks or make details up.',
+  reader: 'It does not know who will read this, so it will write for nobody in particular.',
+  output: 'It is not told the form or the size, so it will choose its own, often too long.',
+  limits: 'It has no limits, so it will pick its own tone and may include things you do not want.',
+  example: 'It has no sample to follow, so it will use the most generic style.',
+  done: 'It does not know how you will judge the result, so it cannot check its own work.',
+};
+
+const BRIEF_ORDER = ['goal', 'context', 'reader', 'output', 'limits', 'example', 'done'] as const;
+// When a sentence could belong to several parts, the most particular part claims it.
+const CLAIM_ORDER = ['done', 'example', 'limits', 'reader', 'output', 'context', 'goal'] as const;
+
+// A clean, ready-to-paste brief built from the learner's own sentences: put in the order a
+// good brief follows, with a clear blank for each part that was not said. Nothing is invented.
+export function composeBrief(transcript: string, locale = 'en'): string {
+  const clean = cleanForDisplay(transcript, locale);
+  const sentences = clean.split(/(?<=[.!?\u0964])\s+/).map((s) => s.trim()).filter(Boolean);
+  const buckets = new Map<string, string[]>();
+  let last: string = 'goal';
+  for (const s of sentences) {
+    // The sentence that asks for the thing opens the brief, whatever else it mentions.
+    const asks = !buckets.has('goal') && CUES.goal.some((cue) => cue.group === 'ask' && cue.re.test(s));
+    const owner = asks ? 'goal' : (CLAIM_ORDER.find((p) => CUES[p].some((cue) => cue.group !== 'loose' && cue.re.test(s))) ?? last);
+    buckets.set(owner, [...(buckets.get(owner) ?? []), /[.!?\u0964]$/.test(s) ? s : `${s}.`]);
+    last = owner;
+  }
+  const out: string[] = [];
+  for (const p of BRIEF_ORDER) {
+    const said = buckets.get(p);
+    if (said) out.push(...said);
+    else if (readPart(p, transcript).score === 0) out.push(ADD[p]);
+  }
+  return out.join(' ');
+}
+
+// With no model to make a result, the engine shows the next best thing: what an AI would be
+// forced to guess from these words.
+export function guessResult(scores: SkillScore[]): Result {
+  const gaps = scores.filter((s) => s.skill !== 'order' && s.score <= 1 && s.skill in GUESS);
+  if (gaps.length === 0) {
+    return { kind: 'doc', title: 'Nothing left to guess', sections: [{ heading: 'Ready to paste', body: 'Your brief covers every part. An AI can start without asking you anything.' }] };
+  }
+  return {
+    kind: 'doc',
+    title: 'What an AI would have to guess',
+    sections: gaps.slice(0, 4).map((s) => ({ heading: PART_NAMES[s.skill as PartId][0].toUpperCase() + PART_NAMES[s.skill as PartId].slice(1), body: GUESS[s.skill as Exclude<PartId, 'order'>] })),
+  };
+}
+
 const OFFLINE_RESULT: Result = {
   kind: 'doc',
   title: 'No result yet',
@@ -232,7 +168,15 @@ export function localCoach(req: CoachRequest, bundle?: Bundle): CoachResponse {
   const transcript = req.transcript;
   const wanted = wantedSkills(req.mode, req.extraSkills);
   const reads = new Map<PartId, PartRead>();
-  for (const p of PART_IDS) if (p !== 'order') reads.set(p, readPart(p, transcript));
+  const seen = ruleReads(transcript);
+  const predicted = predictParts(transcript, seen);
+  for (const p of PART_IDS) {
+    if (p === 'order') continue;
+    const rule = readPart(p, transcript);
+    const score = predicted[p];
+    const quote = score === 0 ? NOT_SAID : rule.quote !== NOT_SAID ? rule.quote : (evidence(transcript, p, score) ?? '');
+    reads.set(p, { score, quote, groups: rule.groups });
+  }
   const partsSaid = [...reads.values()].filter((r) => r.score > 0).length;
   const order = readOrder(transcript, partsSaid);
 
@@ -276,12 +220,12 @@ export function localCoach(req: CoachRequest, bundle?: Bundle): CoachResponse {
   return {
     language: (req.localeHint ?? 'en').slice(0, 2).toLowerCase(),
     safe: true,
-    result: bundle ? (strongEnough ? bundle.strong : bundle.weak) : OFFLINE_RESULT,
+    result: bundle ? (strongEnough ? bundle.strong : bundle.weak) : guessResult(scores),
     scores,
     missing,
     didWell: best && best.score > 0 ? `Your ${PART_NAMES[best.skill as PartId]} came through clearly.` : 'You made a start, and that is the hard part.',
     fixes,
-    betterBrief: bundle?.modelBrief ?? transcript,
+    betterBrief: bundle?.modelBrief ?? composeBrief(transcript, req.localeHint),
     takeaway: missing.length > 0 ? `Next time, add the ${PART_NAMES[missing[0] as PartId]}.` : 'All the parts are there. Now make each one exact.',
   };
 }
