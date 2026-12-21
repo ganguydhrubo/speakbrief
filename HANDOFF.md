@@ -261,7 +261,7 @@ Windows build notes, learned the hard way:
 | Cold start | 989, 1068, 1546 ms | Emulator, while a build was running on the PC |
 | Memory | 109 MB (PSS) on Home | Emulator |
 | Smooth scrolling | 42% of frames late | Emulator with software graphics during a build. **Not a fair test. 60 frames a second is not proven.** |
-| APK size | 35.5 MB for the emulator build | The phone build (arm64) is in `dist/` if its build finished; see below |
+| APK size | 34.8 MB for phones (arm64), 35.5 MB for the emulator (x86_64) | Both in `dist/` on this PC (not in the repository). **The phone APK was built and inspected but never installed on a phone.** |
 
 **Never tested:** a real phone; real speech; text-to-speech sound; notifications; the share sheet; dark mode; large text; a 5-inch screen; TalkBack; weak or no network on a device; microphone refused; iOS.
 
@@ -283,7 +283,7 @@ Windows build notes, learned the hard way:
 
 ## 10. What the owner must do next
 
-1. Try the app on a real Android phone: install `dist/SpeakBrief-1.0.0-phone-arm64.apk` and speak a brief. This is the largest unproven thing.
+1. Try the app on a real Android phone: install `C:\sb\dist\SpeakBrief-1.0.0-phone-arm64.apk` (Android 7 or newer, 64-bit) and speak a brief. This is the largest unproven thing.
 2. Pick the name.
 3. Cloudflare: create an account, `npx wrangler d1 create speakbrief`, paste the id into `server/wrangler.jsonc`, `npx wrangler d1 migrations apply speakbrief --remote`, set the secrets, `npx wrangler deploy`.
 4. Resend: verify a domain, set `RESEND_API_KEY` and `MAIL_FROM`.
