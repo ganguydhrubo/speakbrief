@@ -10,16 +10,16 @@ const RUBRIC: Record<SkillId, string> = {
   context:
     'Context - what the AI must know: who they are, the situation, the material. 1: one loose fact. 2: the situation or the material is clear. 3: situation and the actual material or numbers to use.',
   reader:
-    'Reader - who the result is for. 1: only implied ("for work"). 2: the reader is named ("my manager"). 3: the reader is named with what they care about or already know.',
+    'Reader - who the result is for. 1: only implied ("for work", "for school"). 2: the reader is named ("my manager", or "for me" said outright). 3: the reader is named with what they care about, need or already know. "Make me a ..." alone names no reader: 0.',
   output:
     'Output - form, length, sections, file type. 1: the form only ("a presentation"). 2: form plus length or sections. 3: form, length and the sections or file type.',
   limits:
-    'Limits - must have, must not have, tone, time, budget, tools. 1: one loose wish ("keep it simple"). 2: one or two clear limits. 3: several clear limits, with at least one thing to leave out or a hard deadline.',
+    'Limits - must have, must not have, tone, time, budget, tools. 1: one loose wish ("keep it simple"). 2: one clear limit, or two with nothing to leave out and no deadline. 3: two or more clear limits, with at least one thing to leave out or a hard deadline. Length and layout belong to Output, not here.',
   example:
     'Example - a sample of what good looks like, or what to avoid. 1: a loose pointer ("the usual style"). 2: names a sample to follow or avoid. 3: describes what good looks like in concrete detail.',
   done: 'Done check - how they will judge it is right. 1: loose ("it should be good"). 2: one clear check. 3: a check someone could actually test.',
   order:
-    'Order - said in a clear order without going round in circles. 0: cannot be followed. 1: jumps about or repeats, or fewer than three other parts were said at all, so there is nothing yet to put in order. 2: mostly in order. 3: one clear line from start to finish, no repeats. Order may have an empty quote.',
+    'Order - said in a clear order without going round in circles. 0: cannot be followed. 1: jumps about or says the same thing again, or the whole brief is under 15 words, so there is nothing yet to put in order. 2: easy to follow, with fewer than five of the other parts said. 3: five or more of the other parts said, in one clear line, no repeats. Order may have an empty quote.',
   answers:
     'Answer well - answers to the AI\'s questions are short and exact. 1: answers some, loosely. 2: answers all, clearly. 3: answers all, each in a sentence or two, with the exact detail asked for.',
   correct:

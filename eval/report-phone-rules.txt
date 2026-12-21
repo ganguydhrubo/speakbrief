@@ -1,0 +1,55 @@
+2026-12-21T07:00:17.183Z
+Coach: phone rules (no AI)   Prompt: coach-v1   Briefs: 40   Scored: 40
+Agreement with the careful person: 71.6% exact, 88.1% within one point (320 skill scores)
+  lang en       71.4% exact   88.5% within one
+  lang hi       70.3% exact   85.9% within one
+  lang bn       73.4% exact   89.1% within one
+  level weak     85.7% exact   97.3% within one
+  level medium   69.6% exact   84.8% within one
+  level strong   57.3% exact   81.3% within one
+  part goal      70.0% exact
+  part context   47.5% exact
+  part reader    67.5% exact
+  part output    77.5% exact
+  part limits    70.0% exact
+  part example   95.0% exact
+  part done      80.0% exact
+  part order     65.0% exact
+Brief score (out of 24) is off by 3.15 points on average
+
+Misses (got / gold, parts in rubric order):
+  en-w1  2 1 0 1 0 0 0 1 / 2 0 0 1 0 0 0 1
+  en-w2  2 0 2 1 0 0 0 1 / 1 0 2 1 0 0 0 1
+  en-w3  2 0 0 1 0 0 1 1 / 1 0 0 1 0 0 1 1
+  en-w7  3 1 0 0 0 0 0 2 / 1 1 0 0 0 0 1 1
+  en-m2  2 0 2 1 2 0 0 2 / 3 2 2 1 2 0 0 3
+  en-m3  2 0 0 2 0 0 0 2 / 2 2 0 2 2 0 0 2
+  en-m4  2 0 2 1 3 0 0 2 / 2 0 3 1 2 0 0 2
+  en-m5  2 1 0 1 2 0 0 2 / 2 2 0 2 2 2 0 3
+  en-m6  2 0 0 0 0 0 0 2 / 2 0 0 1 2 0 0 2
+  en-m7  0 0 0 3 2 0 0 2 / 3 2 0 3 2 0 0 2
+  en-m8  2 0 0 1 2 0 0 2 / 2 2 2 2 0 0 0 1
+  en-s1  3 2 3 3 3 2 3 3 / 3 3 3 3 3 2 3 3
+  en-s2  2 2 2 3 2 0 3 3 / 3 3 3 3 3 0 3 3
+  en-s3  0 2 2 2 2 0 0 2 / 2 3 3 2 2 0 3 3
+  en-s4  3 0 0 2 2 0 3 2 / 3 3 0 3 3 0 3 3
+  en-s5  2 2 0 1 2 0 0 2 / 2 2 3 3 3 0 0 3
+  en-s6  3 0 0 3 2 2 3 3 / 3 3 0 3 2 3 2 3
+  en-s7  2 0 0 1 3 0 2 2 / 2 2 3 3 3 0 3 3
+  en-s8  3 0 2 1 3 0 3 3 / 3 2 3 3 3 0 3 3
+  hi-w1  2 1 0 1 0 0 0 1 / 2 0 0 1 0 0 0 1
+  hi-w2  2 0 0 1 0 0 0 1 / 1 0 2 1 0 0 0 1
+  hi-w3  2 0 0 1 0 0 0 1 / 1 0 0 1 0 0 1 1
+  hi-m1  2 2 2 2 0 0 0 2 / 2 2 2 2 1 0 0 3
+  hi-m2  2 0 0 1 2 0 0 2 / 3 2 2 1 2 0 0 3
+  hi-m3  2 0 0 1 2 0 0 2 / 2 0 3 1 2 0 0 2
+  hi-s1  3 2 3 2 2 0 0 3 / 3 3 3 2 2 0 3 3
+  hi-s2  3 0 0 1 0 0 0 2 / 3 3 0 3 3 0 3 3
+  bn-w1  2 1 0 1 0 0 0 1 / 2 0 0 1 0 0 0 1
+  bn-w2  0 0 0 1 0 0 0 1 / 1 0 2 1 0 0 0 1
+  bn-w3  0 0 0 1 0 0 0 1 / 1 0 0 1 0 0 1 1
+  bn-m1  2 2 2 2 0 0 0 2 / 2 2 2 2 1 0 0 3
+  bn-m2  3 0 0 1 0 0 0 2 / 3 2 2 1 2 0 0 3
+  bn-m3  2 0 0 1 2 0 0 2 / 2 0 3 1 2 0 0 2
+  bn-s1  3 2 3 2 2 0 3 3 / 3 3 3 2 2 0 3 3
+  bn-s2  3 0 0 1 2 0 3 2 / 3 3 0 3 3 0 3 3

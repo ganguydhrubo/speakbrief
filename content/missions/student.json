@@ -1,0 +1,1544 @@
+{
+  "track": {
+    "id": "student",
+    "name": "Student",
+    "blurb": "Study plans, outlines and emails that help you learn."
+  },
+  "missions": [
+    {
+      "id": "student-01",
+      "level": 1,
+      "mode": "mission",
+      "title": "Two more days, please",
+      "situation": "You had the flu and cannot finish your history essay by Friday. You want to email your teacher to ask for a short extension.",
+      "resultKind": "email",
+      "focus": [
+        "goal",
+        "context"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Write an email to my teacher about my essay deadline.",
+      "weakResult": {
+        "kind": "email",
+        "subject": "Essay deadline",
+        "body": "Dear Teacher,\n\nI hope you are well. I am writing to you about the deadline for my essay. I am having some difficulty meeting it and I wanted to bring this to your attention.\n\nPlease let me know how you would like me to proceed.\n\nKind regards,\n[Your name]\n[Your class]"
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows it is about a deadline, not what you are asking for.",
+          "quote": "Write an email to my teacher about my essay deadline"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "The AI does not know which essay, the date or what happened.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "You named the reader.",
+          "quote": "to my teacher"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not the length.",
+          "quote": "an email"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No tone given, so the AI stayed vague and stiff.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say what reply you need.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please write an email to my history teacher, Ms Laurent, asking for two more days on my essay about the causes of the First World War. It is due this Friday, the 16th, and I would like to hand it in on Monday the 19th. I had the flu from Monday to Wednesday and I have a doctor's note. I have written 600 of the 1,500 words. She is fair but strict about deadlines, so be honest and respectful, do not make excuses, and offer to send the note. Keep it under 100 words. It is right if she can answer with a simple yes or no.",
+      "strongResult": {
+        "kind": "email",
+        "subject": "Request: two more days for my First World War essay",
+        "body": "Dear Ms Laurent,\n\nMy essay on the causes of the First World War is due this Friday, the 16th. May I hand it in on Monday the 19th instead?\n\nI had the flu from Monday to Wednesday and could not work. I have a doctor's note and can send it to you. I have written 600 of the 1,500 words so far.\n\nI understand if this is not possible. A simple yes or no is all I need.\n\nThank you,\n[Your name]"
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said exactly what you are asking her for.",
+          "quote": "asking for two more days on my essay about the causes of the First World War"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "The dates, the reason and the proof are all there.",
+          "quote": "I had the flu from Monday to Wednesday and I have a doctor's note"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You said what she is like, so the tone fits her.",
+          "quote": "She is fair but strict about deadlines"
+        },
+        {
+          "skill": "output",
+          "score": 2,
+          "reason": "The form and the length are clear.",
+          "quote": "Keep it under 100 words"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "A clear tone, one thing to add and one to leave out.",
+          "quote": "be honest and respectful, do not make excuses, and offer to send the note"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given, which is fine for a short email.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check anyone could test.",
+          "quote": "It is right if she can answer with a simple yes or no"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "The ask, the dates, the reason, the tone, then the check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Ask for one clear thing, and give the reason in one line."
+    },
+    {
+      "id": "student-02",
+      "level": 1,
+      "mode": "mission",
+      "title": "Seven days to the maths exam",
+      "situation": "Your maths exam is one week away and you feel behind on two topics. You want an AI to make a study plan you can really follow.",
+      "resultKind": "plan",
+      "focus": [
+        "context",
+        "limits"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Make me a study plan for my maths exam.",
+      "weakResult": {
+        "kind": "plan",
+        "title": "Maths exam study plan",
+        "steps": [
+          {
+            "when": "Week 1",
+            "what": "Review all the topics in the syllabus"
+          },
+          {
+            "when": "Week 2",
+            "what": "Practise problems from each chapter"
+          },
+          {
+            "when": "Week 3",
+            "what": "Take practice tests and review your mistakes"
+          },
+          {
+            "when": "Day before",
+            "what": "Light revision and a good night's sleep"
+          },
+          {
+            "when": "Exam day",
+            "what": "Stay calm and manage your time"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the thing and the subject, not what you need most.",
+          "quote": "a study plan for my maths exam"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "No exam date or weak topics, so the AI planned three weeks.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "You did not say what you already know.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not how detailed it should be.",
+          "quote": "a study plan"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "The AI does not know how many hours you have.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge the plan.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "I need a study plan for my maths exam on Thursday the 12th of March, one week away, so I can go in feeling ready. I am fine with algebra, graphs and statistics, but weak in trigonometry and probability, and I have three past papers. I can study ninety minutes on school days and three hours on Saturday and Sunday, and I must stop by nine. Give me a plan with one line for each of the seven days, most time on the two weak topics, and keep the last day light, with no new topics. It is right if every day fits my hours and each past paper has its own day.",
+      "strongResult": {
+        "kind": "plan",
+        "title": "Maths exam Thursday 12 March: 7 day plan",
+        "steps": [
+          {
+            "when": "Thu 5, 90 min",
+            "what": "Trigonometry: go over the basics, then 15 practice questions"
+          },
+          {
+            "when": "Fri 6, 90 min",
+            "what": "Probability: go over the basics, then 15 practice questions"
+          },
+          {
+            "when": "Sat 7, 3 hours",
+            "what": "Trigonometry and probability: harder questions, then a short check of algebra"
+          },
+          {
+            "when": "Sun 8, 3 hours",
+            "what": "Past paper 1, timed. Mark it and list every error"
+          },
+          {
+            "when": "Mon 9, 90 min",
+            "what": "Past paper 2, timed. Mark it and note any trigonometry and probability errors"
+          },
+          {
+            "when": "Tue 10, 90 min",
+            "what": "Past paper 3, timed. Quick look at graphs and statistics"
+          },
+          {
+            "when": "Wed 11, light",
+            "what": "Read your error list and formulas only. No new topics. Stop well before nine"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "The thing, the exam and the purpose are clear.",
+          "quote": "so I can go in feeling ready"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "The date, your weak topics and your material are all there.",
+          "quote": "weak in trigonometry and probability, and I have three past papers"
+        },
+        {
+          "skill": "reader",
+          "score": 1,
+          "reason": "The plan is for you, which you only hint at. That is fine here.",
+          "quote": "I need a study plan"
+        },
+        {
+          "skill": "output",
+          "score": 2,
+          "reason": "The form and the length are clear.",
+          "quote": "a plan with one line for each of the seven days"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Your hours, a stop time and one thing to leave out.",
+          "quote": "keep the last day light, with no new topics"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. Your hours and topics do the work.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "Two checks you can test by reading the plan.",
+          "quote": "It is right if every day fits my hours and each past paper has its own day"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, what you know, your hours, shape, then the check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Tell the AI your weak spots and your free hours."
+    },
+    {
+      "id": "student-03",
+      "level": 1,
+      "mode": "mission",
+      "title": "The chapter on one page",
+      "situation": "You have notes on a long biology chapter about photosynthesis and a test on Monday. You want an AI to turn your notes into a one page summary to revise from.",
+      "resultKind": "doc",
+      "focus": [
+        "output",
+        "reader"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Can you summarise the photosynthesis chapter? I have a test.",
+      "weakResult": {
+        "kind": "doc",
+        "title": "Photosynthesis: chapter summary",
+        "sections": [
+          {
+            "heading": "Introduction",
+            "body": "Photosynthesis is the process by which green plants, algae and some bacteria convert light energy into chemical energy stored in glucose. It is essential for life on Earth."
+          },
+          {
+            "heading": "Main points",
+            "body": "The chapter covers how photosynthesis works, the factors that affect it and why it matters. [Paste the chapter text for a more exact summary.]"
+          },
+          {
+            "heading": "Conclusion",
+            "body": "In summary, photosynthesis is a vital biological process. Understanding it is important for the study of biology."
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the thing and the topic, not how you will use it.",
+          "quote": "Can you summarise the photosynthesis chapter"
+        },
+        {
+          "skill": "context",
+          "score": 1,
+          "reason": "One loose fact. The AI has not seen your chapter or notes.",
+          "quote": "I have a test"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know your level or what confuses you.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "A summary, but no length or sections.",
+          "quote": "summarise the photosynthesis chapter"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No word on simple language or terms to keep.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "I am going to paste my notes from chapter six of my biology book, on photosynthesis. Please turn them into a one page summary that I can revise from before my test on Monday. I am fifteen, and I already understand what plants need, but I mix up the light stage and the dark stage. Use four short sections, the word equation, the light stage, the dark stage, and what changes the rate, with no more than three sentences in each. Use simple words, and keep every key term from my notes. It is good if I can cover it and say each section back from memory.",
+      "strongResult": {
+        "kind": "doc",
+        "title": "Photosynthesis on one page (chapter 6)",
+        "sections": [
+          {
+            "heading": "The word equation",
+            "body": "Carbon dioxide + water, with light energy, gives glucose + oxygen. It happens in the chloroplasts, which hold the green chlorophyll."
+          },
+          {
+            "heading": "The light stage",
+            "body": "Needs light, and happens in the thylakoid membranes. Light splits water and oxygen is released. The energy is stored as ATP and NADPH."
+          },
+          {
+            "heading": "The dark stage",
+            "body": "Does not need light directly, and happens in the stroma. The Calvin cycle uses the ATP and NADPH to turn carbon dioxide into glucose. Remember: the light stage makes the energy, the dark stage spends it."
+          },
+          {
+            "heading": "What changes the rate",
+            "body": "Light intensity, carbon dioxide level and temperature. More of each raises the rate up to a limit. Too much heat damages the enzymes and the rate falls."
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and what you will use it for.",
+          "quote": "a one page summary that I can revise from before my test on Monday"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "You give the AI your own notes to work from.",
+          "quote": "I am going to paste my notes from chapter six of my biology book"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You said what you know and the exact part you mix up.",
+          "quote": "I already understand what plants need, but I mix up the light stage and the dark stage"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "The length, the four sections and their size are named.",
+          "quote": "four short sections, the word equation, the light stage, the dark stage, and what changes the rate"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "Two clear limits on the words to use.",
+          "quote": "Use simple words, and keep every key term from my notes"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. The named sections do the work.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 2,
+          "reason": "One clear check you can try on yourself.",
+          "quote": "It is good if I can cover it and say each section back from memory"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Material, goal, you, shape, limits, then the check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Name the sections and the summary fits your head."
+    },
+    {
+      "id": "student-04",
+      "level": 1,
+      "mode": "fix",
+      "title": "Flash cards that stick",
+      "situation": "You have a French vocabulary test on Friday. A classmate wrote this weak brief for an AI to make flash cards. Say a better one.",
+      "resultKind": "table",
+      "focus": [
+        "output",
+        "example"
+      ],
+      "extraSkills": [],
+      "given": "Make flash cards for my French test.",
+      "weakBrief": "Make flash cards for my French test.",
+      "weakResult": {
+        "kind": "table",
+        "title": "French flash cards",
+        "columns": [
+          "Front",
+          "Back"
+        ],
+        "rows": [
+          [
+            "Bonjour",
+            "Hello"
+          ],
+          [
+            "Merci",
+            "Thank you"
+          ],
+          [
+            "Au revoir",
+            "Goodbye"
+          ],
+          [
+            "S'il vous plaît",
+            "Please"
+          ],
+          [
+            "Oui / Non",
+            "Yes / No"
+          ],
+          [
+            "[Add your own words]",
+            "[Meaning]"
+          ]
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the thing and the subject, not the topic of the test.",
+          "quote": "Make flash cards for my French test"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "No topic or word list, so the AI picked beginner greetings.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know what you find hard.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not what goes on each card.",
+          "quote": "flash cards"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No number of cards or limit on the sentences.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample card to copy.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say what every card must show.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please make a flash card table for my French vocabulary test on Friday, so I can test myself on the bus. The topic is food, and I keep forgetting whether a word is le or la. Use three columns, the English word, the French word with le or la, and a short French sentence using it. Make six cards, with these words: bread, cheese, milk, soup, salad and breakfast. Follow this pattern: bread, le pain, je mange le pain. Keep the sentences in the present tense, with no more than five words. It is right if every card shows le or la.",
+      "strongResult": {
+        "kind": "table",
+        "title": "French food words: 6 cards with le or la",
+        "columns": [
+          "English",
+          "French with le or la",
+          "Short sentence"
+        ],
+        "rows": [
+          [
+            "bread",
+            "le pain",
+            "Je mange le pain."
+          ],
+          [
+            "cheese",
+            "le fromage",
+            "J'aime le fromage."
+          ],
+          [
+            "milk",
+            "le lait",
+            "Je bois le lait."
+          ],
+          [
+            "soup",
+            "la soupe",
+            "La soupe est chaude."
+          ],
+          [
+            "salad",
+            "la salade",
+            "Je prépare la salade."
+          ],
+          [
+            "breakfast",
+            "le petit déjeuner",
+            "Je prends le petit déjeuner."
+          ]
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and how you will use it.",
+          "quote": "so I can test myself on the bus"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "The topic and the exact words, so nothing is guessed.",
+          "quote": "with these words: bread, cheese, milk, soup, salad and breakfast"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "The cards are for you, and you said what you forget.",
+          "quote": "I keep forgetting whether a word is le or la"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "The form, the three columns and the number of cards.",
+          "quote": "three columns, the English word, the French word with le or la, and a short French sentence using it"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "Two clear limits on the sentences.",
+          "quote": "in the present tense, with no more than five words"
+        },
+        {
+          "skill": "example",
+          "score": 3,
+          "reason": "A full sample card shows the AI exactly what to copy.",
+          "quote": "Follow this pattern: bread, le pain, je mange le pain"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check you can test card by card.",
+          "quote": "It is right if every card shows le or la"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, topic, shape, words, sample, limits, check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Give one sample card and every card will match it."
+    },
+    {
+      "id": "student-05",
+      "level": 2,
+      "mode": "mission",
+      "title": "Five slides on plastic bottles",
+      "situation": "Your group counted plastic bottles in the school bins for a science project. On Tuesday you present it to your class in five minutes. You want an AI to draft the slides.",
+      "resultKind": "slides",
+      "focus": [
+        "reader",
+        "output"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Make slides for our science project about plastic waste.",
+      "weakResult": {
+        "kind": "slides",
+        "title": "Plastic Waste",
+        "slides": [
+          {
+            "title": "Introduction",
+            "bullets": [
+              "What is plastic waste?",
+              "Why it matters"
+            ]
+          },
+          {
+            "title": "The Problem",
+            "bullets": [
+              "Millions of tonnes of plastic are produced each year",
+              "Plastic harms wildlife and oceans"
+            ]
+          },
+          {
+            "title": "Causes",
+            "bullets": [
+              "Single-use plastics",
+              "Poor recycling habits"
+            ]
+          },
+          {
+            "title": "Solutions",
+            "bullets": [
+              "Reduce, reuse, recycle",
+              "Raise awareness"
+            ]
+          },
+          {
+            "title": "Conclusion",
+            "bullets": [
+              "Summary of key points",
+              "Thank you. Any questions?"
+            ]
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the thing and the subject, not what the talk should achieve.",
+          "quote": "our science project about plastic waste"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "None of your findings, so the AI used general facts.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who will watch.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not how many slides or what goes on them.",
+          "quote": "Make slides for our science project"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No time limit or things to leave out.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "We need five slides for a five minute talk to our class, to show what our project found and get them to use the new refill station. For one week we counted the plastic bottles in the school bins. We found 640 bottles, 128 a day, and most were thrown away in the canteen at lunch. Our classmates are fourteen, they have heard save the planet many times, and they get bored by long text. Start with the 640 number, then how we counted, where the bottles came from, the refill station idea, and one thing to do today. Use at most three short bullets a slide, and no stock facts from the internet.",
+      "strongResult": {
+        "kind": "slides",
+        "title": "640 bottles in one week",
+        "slides": [
+          {
+            "title": "640 plastic bottles in our bins in one week",
+            "bullets": [
+              "That is 128 every school day",
+              "All of them from our own school"
+            ]
+          },
+          {
+            "title": "How we counted",
+            "bullets": [
+              "We checked the school bins for one week",
+              "We counted every plastic bottle"
+            ]
+          },
+          {
+            "title": "Where the bottles came from",
+            "bullets": [
+              "Most were thrown away in the canteen",
+              "Most of those at lunch"
+            ]
+          },
+          {
+            "title": "The idea: the new refill station",
+            "bullets": [
+              "Fill your own bottle, do not buy a new one",
+              "Fewer bottles in the canteen bins"
+            ]
+          },
+          {
+            "title": "One thing to do today",
+            "bullets": [
+              "Bring a bottle tomorrow",
+              "Fill it at the refill station at lunch"
+            ]
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what the talk is for and what you want the class to do.",
+          "quote": "to show what our project found and get them to use the new refill station"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Your own numbers, so the AI has nothing to make up.",
+          "quote": "We found 640 bottles, 128 a day, and most were thrown away in the canteen at lunch"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You said who is watching and what bores them.",
+          "quote": "they have heard save the planet many times, and they get bored by long text"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "The number of slides and what goes on each are clear.",
+          "quote": "then how we counted, where the bottles came from, the refill station idea, and one thing to do today"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Clear limits, with one thing to leave out.",
+          "quote": "at most three short bullets a slide, and no stock facts from the internet"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. The slide order does the work.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "No check given. You could add how fast a slide must be read.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, findings, audience, slide order, then limits. No repeats.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Know your audience before you write slide one."
+    },
+    {
+      "id": "student-06",
+      "level": 2,
+      "mode": "askback",
+      "title": "Who does what by when",
+      "situation": "You asked an AI to plan a group history project on the Silk Road with your classmates. Before it starts, it asks you three questions.",
+      "resultKind": "plan",
+      "focus": [
+        "context"
+      ],
+      "extraSkills": [
+        "answers"
+      ],
+      "given": "Who is in the group, and what is each person good at?\nWhat exactly must you hand in, and when is it due?\nWhen can the group meet?",
+      "weakBrief": "There are a few of us and we are all good at different things. It is a poster I think, due in a couple of weeks. We can meet sometimes after school.",
+      "weakResult": {
+        "kind": "plan",
+        "title": "Group project plan",
+        "steps": [
+          {
+            "when": "Week 1",
+            "what": "Hold a first meeting and divide the tasks"
+          },
+          {
+            "when": "Week 1",
+            "what": "Each member researches their part"
+          },
+          {
+            "when": "Week 2",
+            "what": "Put the work together and review it"
+          },
+          {
+            "when": "Before the deadline",
+            "what": "Check the final version and hand it in"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "answers",
+          "score": 1,
+          "reason": "You answered all three, but with no names, date or days to plan around.",
+          "quote": "due in a couple of weeks"
+        }
+      ],
+      "modelBrief": "Four of us. Amara draws well, Ben is good at research, Chen writes clearly and I, Dana, am good at layout. We must hand in one A2 poster and give a three minute talk, on Friday the 28th of November. We can meet on Tuesdays and Thursdays from four to five in the library.",
+      "strongResult": {
+        "kind": "plan",
+        "title": "Silk Road poster and talk: due Friday 28 November",
+        "steps": [
+          {
+            "when": "Tue 18 Nov, 4 pm, library",
+            "what": "All four agree the poster sections. Ben starts the research"
+          },
+          {
+            "when": "Thu 20 Nov, 4 pm",
+            "what": "Ben shares his notes. Chen starts the text and Amara sketches the map and pictures"
+          },
+          {
+            "when": "Tue 25 Nov, 4 pm",
+            "what": "Dana lays out the A2 poster with Chen's text and Amara's drawings"
+          },
+          {
+            "when": "Thu 27 Nov, 4 pm",
+            "what": "Final check of the poster. Practise the three minute talk twice, timed"
+          },
+          {
+            "when": "Fri 28 Nov",
+            "what": "Hand in the A2 poster and give the talk"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "answers",
+          "score": 3,
+          "reason": "Each answer is short, with the names, the date and the times asked for.",
+          "quote": "We can meet on Tuesdays and Thursdays from four to five in the library"
+        }
+      ],
+      "takeaway": "Names, a date and a time let the AI share out the work."
+    },
+    {
+      "id": "student-07",
+      "level": 2,
+      "mode": "mission",
+      "title": "The lab report skeleton",
+      "situation": "You tested how water temperature changes the time sugar takes to dissolve. You must write the lab report yourself, and want an AI to give you an outline to fill in.",
+      "resultKind": "doc",
+      "focus": [
+        "example",
+        "order"
+      ],
+      "extraSkills": [],
+      "weakBrief": "I did an experiment about sugar dissolving. Help me with the lab report.",
+      "weakResult": {
+        "kind": "doc",
+        "title": "Lab report: dissolving sugar",
+        "sections": [
+          {
+            "heading": "Introduction",
+            "body": "This experiment investigated how sugar dissolves in water. Dissolving is the process in which a solute mixes evenly into a solvent."
+          },
+          {
+            "heading": "Method",
+            "body": "Sugar was added to water and stirred. The time taken to dissolve was recorded. [Add your details.]"
+          },
+          {
+            "heading": "Results",
+            "body": "The sugar dissolved in [insert time]. [Insert your table of results.]"
+          },
+          {
+            "heading": "Conclusion",
+            "body": "The experiment showed that sugar dissolves in water. Several factors can affect how fast this happens."
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the thing and the subject, not what kind of help you want.",
+          "quote": "Help me with the lab report"
+        },
+        {
+          "skill": "context",
+          "score": 1,
+          "reason": "One loose fact. No amounts, temperatures or timings.",
+          "quote": "I did an experiment about sugar dissolving"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who marks it or what they look for.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "Help could mean an outline, a draft or tips. You did not say which.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "You did not say you must write it yourself, so the AI wrote it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "I have to write a lab report myself, and I want an outline to fill in, not the finished text. First, what we did. We dissolved one spoon of sugar in 200 millilitres of water at 20, 40 and 60 degrees, three times each, and timed it. Next, who it is for. My chemistry teacher, Mr Haddad, marks mostly on the method and on fair testing. Then the shape. Use our school's four headings, aim, method, results and conclusion, and under each one give me two or three questions to answer. For example, under method, which things did you keep the same? Last, please do not write any sentences I could copy.",
+      "strongResult": {
+        "kind": "doc",
+        "title": "Lab report outline: sugar, water and temperature",
+        "sections": [
+          {
+            "heading": "Aim",
+            "body": "What question were you testing?\nWhat did you expect to happen as the water got warmer, and why?"
+          },
+          {
+            "heading": "Method",
+            "body": "Which things did you keep the same (one spoon of sugar, 200 ml of water)?\nWhat was the one thing you changed (20, 40 and 60 degrees)?\nWhy did you repeat each temperature three times?"
+          },
+          {
+            "heading": "Results",
+            "body": "What was the average time at each of the three temperatures?\nWhich table or graph shows this best?\nDid any of the nine timings look odd?"
+          },
+          {
+            "heading": "Conclusion",
+            "body": "What pattern do the times show as the temperature rises?\nWas it a fair test, and what would you improve?"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and why it must stay your own work.",
+          "quote": "I have to write a lab report myself, and I want an outline to fill in"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "The real amounts and temperatures are there to use.",
+          "quote": "one spoon of sugar in 200 millilitres of water at 20, 40 and 60 degrees"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You named the marker and what he looks for.",
+          "quote": "My chemistry teacher, Mr Haddad, marks mostly on the method and on fair testing"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "The four headings and what goes under each are clear.",
+          "quote": "four headings, aim, method, results and conclusion, and under each one give me two or three questions to answer"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "One clear thing to leave out.",
+          "quote": "please do not write any sentences I could copy"
+        },
+        {
+          "skill": "example",
+          "score": 3,
+          "reason": "A real sample question shows the AI the kind you want.",
+          "quote": "For example, under method, which things did you keep the same"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "No check given. You could say how you will test the outline.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "First, next, then, last. The AI can follow every step.",
+          "quote": "First, what we did"
+        }
+      ],
+      "takeaway": "Say first, next, then, last, and the AI follows your path."
+    },
+    {
+      "id": "student-08",
+      "level": 3,
+      "mode": "spot",
+      "title": "Revising after the exam",
+      "situation": "You told an AI your exams: Maths on Monday 8 June, Physics on Wednesday 10 June, English on Friday 12 June. Look at the revision timetable it made and say what needs fixing.",
+      "resultKind": "table",
+      "focus": [
+        "done"
+      ],
+      "extraSkills": [
+        "check"
+      ],
+      "given": "Physics revision is on Thursday 11 June, the day after the Physics exam on Wednesday 10 June. It should come before the exam, on Monday and Tuesday.",
+      "faultKeywords": [
+        "Physics",
+        "Thursday",
+        "after the exam",
+        "11",
+        "Wednesday",
+        "before"
+      ],
+      "weakBrief": "The order of the subjects looks a bit strange to me. Can you check the days again?",
+      "weakResult": {
+        "kind": "table",
+        "title": "Revision timetable: exam week",
+        "columns": [
+          "Day",
+          "Exam",
+          "Revise"
+        ],
+        "rows": [
+          [
+            "Sun 7 June",
+            "",
+            "Maths: past paper"
+          ],
+          [
+            "Mon 8 June",
+            "Maths",
+            "English: essay plans"
+          ],
+          [
+            "Tue 9 June",
+            "",
+            "English: set texts"
+          ],
+          [
+            "Wed 10 June",
+            "Physics",
+            "Rest"
+          ],
+          [
+            "Thu 11 June",
+            "",
+            "Physics: formulas and past paper"
+          ],
+          [
+            "Fri 12 June",
+            "English",
+            "None"
+          ]
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "check",
+          "score": 1,
+          "reason": "You sensed something was off, but did not say which subject or day.",
+          "quote": "The order of the subjects looks a bit strange"
+        }
+      ],
+      "modelBrief": "The Physics revision needs moving. It is on Thursday the 11th, but the Physics exam is on Wednesday the 10th, so I would be revising after the exam. Please put Physics on Monday and Tuesday, move English to Thursday, and keep the rest.",
+      "strongResult": {
+        "kind": "table",
+        "title": "Revision timetable: exam week",
+        "columns": [
+          "Day",
+          "Exam",
+          "Revise"
+        ],
+        "rows": [
+          [
+            "Sun 7 June",
+            "",
+            "Maths: past paper"
+          ],
+          [
+            "Mon 8 June",
+            "Maths",
+            "Physics: formulas"
+          ],
+          [
+            "Tue 9 June",
+            "",
+            "Physics: past paper"
+          ],
+          [
+            "Wed 10 June",
+            "Physics",
+            "Rest"
+          ],
+          [
+            "Thu 11 June",
+            "",
+            "English: essay plans and set texts"
+          ],
+          [
+            "Fri 12 June",
+            "English",
+            "None"
+          ]
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "check",
+          "score": 3,
+          "reason": "You named the fault, showed why with both dates, and said where it should go.",
+          "quote": "It is on Thursday the 11th, but the Physics exam is on Wednesday the 10th"
+        }
+      ],
+      "takeaway": "Check every date in the result against the dates you gave."
+    },
+    {
+      "id": "student-09",
+      "level": 3,
+      "mode": "mission",
+      "title": "Two minutes to win the room",
+      "situation": "On Thursday you speak in a class debate, for the side that says homework should be limited to one hour a night. You want an outline for your two minute speech.",
+      "resultKind": "doc",
+      "focus": [
+        "limits",
+        "done"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Write me a debate speech about homework. It should be convincing.",
+      "weakResult": {
+        "kind": "doc",
+        "title": "Debate speech: homework",
+        "sections": [
+          {
+            "heading": "Opening",
+            "body": "Good morning everyone. Today I will talk about homework, a topic that affects every student."
+          },
+          {
+            "heading": "Arguments for homework",
+            "body": "Homework helps students practise what they learn and builds discipline."
+          },
+          {
+            "heading": "Arguments against homework",
+            "body": "Studies show that too much homework can cause stress and leaves less time for other activities."
+          },
+          {
+            "heading": "Conclusion",
+            "body": "In conclusion, homework has both advantages and disadvantages. Thank you for listening."
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the thing and the topic, but not which side you are on.",
+          "quote": "Write me a debate speech about homework"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "No motion and no facts, so the AI argued both sides.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who will listen and judge.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not its length or parts.",
+          "quote": "a debate speech"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No time limit and nothing to leave out.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 1,
+          "reason": "A loose check. The AI cannot test convincing.",
+          "quote": "It should be convincing"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "I am speaking in a class debate on Thursday, for the side that says homework should be limited to one hour a night. Please give me an outline, not a full script, because I want to speak in my own words. My classmates and two teachers will judge it. I have two facts from our class survey: 18 of 30 students do more than two hours a night, and 12 sleep less than seven hours. Give me three points only, each with one fact or example, plus one answer to the other side's best argument. No jokes and no made-up statistics. It is right if I can say it aloud in under two minutes.",
+      "strongResult": {
+        "kind": "doc",
+        "title": "For the motion: homework limited to one hour a night",
+        "sections": [
+          {
+            "heading": "Point 1: We already do too much",
+            "body": "Fact: in our class survey, 18 of 30 students do more than two hours a night. Say what that leaves no time for."
+          },
+          {
+            "heading": "Point 2: Sleep pays the price",
+            "body": "Fact: 12 of the 30 sleep less than seven hours. Link tired students to weaker lessons the next day."
+          },
+          {
+            "heading": "Point 3: One focused hour is enough",
+            "body": "Example: compare one hour of homework you did well with a long night you rushed."
+          },
+          {
+            "heading": "Answer to the other side",
+            "body": "They will say practice makes perfect. Reply: one hour is still practice, and it works better when you are awake. Close by repeating the motion. About 1 minute 50 seconds at a steady pace."
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "The thing, your side and why you want an outline are clear.",
+          "quote": "Please give me an outline, not a full script, because I want to speak in my own words"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Your side and your own survey numbers are there to use.",
+          "quote": "18 of 30 students do more than two hours a night, and 12 sleep less than seven hours"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "You named who will judge it.",
+          "quote": "My classmates and two teachers will judge it"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "The form and each part of it are named.",
+          "quote": "three points only, each with one fact or example, plus one answer to the other side's best argument"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Two clear things to leave out.",
+          "quote": "No jokes and no made-up statistics"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. The clear parts do the work.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check you can test with a stopwatch.",
+          "quote": "It is right if I can say it aloud in under two minutes"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Side, form, judges, facts, parts, limits, then the check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Limits make a speech sharper. A done check keeps it honest."
+    },
+    {
+      "id": "student-10",
+      "level": 3,
+      "mode": "mission",
+      "title": "Your story, your words",
+      "situation": "A scholarship asks for a 300 word personal statement. You will write it yourself, but you want an AI to help you plan it from your own facts.",
+      "resultKind": "doc",
+      "focus": [
+        "goal",
+        "order",
+        "example"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Help me write my scholarship essay. I want it to stand out.",
+      "weakResult": {
+        "kind": "doc",
+        "title": "Scholarship essay",
+        "sections": [
+          {
+            "heading": "Introduction",
+            "body": "Since childhood, I have always been passionate about learning. This scholarship would help me achieve my dreams."
+          },
+          {
+            "heading": "Achievements",
+            "body": "I have worked hard at school and taken part in [activities]. I have achieved [insert achievements]."
+          },
+          {
+            "heading": "Goals",
+            "body": "In the future, I hope to study [subject] and make a difference in the world."
+          },
+          {
+            "heading": "Conclusion",
+            "body": "Thank you for considering my application. I would be honoured to receive this scholarship."
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the thing, but not what kind of help you want.",
+          "quote": "Help me write my scholarship essay"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "None of your story, so the AI left blanks.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who reads it or what they look for.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not the length or parts.",
+          "quote": "my scholarship essay"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "You did not say it must stay your own writing.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of lines to follow or avoid.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 1,
+          "reason": "A loose check. The AI cannot test stand out.",
+          "quote": "I want it to stand out"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "I need a plan for my 300 word personal statement for the Bright Path scholarship, which pays school fees for students who help their community. I will write it myself. The readers are a panel of three who read about 200 statements. For two years I have taught reading to six younger children every Saturday at my local library, and two of them moved up a reading level. I want to become a primary teacher. Give me a four part outline, an opening moment, what I did, what changed, and what comes next, with one question under each to get me writing. Avoid lines like I have always been passionate about learning.",
+      "strongResult": {
+        "kind": "doc",
+        "title": "Bright Path statement plan: 300 words, four parts",
+        "sections": [
+          {
+            "heading": "1. An opening moment (about 50 words)",
+            "body": "Start in the library on a Saturday, not with a big claim. Question: which one moment with one of the six children do you still remember clearly?"
+          },
+          {
+            "heading": "2. What I did (about 100 words)",
+            "body": "Two years, every Saturday, six younger children. Question: what did a normal session look like, and what did you change when something was not working?"
+          },
+          {
+            "heading": "3. What changed (about 80 words)",
+            "body": "Two of the children moved up a reading level. Question: how did you find out, and what did it teach you?"
+          },
+          {
+            "heading": "4. What comes next (about 70 words)",
+            "body": "You want to become a primary teacher. Question: how would having your school fees paid help you keep helping your community?"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "A plan, for which statement, and why: you will write it yourself.",
+          "quote": "I need a plan for my 300 word personal statement for the Bright Path scholarship"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Your real story, with numbers the AI can build on.",
+          "quote": "for two years I have taught reading to six younger children every Saturday at my local library"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You named the readers and how many statements they see.",
+          "quote": "a panel of three who read about 200 statements"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "Four named parts, with one question under each.",
+          "quote": "a four part outline, an opening moment, what I did, what changed, and what comes next"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "One clear limit that keeps the writing yours.",
+          "quote": "I will write it myself"
+        },
+        {
+          "skill": "example",
+          "score": 2,
+          "reason": "You named a kind of line to avoid.",
+          "quote": "Avoid lines like I have always been passionate about learning"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "No check given. You could say how you will judge the plan.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "What you need, the readers, your story, the shape, then what to avoid.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Ask for a plan built on your facts, then write it yourself."
+    }
+  ]
+}

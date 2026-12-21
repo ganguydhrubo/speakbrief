@@ -1,0 +1,1625 @@
+{
+  "track": {
+    "id": "building",
+    "name": "Building",
+    "blurb": "Screens, sites and small automations, built right the first time."
+  },
+  "missions": [
+    {
+      "id": "building-01",
+      "level": 1,
+      "mode": "mission",
+      "title": "The sign-in screen",
+      "situation": "You are making a small app for your reading club. Members sign in with a phone number. Ask an AI to make the sign-in screen.",
+      "resultKind": "screen",
+      "focus": [
+        "output",
+        "limits"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Make a login screen for my app.",
+      "weakResult": {
+        "kind": "screen",
+        "title": "Login",
+        "elements": [
+          {
+            "type": "header",
+            "label": "Login"
+          },
+          {
+            "type": "input",
+            "label": "Username"
+          },
+          {
+            "type": "input",
+            "label": "Password"
+          },
+          {
+            "type": "button",
+            "label": "Log in"
+          },
+          {
+            "type": "text",
+            "label": "Forgot password?"
+          },
+          {
+            "type": "button",
+            "label": "Continue with another account"
+          },
+          {
+            "type": "text",
+            "label": "Don't have an account? Sign up"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 1,
+          "reason": "You named the thing, but not which app or what it is for.",
+          "quote": "Make a login screen for my app"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "The AI does not know how your members sign in.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who will use this screen.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the screen, not what should be on it.",
+          "quote": "a login screen"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No limits, so the AI added passwords and extra buttons.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please make a sign-in screen for Page Turners, my reading club app, so members can get in quickly on meeting days. Members sign in with only a phone number, then get a code by text. There are about forty of them, aged thirteen to seventy, and many are not good with phones. Show the club name at the top, one box for a phone number, one big button that says Send my code, and a short line of help text at the bottom. No passwords, no sign-in with other accounts, and no more than five things on the screen. It is right if my grandmother can sign in without asking anyone.",
+      "strongResult": {
+        "kind": "screen",
+        "title": "Page Turners: sign in",
+        "elements": [
+          {
+            "type": "header",
+            "label": "Page Turners"
+          },
+          {
+            "type": "text",
+            "label": "Type your phone number. We will text you a code."
+          },
+          {
+            "type": "input",
+            "label": "Phone number"
+          },
+          {
+            "type": "button",
+            "label": "Send my code"
+          },
+          {
+            "type": "text",
+            "label": "Stuck? Ask a club helper at the next meeting."
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and what it is for.",
+          "quote": "so members can get in quickly on meeting days"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "The AI knows exactly how sign-in works in your club.",
+          "quote": "Members sign in with only a phone number, then get a code by text"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You said who the members are and what they find hard.",
+          "quote": "aged thirteen to seventy, and many are not good with phones"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "Each thing on the screen is named, top to bottom.",
+          "quote": "one box for a phone number, one big button that says Send my code"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Clear limits, with things to leave out.",
+          "quote": "No passwords, no sign-in with other accounts, and no more than five things on the screen"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given, which is fine for a screen this small.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check anyone could test with a real person.",
+          "quote": "It is right if my grandmother can sign in without asking anyone"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "One clear line from goal to done check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Say what goes on the screen, and what stays off it."
+    },
+    {
+      "id": "building-02",
+      "level": 1,
+      "mode": "mission",
+      "title": "Three habits, one screen",
+      "situation": "You want a habit tracker just for yourself. You track three habits: water, reading and a walk. Ask an AI to make the home screen.",
+      "resultKind": "screen",
+      "focus": [
+        "goal",
+        "reader"
+      ],
+      "extraSkills": [],
+      "weakBrief": "I want a home screen for a habit tracker app. Make it look nice.",
+      "weakResult": {
+        "kind": "screen",
+        "title": "Habit Tracker",
+        "elements": [
+          {
+            "type": "header",
+            "label": "My Habits"
+          },
+          {
+            "type": "text",
+            "label": "Build better habits every day"
+          },
+          {
+            "type": "list",
+            "label": "Habit 1, Habit 2, Habit 3"
+          },
+          {
+            "type": "button",
+            "label": "Add new habit"
+          },
+          {
+            "type": "card",
+            "label": "Statistics"
+          },
+          {
+            "type": "card",
+            "label": "Points and badges"
+          },
+          {
+            "type": "button",
+            "label": "Settings"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the screen and the app, but not what you need from it.",
+          "quote": "a home screen for a habit tracker app"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "The AI does not know which habits you track.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know the screen is only for you.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the screen, not what goes on it.",
+          "quote": "a home screen"
+        },
+        {
+          "skill": "limits",
+          "score": 1,
+          "reason": "Nice means something different to everyone, so the AI has to guess.",
+          "quote": "Make it look nice"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "I want the home screen of a habit tracker, so I can see in five seconds each morning what I still have to do today. It is only for me. I am sixteen, I check it before school, and long lists make me give up. I track three habits: drink eight glasses of water, read twenty pages, and walk for thirty minutes. Show today's date, the three habits with a big tick box each, and my streak in days. Keep it calm, with no adverts, no points and no pop-ups. It is right if I can tick a habit with one tap.",
+      "strongResult": {
+        "kind": "screen",
+        "title": "Today: 3 habits",
+        "elements": [
+          {
+            "type": "header",
+            "label": "Monday, 6 May"
+          },
+          {
+            "type": "text",
+            "label": "3 habits left today"
+          },
+          {
+            "type": "button",
+            "label": "Tick box: Drink 8 glasses of water"
+          },
+          {
+            "type": "button",
+            "label": "Tick box: Read 20 pages"
+          },
+          {
+            "type": "button",
+            "label": "Tick box: Walk for 30 minutes"
+          },
+          {
+            "type": "card",
+            "label": "Streak: 12 days"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "The purpose is clear, so the AI knows what must stand out.",
+          "quote": "so I can see in five seconds each morning what I still have to do today"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "The real habits and numbers are there, so nothing is made up.",
+          "quote": "drink eight glasses of water, read twenty pages, and walk for thirty minutes"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You said who uses it, when, and what puts you off.",
+          "quote": "I check it before school, and long lists make me give up"
+        },
+        {
+          "skill": "output",
+          "score": 2,
+          "reason": "The parts of the screen are named. A size limit would make it exact.",
+          "quote": "today's date, the three habits with a big tick box each, and my streak in days"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "A clear mood and three things to leave out.",
+          "quote": "Keep it calm, with no adverts, no points and no pop-ups"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given, and the screen is simple enough without one.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check you can test with one finger.",
+          "quote": "It is right if I can tick a habit with one tap"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, user, facts, screen, limits, check. Easy to follow.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Tell the AI who will use the screen, and when."
+    },
+    {
+      "id": "building-03",
+      "level": 1,
+      "mode": "fix",
+      "title": "The tuition class page",
+      "situation": "Your aunt teaches maths at home and wants a simple web page to find new students. A friend wrote this weak brief for an AI. Say a better one.",
+      "resultKind": "screen",
+      "focus": [
+        "context",
+        "reader"
+      ],
+      "extraSkills": [],
+      "given": "Make a landing page for a tuition class.",
+      "weakBrief": "Make a landing page for a tuition class.",
+      "weakResult": {
+        "kind": "screen",
+        "title": "Tuition Class",
+        "elements": [
+          {
+            "type": "header",
+            "label": "Welcome to Our Tuition Class"
+          },
+          {
+            "type": "image",
+            "label": "Students studying"
+          },
+          {
+            "type": "text",
+            "label": "Quality education for every student"
+          },
+          {
+            "type": "list",
+            "label": "Subject 1, Subject 2, Subject 3"
+          },
+          {
+            "type": "text",
+            "label": "Experienced teachers and great results"
+          },
+          {
+            "type": "button",
+            "label": "Contact us"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows it is a page for tuition, not what the page should achieve.",
+          "quote": "Make a landing page for a tuition class"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "No teacher, subject, timings or fee, so the AI left blanks.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who will read the page.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not the parts of the page.",
+          "quote": "a landing page"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No tone or things to avoid, so the AI made big promises.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Make a one page website for my aunt's maths tuition, so parents can book a free trial class. Mrs Fernandes has taught for twelve years, and she takes classes 8 to 10, in groups of six, on weekday evenings from five to seven. The fee is 1,500 rupees a month. Readers are parents, who want to know the fee, the timings and whether she is good. Put her name and classes at the top, then timings and fee, then two lines about her, then a button that says Book a free trial. Keep the words plain and make no promises about marks. It is right if a parent can find the fee in ten seconds.",
+      "strongResult": {
+        "kind": "screen",
+        "title": "Maths tuition with Mrs Fernandes",
+        "elements": [
+          {
+            "type": "header",
+            "label": "Mrs Fernandes: maths tuition for classes 8 to 10"
+          },
+          {
+            "type": "text",
+            "label": "Weekday evenings, 5 pm to 7 pm. Groups of six."
+          },
+          {
+            "type": "card",
+            "label": "Fee: 1,500 rupees a month"
+          },
+          {
+            "type": "text",
+            "label": "Twelve years of teaching maths. Small groups, so every student gets time."
+          },
+          {
+            "type": "button",
+            "label": "Book a free trial"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what the page is for, so it ends in one clear action.",
+          "quote": "so parents can book a free trial class"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Real classes, group size and timings, so there are no blanks.",
+          "quote": "she takes classes 8 to 10, in groups of six, on weekday evenings from five to seven"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You named the readers and the three things they look for.",
+          "quote": "parents, who want to know the fee, the timings and whether she is good"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "One page, with its parts named from top to bottom.",
+          "quote": "Put her name and classes at the top, then timings and fee, then two lines about her"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "A clear tone and one thing to leave out.",
+          "quote": "Keep the words plain and make no promises about marks"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. A page you like would sharpen the look.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check anyone could test with a timer.",
+          "quote": "It is right if a parent can find the fee in ten seconds"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, facts, readers, layout, tone and check, in one line.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Give the real facts, or the AI fills the page with blanks."
+    },
+    {
+      "id": "building-04",
+      "level": 1,
+      "mode": "mission",
+      "title": "Book the court",
+      "situation": "Your housing society has one badminton court, and people keep booking the same time twice. Ask an AI to make a simple booking form.",
+      "resultKind": "screen",
+      "focus": [
+        "output",
+        "done"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Create a booking form for our badminton court. Keep it simple.",
+      "weakResult": {
+        "kind": "screen",
+        "title": "Booking Form",
+        "elements": [
+          {
+            "type": "header",
+            "label": "Book a Court"
+          },
+          {
+            "type": "input",
+            "label": "Full name"
+          },
+          {
+            "type": "input",
+            "label": "Email address"
+          },
+          {
+            "type": "input",
+            "label": "Phone number"
+          },
+          {
+            "type": "input",
+            "label": "Date"
+          },
+          {
+            "type": "input",
+            "label": "Time"
+          },
+          {
+            "type": "input",
+            "label": "Comments"
+          },
+          {
+            "type": "button",
+            "label": "Submit"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the form and the court, but not the problem to solve.",
+          "quote": "a booking form for our badminton court"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "No opening hours or slot length, so any time can be typed.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who will fill in the form.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not which boxes it needs.",
+          "quote": "a booking form"
+        },
+        {
+          "skill": "limits",
+          "score": 1,
+          "reason": "Simple is a loose wish, so the AI still added seven boxes.",
+          "quote": "Keep it simple"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "I need a booking form for the one badminton court in our housing society, because people keep booking the same time twice. It is for residents of Green Park, about sixty flats, and most will fill it in on a phone. The court is open from six in the morning to nine at night, in one hour slots. Ask for only four things: name, flat number, date and time slot, then a Book button. Do not ask for email or payment, and no one may book more than one slot a day. It is right if booking takes under a minute and a taken slot cannot be picked again.",
+      "strongResult": {
+        "kind": "screen",
+        "title": "Green Park court booking",
+        "elements": [
+          {
+            "type": "header",
+            "label": "Book the badminton court"
+          },
+          {
+            "type": "text",
+            "label": "Open 6 am to 9 pm. One slot a day for each flat."
+          },
+          {
+            "type": "input",
+            "label": "Name"
+          },
+          {
+            "type": "input",
+            "label": "Flat number"
+          },
+          {
+            "type": "input",
+            "label": "Date"
+          },
+          {
+            "type": "list",
+            "label": "Time slot: one hour each, taken slots cannot be picked"
+          },
+          {
+            "type": "button",
+            "label": "Book"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You named the problem the form must solve.",
+          "quote": "because people keep booking the same time twice"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Opening hours and slot length are exact.",
+          "quote": "open from six in the morning to nine at night, in one hour slots"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You said who fills it in and on what.",
+          "quote": "residents of Green Park, about sixty flats, and most will fill it in on a phone"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "The exact boxes and the button are named.",
+          "quote": "only four things: name, flat number, date and time slot, then a Book button"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Two things to leave out and one firm rule.",
+          "quote": "Do not ask for email or payment, and no one may book more than one slot a day"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given, and the form is clear without one.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "Two checks you could test in a minute.",
+          "quote": "booking takes under a minute and a taken slot cannot be picked again"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "One clear line from the problem to the check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Say how you will test it, and the AI builds for the test."
+    },
+    {
+      "id": "building-05",
+      "level": 2,
+      "mode": "askback",
+      "title": "Questions about the shop",
+      "situation": "You asked an AI to make the home page of a small website for your family's shop. Before it starts, it asks you three questions.",
+      "resultKind": "screen",
+      "focus": [
+        "context"
+      ],
+      "extraSkills": [
+        "answers"
+      ],
+      "given": "What is the shop called, and what does it sell?\nHow do customers order from you?\nWhat should a visitor see first?",
+      "weakBrief": "It's a general kind of shop, we sell lots of things. People can just contact us. Maybe show something nice at the top.",
+      "weakResult": {
+        "kind": "screen",
+        "title": "Our Shop",
+        "elements": [
+          {
+            "type": "header",
+            "label": "Welcome to Our Shop"
+          },
+          {
+            "type": "image",
+            "label": "Shop banner"
+          },
+          {
+            "type": "text",
+            "label": "We sell a wide range of quality products"
+          },
+          {
+            "type": "list",
+            "label": "Product 1, Product 2, Product 3"
+          },
+          {
+            "type": "button",
+            "label": "Contact us"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "answers",
+          "score": 1,
+          "reason": "You replied to each question, but the AI still cannot tell what you sell.",
+          "quote": "we sell lots of things"
+        }
+      ],
+      "modelBrief": "It is called Meena's Spice Corner, and it sells fresh ground spices and homemade pickles. Customers order by sending a message to our shop number, and we deliver within five kilometres. The first thing to see is this week's three best sellers, each with a photo and a price.",
+      "strongResult": {
+        "kind": "screen",
+        "title": "Meena's Spice Corner",
+        "elements": [
+          {
+            "type": "header",
+            "label": "Meena's Spice Corner"
+          },
+          {
+            "type": "text",
+            "label": "Fresh ground spices and homemade pickles"
+          },
+          {
+            "type": "list",
+            "label": "This week's 3 best sellers, each with a photo and a price"
+          },
+          {
+            "type": "button",
+            "label": "Order by message"
+          },
+          {
+            "type": "text",
+            "label": "We deliver within 5 km"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "answers",
+          "score": 3,
+          "reason": "Each answer is short and gives the exact detail asked for.",
+          "quote": "Customers order by sending a message to our shop number, and we deliver within five kilometres"
+        }
+      ],
+      "takeaway": "Answer the question asked, with the real name and the real detail."
+    },
+    {
+      "id": "building-06",
+      "level": 2,
+      "mode": "mission",
+      "title": "Who owes whom",
+      "situation": "You share a flat with three friends. You want an app screen that shows who owes whom after shared bills. Ask an AI to design it, and to show you choices first.",
+      "resultKind": "screen",
+      "focus": [
+        "example",
+        "limits"
+      ],
+      "extraSkills": [
+        "steer"
+      ],
+      "weakBrief": "Design a screen for an app that splits expenses between friends.",
+      "weakResult": {
+        "kind": "screen",
+        "title": "Split Expenses",
+        "elements": [
+          {
+            "type": "header",
+            "label": "Expenses"
+          },
+          {
+            "type": "image",
+            "label": "Pie chart of spending"
+          },
+          {
+            "type": "list",
+            "label": "Expense 1, Expense 2, Expense 3"
+          },
+          {
+            "type": "text",
+            "label": "Total: 0.00"
+          },
+          {
+            "type": "button",
+            "label": "Add expense"
+          },
+          {
+            "type": "button",
+            "label": "Settle up"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the screen and the app, but not what you need to see.",
+          "quote": "a screen for an app that splits expenses between friends"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "The AI does not know who shares or which bills.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 1,
+          "reason": "Friends is a hint. How many, and what do they want to see?",
+          "quote": "splits expenses between friends"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named a screen, not what goes on it.",
+          "quote": "Design a screen"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No limits, so the AI added a chart nobody asked for.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample line, so amounts show in a generic way.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        },
+        {
+          "skill": "steer",
+          "score": 0,
+          "reason": "You did not ask to see choices before the AI decides.",
+          "quote": "not said"
+        }
+      ],
+      "modelBrief": "I want one screen for a bill splitting app, so my three flatmates and I can see who owes whom without arguing. We are four students, Asha, Ben, Chen and Dia, and we share rent, power and groceries each month. Before you design it, show me two options for the top of the screen, called A and B, and I will pick one. The rest is a list of this month's bills and one Add a bill button. Round to whole rupees, no charts, and nobody's balance in red. A good line looks like this: Ben owes Asha 450. It is right if each of us can find our own line in five seconds.",
+      "strongResult": {
+        "kind": "screen",
+        "title": "Flat bills: who owes whom",
+        "elements": [
+          {
+            "type": "header",
+            "label": "Flat bills, this month"
+          },
+          {
+            "type": "card",
+            "label": "Option A for the top: one line each, like Ben owes Asha 450"
+          },
+          {
+            "type": "card",
+            "label": "Option B for the top: four name tiles, Asha, Ben, Chen, Dia, each with a balance"
+          },
+          {
+            "type": "text",
+            "label": "Tell me A or B and I will finish the screen"
+          },
+          {
+            "type": "list",
+            "label": "Bills: Rent, Power, Groceries, in whole rupees"
+          },
+          {
+            "type": "button",
+            "label": "Add a bill"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "The purpose is clear: see who owes whom, with no fights.",
+          "quote": "so my three flatmates and I can see who owes whom without arguing"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Real names and real bills, so nothing is made up.",
+          "quote": "We are four students, Asha, Ben, Chen and Dia, and we share rent, power and groceries each month"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "The users are named. What each one looks for could be added.",
+          "quote": "my three flatmates and I"
+        },
+        {
+          "skill": "output",
+          "score": 2,
+          "reason": "One screen with its parts named. The size of the list is open.",
+          "quote": "a list of this month's bills and one Add a bill button"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Three clear limits, two of them things to leave out.",
+          "quote": "Round to whole rupees, no charts, and nobody's balance in red"
+        },
+        {
+          "skill": "example",
+          "score": 3,
+          "reason": "A real sample line shows exactly what good looks like.",
+          "quote": "A good line looks like this: Ben owes Asha 450"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check you could test with a timer.",
+          "quote": "each of us can find our own line in five seconds"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, people, choices, layout, limits, sample and check, in one line.",
+          "quote": ""
+        },
+        {
+          "skill": "steer",
+          "score": 3,
+          "reason": "You asked for options, said how many, and that you will choose.",
+          "quote": "show me two options for the top of the screen, called A and B, and I will pick one"
+        }
+      ],
+      "takeaway": "Ask for two options first. Picking is easier than describing."
+    },
+    {
+      "id": "building-07",
+      "level": 2,
+      "mode": "mission",
+      "title": "From form to sheet",
+      "situation": "Your cricket club takes sign-ups through an online form, and you copy each one into a sheet by hand. Ask an AI to plan an automation that does it for you.",
+      "resultKind": "plan",
+      "focus": [
+        "output",
+        "order"
+      ],
+      "extraSkills": [
+        "breakdown"
+      ],
+      "weakBrief": "Can you automate my form so the answers go into a spreadsheet?",
+      "weakResult": {
+        "kind": "plan",
+        "title": "Form to spreadsheet automation",
+        "steps": [
+          {
+            "when": "Step 1",
+            "what": "Choose an automation tool"
+          },
+          {
+            "when": "Step 2",
+            "what": "Connect your form"
+          },
+          {
+            "when": "Step 3",
+            "what": "Connect your spreadsheet"
+          },
+          {
+            "when": "Step 4",
+            "what": "Match the form fields to columns and turn it on"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the job, but not why or for which form.",
+          "quote": "automate my form so the answers go into a spreadsheet"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "The AI does not know what the form collects or which sheet.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who will set this up.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "You did not say what you want back: a plan, steps or a guide.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No word on cost or what must not be touched.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will know it works.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        },
+        {
+          "skill": "breakdown",
+          "score": 0,
+          "reason": "The job was given as one lump, with no steps.",
+          "quote": "not said"
+        }
+      ],
+      "modelBrief": "Please plan an automation for my cricket club's sign-up form, so I stop copying every answer by hand. The form collects name, age group and phone number, and about ten people sign up each week. Do it in three steps. First, each new answer becomes a new row in the sheet called Members 2025, which gives me a clean list. Second, each row is marked Under 14, Under 18 or Adult, so I get team groups. Third, I get one email every Sunday evening with the new names. Use only free tools, never change old rows, and send nothing to the members. It works if a test sign-up shows in the sheet within a minute.",
+      "strongResult": {
+        "kind": "plan",
+        "title": "Cricket club sign-ups: form to sheet in 3 steps",
+        "steps": [
+          {
+            "when": "Step 1",
+            "what": "Each new answer (name, age group, phone number) becomes a new row in Members 2025. You get a clean list."
+          },
+          {
+            "when": "Step 2",
+            "what": "Each row is marked Under 14, Under 18 or Adult. You get team groups."
+          },
+          {
+            "when": "Step 3",
+            "what": "Every Sunday evening, one email to you with the week's new names."
+          },
+          {
+            "when": "Rules",
+            "what": "Free tools only. Old rows are never changed. Nothing is sent to members."
+          },
+          {
+            "when": "Test",
+            "what": "Send one test sign-up. It should show in the sheet within a minute."
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and the chore it removes.",
+          "quote": "so I stop copying every answer by hand"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "The AI knows what the form collects and how busy it is.",
+          "quote": "The form collects name, age group and phone number, and about ten people sign up each week"
+        },
+        {
+          "skill": "reader",
+          "score": 1,
+          "reason": "It is implied the plan is for you. Say how technical you are.",
+          "quote": "I get one email every Sunday evening"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "A plan, its length and the named sheet are all clear.",
+          "quote": "Do it in three steps"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Three clear limits, with two things never to do.",
+          "quote": "Use only free tools, never change old rows, and send nothing to the members"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. One sample row would help.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A test anyone could run in a minute.",
+          "quote": "It works if a test sign-up shows in the sheet within a minute"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "First, second, third, then limits and the test. Easy to follow.",
+          "quote": ""
+        },
+        {
+          "skill": "breakdown",
+          "score": 3,
+          "reason": "Three steps in order, each with what it gives you.",
+          "quote": "First, each new answer becomes a new row in the sheet called Members 2025, which gives me a clean list"
+        }
+      ],
+      "takeaway": "Say first, second, third, and what each step gives you."
+    },
+    {
+      "id": "building-08",
+      "level": 3,
+      "mode": "spot",
+      "title": "The Monday email",
+      "situation": "You asked an AI to plan a weekly email for your tuition centre: each Monday, parents get their child's attendance, after you check a preview. Look at the plan and say what needs fixing.",
+      "resultKind": "plan",
+      "focus": [
+        "done"
+      ],
+      "extraSkills": [
+        "check"
+      ],
+      "given": "The plan sends the emails to parents on Monday at 8 am and shows you the preview at 9 am, so your check comes after sending.",
+      "faultKeywords": [
+        "preview",
+        "after",
+        "before",
+        "order",
+        "already sent"
+      ],
+      "weakBrief": "I think the steps are a bit mixed up somewhere, please look at it again.",
+      "weakResult": {
+        "kind": "plan",
+        "title": "Weekly attendance email",
+        "steps": [
+          {
+            "when": "Sunday 6 pm",
+            "what": "Collect each child's attendance for the week from the register sheet"
+          },
+          {
+            "when": "Sunday 7 pm",
+            "what": "Write one short email for each parent"
+          },
+          {
+            "when": "Monday 8 am",
+            "what": "Send the emails to all parents"
+          },
+          {
+            "when": "Monday 9 am",
+            "what": "Show you a preview of the emails to check"
+          },
+          {
+            "when": "Monday 10 am",
+            "what": "Note which emails were sent"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "check",
+          "score": 1,
+          "reason": "You sensed the order is off, but did not say which step.",
+          "quote": "the steps are a bit mixed up somewhere"
+        }
+      ],
+      "modelBrief": "Two steps need to swap. The plan sends the emails on Monday at eight and shows me the preview at nine, so my check comes after sending. A mistake would already be with the parents. Show me the preview on Sunday evening, and send only after I say yes.",
+      "strongResult": {
+        "kind": "plan",
+        "title": "Weekly attendance email",
+        "steps": [
+          {
+            "when": "Sunday 6 pm",
+            "what": "Collect each child's attendance for the week from the register sheet"
+          },
+          {
+            "when": "Sunday 7 pm",
+            "what": "Write one short email for each parent"
+          },
+          {
+            "when": "Sunday 8 pm",
+            "what": "Show you a preview of the emails to check"
+          },
+          {
+            "when": "Monday 8 am",
+            "what": "Send the emails to all parents, only after you say yes"
+          },
+          {
+            "when": "Monday 9 am",
+            "what": "Note which emails were sent"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "check",
+          "score": 3,
+          "reason": "You named the fault, said why it matters, and said what should happen.",
+          "quote": "shows me the preview at nine, so my check comes after sending"
+        }
+      ],
+      "takeaway": "Read a plan in order. A check after sending checks nothing."
+    },
+    {
+      "id": "building-09",
+      "level": 3,
+      "mode": "mission",
+      "title": "Report the bug",
+      "situation": "Your quiz app shows a score of 0 when a player gets every answer right. Tell an AI coding tool about the problem, so it can find the cause and fix it.",
+      "resultKind": "doc",
+      "focus": [
+        "context",
+        "example"
+      ],
+      "extraSkills": [
+        "steer"
+      ],
+      "weakBrief": "The score in my quiz app is broken, it shows zero. Please fix it.",
+      "weakResult": {
+        "kind": "doc",
+        "title": "Score fix",
+        "sections": [
+          {
+            "heading": "Problem",
+            "body": "The score shows zero."
+          },
+          {
+            "heading": "Possible causes",
+            "body": "The score may not be added up, may be reset, or may not be shown properly."
+          },
+          {
+            "heading": "What I did",
+            "body": "I changed the scoring in several places. Please try the app and tell me if it still happens."
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows what is broken, but not by when or why it matters.",
+          "quote": "The score in my quiz app is broken"
+        },
+        {
+          "skill": "context",
+          "score": 1,
+          "reason": "One fact, but not when it happens or what changed.",
+          "quote": "it shows zero"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who will read its notes.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "You did not say what you want back after the fix.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No limits, so the AI changed many places at once.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No example of the score you expected to see.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will know it is fixed.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        },
+        {
+          "skill": "steer",
+          "score": 0,
+          "reason": "You did not ask the AI to explain before it changes things.",
+          "quote": "not said"
+        }
+      ],
+      "modelBrief": "My quiz app has a bug, and I need it fixed before our school quiz on Friday. When a player gets all ten answers right, the end screen shows zero. Nine right shows nine. It began yesterday, after I added the bonus point for a perfect round. For example, ten out of ten should show eleven, with the bonus. Before you change anything, tell me what you think the cause is and give me two ways to fix it. Change only the scoring part, not the questions or the design, and give me a short note of what you changed. It is fixed when ten right shows eleven and nine still shows nine.",
+      "strongResult": {
+        "kind": "doc",
+        "title": "Bug: a perfect round shows 0, should show 11",
+        "sections": [
+          {
+            "heading": "What happens",
+            "body": "10 out of 10 shows a score of 0. 9 out of 10 shows 9. It began yesterday, after the bonus point for a perfect round was added."
+          },
+          {
+            "heading": "Likely cause",
+            "body": "The bonus step runs only on a perfect round. It seems to replace the score with the bonus work, instead of adding to it."
+          },
+          {
+            "heading": "Two ways to fix it",
+            "body": "A: add the bonus to the score, never replace it. B: work out the bonus on the end screen. Both touch only the scoring part. Tell me A or B before I change anything."
+          },
+          {
+            "heading": "Fixed when",
+            "body": "10 right shows 11 and 9 right still shows 9, before Friday's school quiz."
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you need and the day it matters.",
+          "quote": "I need it fixed before our school quiz on Friday"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "You said when it began and what changed just before.",
+          "quote": "It began yesterday, after I added the bonus point for a perfect round"
+        },
+        {
+          "skill": "reader",
+          "score": 1,
+          "reason": "The note is for you, but you did not say how technical you are.",
+          "quote": "give me a short note of what you changed"
+        },
+        {
+          "skill": "output",
+          "score": 2,
+          "reason": "The form and length are clear. Its parts are left open.",
+          "quote": "a short note of what you changed"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "One area to change, two to leave alone, and a deadline.",
+          "quote": "Change only the scoring part, not the questions or the design"
+        },
+        {
+          "skill": "example",
+          "score": 3,
+          "reason": "An exact example of the correct score.",
+          "quote": "ten out of ten should show eleven, with the bonus"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "Two tests anyone could run.",
+          "quote": "It is fixed when ten right shows eleven and nine still shows nine"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "What happens, since when, what should happen, then how to work.",
+          "quote": ""
+        },
+        {
+          "skill": "steer",
+          "score": 3,
+          "reason": "You asked for the cause first, and for exactly two options.",
+          "quote": "tell me what you think the cause is and give me two ways to fix it"
+        }
+      ],
+      "takeaway": "Say what you saw, what you expected, and what changed."
+    },
+    {
+      "id": "building-10",
+      "level": 3,
+      "mode": "mission",
+      "title": "Plan a chores app",
+      "situation": "You want to build your first app: a to-do list for your family's weekend chores. Ask an AI for a build plan you can follow over three weekends.",
+      "resultKind": "plan",
+      "focus": [
+        "goal",
+        "order"
+      ],
+      "extraSkills": [
+        "breakdown"
+      ],
+      "weakBrief": "I want to make a to-do app. Give me a plan to build it.",
+      "weakResult": {
+        "kind": "plan",
+        "title": "To-do app plan",
+        "steps": [
+          {
+            "when": "Phase 1",
+            "what": "Define the requirements and features"
+          },
+          {
+            "when": "Phase 2",
+            "what": "Design the user interface"
+          },
+          {
+            "when": "Phase 3",
+            "what": "Set up the database and user accounts"
+          },
+          {
+            "when": "Phase 4",
+            "what": "Build the app"
+          },
+          {
+            "when": "Phase 5",
+            "what": "Test and launch"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the app, but not who it is for or why.",
+          "quote": "I want to make a to-do app"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "The AI does not know what goes on the list.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know you are a beginner.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You asked for a plan, not how long or in what parts.",
+          "quote": "a plan to build it"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No time limit or things to leave out, so the plan grew large.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say when the app counts as finished.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        },
+        {
+          "skill": "breakdown",
+          "score": 0,
+          "reason": "You left the steps for the AI to choose.",
+          "quote": "not said"
+        }
+      ],
+      "modelBrief": "I want a plan to build a small to-do app for my family's weekend chores, so the four of us stop arguing about whose turn it is. The chores are dishes, laundry, bins and plants. I am a beginner, using a free app builder with no coding. Split the work into three weekends. First, one screen with the list of chores, so I end with something I can tap. Second, add who does each chore and a tick for done. Third, my family tests it and I fix what confuses them. No sign-in, no reminders, and at most two hours a weekend. It is done when my brother can tick off a chore without help.",
+      "strongResult": {
+        "kind": "plan",
+        "title": "Family chores app: 3 weekends, 2 hours each",
+        "steps": [
+          {
+            "when": "Weekend 1",
+            "what": "In a free app builder, make one screen listing dishes, laundry, bins and plants. You end with a list you can tap."
+          },
+          {
+            "when": "Weekend 2",
+            "what": "Add a name beside each chore and a tick for done. You end with a working chore list."
+          },
+          {
+            "when": "Weekend 3",
+            "what": "All four of you try it. Fix what confuses anyone."
+          },
+          {
+            "when": "Left out",
+            "what": "No sign-in and no reminders, so each weekend stays under two hours."
+          },
+          {
+            "when": "Done when",
+            "what": "Your brother ticks off a chore without help."
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and the family problem it solves.",
+          "quote": "so the four of us stop arguing about whose turn it is"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "The real chores are named, so the plan uses them.",
+          "quote": "The chores are dishes, laundry, bins and plants"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "The plan is for a beginner, and you said which tool you use.",
+          "quote": "I am a beginner, using a free app builder with no coding"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "A plan, its length and its three parts are clear.",
+          "quote": "Split the work into three weekends"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Two things to leave out and a firm time limit.",
+          "quote": "No sign-in, no reminders, and at most two hours a weekend"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. An app you like could guide the look.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check you can test at home.",
+          "quote": "It is done when my brother can tick off a chore without help"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal first, then the three steps in order, then limits and the check.",
+          "quote": ""
+        },
+        {
+          "skill": "breakdown",
+          "score": 3,
+          "reason": "Three steps in order, and each ends in something you can try.",
+          "quote": "First, one screen with the list of chores, so I end with something I can tap"
+        }
+      ],
+      "takeaway": "Split a big build into small steps that each end in something."
+    }
+  ]
+}

@@ -134,7 +134,7 @@ function readPart(part: Exclude<PartId, 'order'>, transcript: string): PartRead 
       score = groups.has('form') ? ((1 + (groups.has('length') ? 1 : 0) + (groups.has('shape') ? 1 : 0)) as Score) : strong.length > 0 ? 1 : 0;
       break;
     case 'limits':
-      score = strong.length >= 3 && (groups.has('not') || groups.has('time')) ? 3 : strong.length >= 1 ? (strong.length >= 2 ? 2 : groups.has('must') ? 1 : 2) : groups.has('loose') ? 1 : 0;
+      score = strong.length >= 2 && (groups.has('not') || groups.has('time')) ? 3 : strong.length >= 1 ? 2 : groups.has('loose') ? 1 : 0;
       break;
     case 'example':
       score = strong.length >= 2 ? 3 : strong.length === 1 ? 2 : groups.has('loose') ? 1 : 0;
@@ -150,7 +150,7 @@ function readPart(part: Exclude<PartId, 'order'>, transcript: string): PartRead 
 function readOrder(transcript: string, partsSaid: number): Score {
   const words = transcript.toLowerCase().split(/\s+/).filter(Boolean);
   if (words.length === 0) return 0;
-  if (partsSaid < 3) return 1;
+  if (words.length < 15) return 1;
   // Going round in circles shows up as the same three words in a row said again.
   const seen = new Set<string>();
   let repeats = 0;
@@ -160,7 +160,7 @@ function readOrder(transcript: string, partsSaid: number): Score {
     seen.add(g);
   }
   if (repeats / Math.max(1, words.length - 2) > 0.08) return 1;
-  return partsSaid >= 6 ? 3 : 2;
+  return partsSaid >= 5 ? 3 : 2;
 }
 
 const PART_NAMES: Record<PartId, string> = {
@@ -196,7 +196,31 @@ const TIPS: Record<PartId, string> = {
   order: 'Say it in one line: goal, context, reader, output, limits.',
 };
 
-export type Bundle = { weak: Result; strong: Result; modelBrief: string };
+// Spot the mistake, with no network: did the learner say the words that name the planted fault?
+function readCheck(transcript: string, keywords: string[]): SkillScore {
+  const lower = transcript.toLowerCase();
+  const hits = keywords.filter((k) => lower.includes(k.toLowerCase()));
+  if (hits.length === 0) {
+    return { skill: 'check', score: 0, reason: 'The fault is still hiding. Look at the numbers and what was asked for.', quote: NOT_SAID };
+  }
+  const at = lower.indexOf(hits[0].toLowerCase());
+  const score: Score = hits.length >= 2 ? 3 : 2;
+  return { skill: 'check', score, reason: score === 3 ? 'You named the fault and showed why.' : 'You named the fault. Say what should be there too.', quote: pieceAround(transcript, at, hits[0].length) };
+}
+
+// The AI asks back, with no network: exact answers carry numbers, dates and names, and stay short.
+function readAnswers(transcript: string): SkillScore {
+  const words = transcript.trim().split(/s+/).filter(Boolean);
+  const exact = transcript.match(/d+|[०-९]+|[০-৯]+|(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve|monday|tuesday|wednesday|thursday|friday|saturday|sunday)/giu) ?? [];
+  if (words.length < 3) return { skill: 'answers', score: 0, reason: 'There is no answer yet.', quote: NOT_SAID };
+  const first = exact[0] ? transcript.indexOf(exact[0]) : 0;
+  const quote = pieceAround(transcript, first, exact[0]?.length ?? 1);
+  if (exact.length >= 3 && words.length <= 60) return { skill: 'answers', score: 3, reason: 'Short answers with exact details.', quote };
+  if (exact.length >= 1) return { skill: 'answers', score: 2, reason: 'Clear, and one or two answers could be more exact.', quote };
+  return { skill: 'answers', score: 1, reason: 'The AI still has to guess. Answer with a number, a date or a name.', quote };
+}
+
+export type Bundle = { weak: Result; strong: Result; modelBrief: string; faultKeywords?: string[] };
 
 const OFFLINE_RESULT: Result = {
   kind: 'doc',
@@ -216,20 +240,43 @@ export function localCoach(req: CoachRequest, bundle?: Bundle): CoachResponse {
     if (id === 'order') return { skill: id, score: order, reason: REASONS.order[order], quote: order === 0 ? NOT_SAID : '' };
     const r = reads.get(id as PartId);
     if (r) return { skill: id, score: r.score, reason: REASONS[id as PartId][r.score], quote: r.quote };
-    // Conversation skills need a model to judge; offline they are left unscored at 0.
-    return { skill: id, score: 0, reason: 'This skill needs a network to be scored.', quote: NOT_SAID };
+    if (id === 'check') return readCheck(transcript, bundle?.faultKeywords ?? []);
+    if (id === 'answers') return readAnswers(transcript);
+    // The other conversation skills need a model to judge; offline they are left unscored.
+    return { skill: id, score: 0, reason: 'This skill is scored when the live coach is connected.', quote: NOT_SAID };
   });
 
   const partScores = scores.filter((s) => (PART_IDS as readonly string[]).includes(s.skill));
   const missing = weakest(partScores, 3);
   const best = [...partScores].sort((a, b) => b.score - a.score)[0];
   const total = partScores.reduce((n, s) => n + s.score, 0);
+  const own = scores.filter((s) => !(PART_IDS as readonly string[]).includes(s.skill));
+  // With parts, a brief past the half-way mark gets the strong sample; a Spot or Ask-back round
+  // gets it when its own skill reached 2.
+  const strongEnough = partScores.length > 0 ? total >= 14 : own.some((s) => s.score >= 2);
   const fixes = missing.slice(0, 2).map((skill: SkillId) => ({ skill, tip: TIPS[skill as PartId] }));
+
+  if (partScores.length === 0) {
+    // A Spot or Ask-back round: one skill, and its own reason is the advice.
+    const s = own[0];
+    const tip = s?.skill === 'check' ? 'Name the fault, say why it is a fault, and say what should be there.' : 'Give each answer in one short sentence with the exact number, date or name.';
+    return {
+      language: (req.localeHint ?? 'en').slice(0, 2).toLowerCase(),
+      safe: true,
+      result: bundle ? (strongEnough ? bundle.strong : bundle.weak) : OFFLINE_RESULT,
+      scores,
+      missing: s && s.score < 2 ? [s.skill] : [],
+      didWell: s && s.score >= 2 ? 'You were exact, and that saves the AI from guessing.' : 'You made a start, and that is the hard part.',
+      fixes: s && s.score < 3 ? [{ skill: s.skill, tip }] : [],
+      betterBrief: bundle?.modelBrief ?? transcript,
+      takeaway: s?.skill === 'check' ? 'Name the fault and say what should be there.' : 'Answer with a number, a date or a name.',
+    };
+  }
 
   return {
     language: (req.localeHint ?? 'en').slice(0, 2).toLowerCase(),
     safe: true,
-    result: bundle ? (total >= 14 ? bundle.strong : bundle.weak) : OFFLINE_RESULT,
+    result: bundle ? (strongEnough ? bundle.strong : bundle.weak) : OFFLINE_RESULT,
     scores,
     missing,
     didWell: best && best.score > 0 ? `Your ${PART_NAMES[best.skill as PartId]} came through clearly.` : 'You made a start, and that is the hard part.',

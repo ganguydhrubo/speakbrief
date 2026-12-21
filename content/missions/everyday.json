@@ -1,0 +1,1511 @@
+{
+  "track": {
+    "id": "everyday",
+    "name": "Everyday life",
+    "blurb": "Emails, plans and tables for home, money and family."
+  },
+  "missions": [
+    {
+      "id": "everyday-01",
+      "level": 1,
+      "mode": "mission",
+      "title": "The internet that keeps dropping",
+      "situation": "Your home internet has dropped every evening for a week. You want the provider to send an engineer and take some money off your bill.",
+      "resultKind": "email",
+      "focus": [
+        "goal",
+        "context"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Write a complaint email to my internet company. The internet is really bad.",
+      "weakResult": {
+        "kind": "email",
+        "subject": "Complaint about internet service",
+        "body": "Dear Sir or Madam,\n\nI am writing to complain about my internet service. The connection has been very poor recently and this has caused me a lot of inconvenience.\n\nI would be grateful if you could look into this matter as soon as possible.\n\nYours faithfully,\n[Your name]\n[Account number]"
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows it is a complaint, but not what you want them to do.",
+          "quote": "Write a complaint email to my internet company"
+        },
+        {
+          "skill": "context",
+          "score": 1,
+          "reason": "One loose fact. The AI cannot tell what happened or for how long.",
+          "quote": "The internet is really bad"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "You named who it goes to.",
+          "quote": "to my internet company"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not the length or what comes first.",
+          "quote": "a complaint email"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No tone or length, so the AI chose a stiff, formal one.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say what a good email must achieve.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please write an email to FibreLink, my internet provider, asking them to send an engineer this week and take ten dollars off my bill. I am Sam Okoro, account number 48213. For the last seven days the connection has dropped every evening between seven and ten, and I have restarted the router twice as their chat team told me to. The support team reads hundreds of these, so put the account number and the ask in the first two lines. Keep it calm and firm, under 100 words, with no angry language. It is right if they can book the visit without asking me anything else.",
+      "strongResult": {
+        "kind": "email",
+        "subject": "Account 48213: engineer visit and bill credit needed",
+        "body": "Dear FibreLink Support,\n\nAccount number 48213. Please send an engineer this week and take 10 dollars off my next bill.\n\nFor the last seven days my connection has dropped every evening between 7 and 10 pm. I restarted the router twice, as your chat team told me to, and it did not help.\n\nPlease reply with a date and time for the visit.\n\nThank you,\nSam Okoro"
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said exactly what you want them to do.",
+          "quote": "asking them to send an engineer this week and take ten dollars off my bill"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "How long, what time and what you tried are all there.",
+          "quote": "For the last seven days the connection has dropped every evening between seven and ten"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You said who reads it and what their day is like.",
+          "quote": "The support team reads hundreds of these"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "Form, length and what goes at the top are clear.",
+          "quote": "put the account number and the ask in the first two lines"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "A tone, a length and one thing to leave out.",
+          "quote": "Keep it calm and firm, under 100 words, with no angry language"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given, which is fine for a short email.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check anyone could test.",
+          "quote": "It is right if they can book the visit without asking me anything else"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "One clear line from the ask to the done check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Say what you want done, then the facts that prove it."
+    },
+    {
+      "id": "everyday-02",
+      "level": 1,
+      "mode": "mission",
+      "title": "Five dinners on a budget",
+      "situation": "You cook dinner for your family of four and money is tight this month. You want an AI to plan next week's dinners, Monday to Friday.",
+      "resultKind": "table",
+      "focus": [
+        "limits",
+        "output"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Give me a meal plan for the week that is not too expensive.",
+      "weakResult": {
+        "kind": "table",
+        "title": "Weekly meal plan",
+        "columns": [
+          "Day",
+          "Breakfast",
+          "Lunch",
+          "Dinner"
+        ],
+        "rows": [
+          [
+            "Monday",
+            "Oatmeal with fruit",
+            "Chicken salad",
+            "Grilled salmon with vegetables"
+          ],
+          [
+            "Tuesday",
+            "Yoghurt and granola",
+            "Vegetable soup",
+            "Beef stir fry"
+          ],
+          [
+            "Wednesday",
+            "Eggs on toast",
+            "Tuna sandwich",
+            "Oven baked chicken"
+          ],
+          [
+            "Thursday",
+            "Smoothie",
+            "Pasta salad",
+            "Baked fish with rice"
+          ],
+          [
+            "Friday",
+            "Cereal",
+            "Leftovers",
+            "Homemade pizza"
+          ],
+          [
+            "Weekend",
+            "Pancakes",
+            "Sandwiches",
+            "Roast dinner"
+          ]
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the thing and the week, but not what it is for.",
+          "quote": "Give me a meal plan for the week"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "The AI does not know how many people eat or what you cook with.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "You did not say who will cook from it or who will eat.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "A plan, but which meals and in what shape is left open.",
+          "quote": "a meal plan"
+        },
+        {
+          "skill": "limits",
+          "score": 1,
+          "reason": "A loose wish. The AI cannot tell what counts as expensive.",
+          "quote": "not too expensive"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "I need a dinner plan for next week, Monday to Friday, so I can do one big shop on Saturday and stop buying takeaway. I cook for four people, two adults and two children aged eight and eleven, and we have no oven. The five dinners must cost no more than 40 euros in total, each one must take under 40 minutes, and please no fish. Give me a table with one row for each day and columns for the dish, the main things to buy and the rough cost, with a total at the bottom. It works if the total is 40 euros or less.",
+      "strongResult": {
+        "kind": "table",
+        "title": "Dinners Monday to Friday: 4 people, under 40 euros",
+        "columns": [
+          "Day",
+          "Dish",
+          "Main things to buy",
+          "Cost"
+        ],
+        "rows": [
+          [
+            "Monday",
+            "Chicken fried rice (30 min)",
+            "Chicken thighs, rice, frozen peas, eggs",
+            "8 euros"
+          ],
+          [
+            "Tuesday",
+            "Lentil and tomato curry with rice (35 min)",
+            "Red lentils, tinned tomatoes, onions",
+            "6 euros"
+          ],
+          [
+            "Wednesday",
+            "Pasta with meatballs (30 min)",
+            "Minced beef, pasta, tomato sauce",
+            "9 euros"
+          ],
+          [
+            "Thursday",
+            "Vegetable omelette wraps (20 min)",
+            "Eggs, wraps, peppers, cheese",
+            "7 euros"
+          ],
+          [
+            "Friday",
+            "Sausage and potato pan fry (35 min)",
+            "Sausages, potatoes, cabbage",
+            "8 euros"
+          ],
+          [
+            "Total",
+            "No fish, no oven",
+            "One shop on Saturday",
+            "38 euros"
+          ]
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and what it is for.",
+          "quote": "so I can do one big shop on Saturday and stop buying takeaway"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Who eats and what you cook with, so nothing is guessed.",
+          "quote": "I cook for four people, two adults and two children aged eight and eleven"
+        },
+        {
+          "skill": "reader",
+          "score": 1,
+          "reason": "The plan is for you, which you only hint at. That is fine here.",
+          "quote": "I need a dinner plan"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "The form, the rows and the columns are all named.",
+          "quote": "one row for each day and columns for the dish, the main things to buy and the rough cost"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "A budget, a time limit and one food to leave out.",
+          "quote": "each one must take under 40 minutes, and please no fish"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. The clear limits do the work here.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check you can test by adding up one column.",
+          "quote": "It works if the total is 40 euros or less"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Purpose, people, limits, shape, then the check. Easy to follow.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "A budget and a no-go list turn a wish into a plan."
+    },
+    {
+      "id": "everyday-03",
+      "level": 1,
+      "mode": "fix",
+      "title": "The late-night music",
+      "situation": "Your upstairs neighbour plays loud music after midnight on weeknights. A friend wrote this weak brief for an AI. Say a better one.",
+      "resultKind": "email",
+      "focus": [
+        "reader",
+        "limits"
+      ],
+      "extraSkills": [],
+      "given": "Write a message to my neighbour about the noise.",
+      "weakBrief": "Write a message to my neighbour about the noise.",
+      "weakResult": {
+        "kind": "email",
+        "subject": "Noise concern",
+        "body": "Dear Neighbour,\n\nI hope you are well. I am writing about the noise coming from your home. It has been disturbing me and I would appreciate it if you could keep the noise down.\n\nThank you for your understanding.\n\nRegards,\n[Your name]"
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows it is a message about noise, not what you want changed.",
+          "quote": "Write a message to my neighbour about the noise"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "The AI does not know what noise, when, or how often.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "You named the reader, but not how well you know them.",
+          "quote": "to my neighbour"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not the length.",
+          "quote": "a message"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No tone, so the AI chose a cold one.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how the neighbour should feel after reading it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please write a short note to my upstairs neighbour, Elena in flat 5B, asking her to turn the music down after eleven on weeknights. It has gone on past midnight three nights this week, and I start work at six in the morning. We have only said hello on the stairs, and she is probably not aware the sound travels, so keep it warm and friendly, with no blame and no mention of the building manager. Make it under 80 words, signed Jo from 4B. It is right if she could read it and still smile at me on the stairs.",
+      "strongResult": {
+        "kind": "email",
+        "subject": "A small favour, from Jo in 4B",
+        "body": "Hi Elena,\n\nIt is Jo from 4B, just below you. I have a small favour to ask. Sound travels more than you would think between our flats, and the music has gone on past midnight three nights this week. I start work at six in the morning, so it is hard to sleep.\n\nWould you mind turning it down after eleven on weeknights? I would be really grateful.\n\nThank you, and see you on the stairs.\n\nJo, 4B"
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said exactly what you want her to do, and when.",
+          "quote": "asking her to turn the music down after eleven on weeknights"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "How often it happens and why it matters to you.",
+          "quote": "It has gone on past midnight three nights this week, and I start work at six in the morning"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You said how well you know her and what she may not know.",
+          "quote": "We have only said hello on the stairs, and she is probably not aware the sound travels"
+        },
+        {
+          "skill": "output",
+          "score": 2,
+          "reason": "A short note with a length and a sign-off.",
+          "quote": "under 80 words, signed Jo from 4B"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "A clear tone and two things to leave out.",
+          "quote": "keep it warm and friendly, with no blame and no mention of the building manager"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given, which is fine for a short note.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 2,
+          "reason": "A clear check, though it is hard to test before she reads it.",
+          "quote": "It is right if she could read it and still smile at me on the stairs"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "The ask, the facts, the reader, the limits, then the check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Tell the AI who will read it, and the tone follows."
+    },
+    {
+      "id": "everyday-04",
+      "level": 1,
+      "mode": "mission",
+      "title": "Two days by the sea",
+      "situation": "You and two friends want a cheap weekend by the sea after exams. The train and hostel are booked. You want an AI to plan the two days.",
+      "resultKind": "plan",
+      "focus": [
+        "goal",
+        "context"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Plan a weekend trip to the seaside. There are three of us.",
+      "weakResult": {
+        "kind": "plan",
+        "title": "Weekend seaside trip",
+        "steps": [
+          {
+            "when": "Before the trip",
+            "what": "Choose a seaside town and book transport and a place to stay"
+          },
+          {
+            "when": "Day 1 morning",
+            "what": "Travel to [destination] and check in"
+          },
+          {
+            "when": "Day 1 afternoon",
+            "what": "Visit the most popular local attractions and museums"
+          },
+          {
+            "when": "Day 1 evening",
+            "what": "Dinner at a well-rated seafood restaurant"
+          },
+          {
+            "when": "Day 2",
+            "what": "Explore more sights, buy souvenirs and travel home"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the thing and the kind of place, not why you are going.",
+          "quote": "Plan a weekend trip to the seaside"
+        },
+        {
+          "skill": "context",
+          "score": 1,
+          "reason": "One fact. No town, dates or what is already booked.",
+          "quote": "There are three of us"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who you are or what you enjoy.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "A plan, but no word on how detailed or in what shape.",
+          "quote": "Plan a weekend trip"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No budget, so the AI picked a seafood restaurant.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please plan a two day trip to Brighton for me and two friends, on Saturday the 14th and Sunday the 15th of June, so we can relax after exams without spending much. We come by train, arriving about ten on Saturday and leaving at six on Sunday, and we have already booked a hostel near the station. We like walking, the beach and cheap local food, not museums. Our budget is 50 pounds each for food and fun. Give me a simple plan by morning, afternoon and evening for each day, with a rough cost next to each thing. It works if the total for each of us stays under 50 pounds.",
+      "strongResult": {
+        "kind": "plan",
+        "title": "Brighton, 14 and 15 June: 3 friends, 50 pounds each",
+        "steps": [
+          {
+            "when": "Sat 10 am",
+            "what": "Arrive by train and leave your bags at the hostel near the station (free)"
+          },
+          {
+            "when": "Sat morning",
+            "what": "Walk along the seafront to the pier, with a coffee on the way (4 pounds)"
+          },
+          {
+            "when": "Sat afternoon",
+            "what": "Beach time, with chips to share on the pebbles (8 pounds)"
+          },
+          {
+            "when": "Sat evening",
+            "what": "Cheap street food in the Lanes, then a sunset walk on the beach (12 pounds)"
+          },
+          {
+            "when": "Sun morning",
+            "what": "Clifftop walk towards the marina, with a bakery breakfast (6 pounds)"
+          },
+          {
+            "when": "Sun afternoon",
+            "what": "Picnic lunch from a local shop and a last paddle in the sea (10 pounds)"
+          },
+          {
+            "when": "Sun 6 pm",
+            "what": "Train home. Total about 40 pounds each, under the 50 pound limit"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "The trip, the place and the reason are all clear.",
+          "quote": "so we can relax after exams without spending much"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Dates, travel times and what is already booked.",
+          "quote": "arriving about ten on Saturday and leaving at six on Sunday"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You said who is going and what you all enjoy.",
+          "quote": "We like walking, the beach and cheap local food, not museums"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "The shape of each day and the cost detail are named.",
+          "quote": "a simple plan by morning, afternoon and evening for each day, with a rough cost next to each thing"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "One clear money limit the AI can plan around.",
+          "quote": "Our budget is 50 pounds each for food and fun"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given, and the plan does not need one.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check you can test with simple adding.",
+          "quote": "It works if the total for each of us stays under 50 pounds"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal first, then facts, likes, budget, shape and check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Dates, people and money first. Then the AI can plan."
+    },
+    {
+      "id": "everyday-05",
+      "level": 2,
+      "mode": "askback",
+      "title": "Three questions about the party",
+      "situation": "You asked an AI to plan a surprise birthday party for your mother. Before it starts, it asks you three questions.",
+      "resultKind": "plan",
+      "focus": [
+        "context"
+      ],
+      "extraSkills": [
+        "answers"
+      ],
+      "given": "How many guests are coming, and on what date and time?\nWhere will it be, and what is the total budget?\nWhat does she love, and is there anything to avoid?",
+      "weakBrief": "Not too many people, some weekend soon, probably at home. She likes nice food and I do not want to spend a lot.",
+      "weakResult": {
+        "kind": "plan",
+        "title": "Birthday party plan",
+        "steps": [
+          {
+            "when": "Soon",
+            "what": "Pick a date and make a guest list"
+          },
+          {
+            "when": "Two weeks before",
+            "what": "Send invitations and plan the food"
+          },
+          {
+            "when": "One week before",
+            "what": "Buy balloons and decorations and order a cake"
+          },
+          {
+            "when": "On the day",
+            "what": "Set up, welcome the guests and enjoy the party"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "answers",
+          "score": 1,
+          "reason": "You touched each question, but the AI still has to guess the date, numbers and budget.",
+          "quote": "some weekend soon, probably at home"
+        }
+      ],
+      "modelBrief": "Twenty guests, on Saturday the 9th of August at five in the afternoon. It is in our back garden, and the total budget is 150 dollars. She loves lemon cake and old jazz songs, and please avoid balloons and anything with nuts, because my uncle is allergic.",
+      "strongResult": {
+        "kind": "plan",
+        "title": "Surprise party: Saturday 9 August, 5 pm, 20 guests, 150 dollars",
+        "steps": [
+          {
+            "when": "This week",
+            "what": "Message the 20 guests in private. Ask them to arrive by 4:30 pm and keep the secret"
+          },
+          {
+            "when": "By 2 August",
+            "what": "Order a lemon cake for 20, about 40 dollars, and check it has no nuts"
+          },
+          {
+            "when": "By 6 August",
+            "what": "Buy nut free snacks and drinks, about 80 dollars, and paper lanterns, about 20 dollars. No balloons"
+          },
+          {
+            "when": "8 August",
+            "what": "Make a playlist of her favourite old jazz songs"
+          },
+          {
+            "when": "9 August, 3 pm",
+            "what": "Set up the tables and lanterns in the back garden"
+          },
+          {
+            "when": "9 August, 5 pm",
+            "what": "Bring her into the garden for the surprise. Total spent: 140 of 150 dollars"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "answers",
+          "score": 3,
+          "reason": "Each answer is short and gives the exact number, place or name asked for.",
+          "quote": "the total budget is 150 dollars"
+        }
+      ],
+      "takeaway": "A vague answer makes the AI guess. A number does not."
+    },
+    {
+      "id": "everyday-06",
+      "level": 2,
+      "mode": "mission",
+      "title": "Which phone for Dad?",
+      "situation": "Your father wants a new phone and you have narrowed it down to two models. You want an AI to compare them so he can choose.",
+      "resultKind": "table",
+      "focus": [
+        "reader",
+        "done"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Compare the Orbit A5 and the Lumo S3 and tell me which is better.",
+      "weakResult": {
+        "kind": "table",
+        "title": "Orbit A5 vs Lumo S3",
+        "columns": [
+          "Feature",
+          "Orbit A5",
+          "Lumo S3"
+        ],
+        "rows": [
+          [
+            "Display",
+            "[screen size and type]",
+            "[screen size and type]"
+          ],
+          [
+            "Processor",
+            "[chipset]",
+            "[chipset]"
+          ],
+          [
+            "Camera",
+            "[megapixels]",
+            "[megapixels]"
+          ],
+          [
+            "Battery",
+            "[capacity in mAh]",
+            "[capacity in mAh]"
+          ],
+          [
+            "Price",
+            "[insert price]",
+            "[insert price]"
+          ],
+          [
+            "Verdict",
+            "A good all-rounder",
+            "Better for power users"
+          ]
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the two phones, but not what the choice is for.",
+          "quote": "Compare the Orbit A5 and the Lumo S3"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "No prices or facts, so the AI left blanks.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "Better for whom? The AI does not know who will use the phone.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "You did not say a table, or what to compare.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No word on plain language or what to skip.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 1,
+          "reason": "A loose check. Better can mean many things.",
+          "quote": "tell me which is better"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "I want a table comparing two phones, the Orbit A5 and the Lumo S3, to help my father choose one this weekend. He is 68, uses his phone for video calls, family photos and reading the news, and finds small text hard to read. The Orbit costs 240 dollars with a 6.7 inch screen and a two day battery. The Lumo costs 310 dollars with a 6.1 inch screen, a better camera and a one day battery. Compare only screen, battery, camera and price, in plain words with no technical terms, and add one line saying which suits him. It is right if he can decide in one minute without asking what anything means.",
+      "strongResult": {
+        "kind": "table",
+        "title": "Orbit A5 or Lumo S3: which suits Dad?",
+        "columns": [
+          "What matters",
+          "Orbit A5",
+          "Lumo S3"
+        ],
+        "rows": [
+          [
+            "Screen",
+            "6.7 inch. Bigger text, easier to read",
+            "6.1 inch. Smaller text"
+          ],
+          [
+            "Battery",
+            "Lasts about two days",
+            "Lasts about one day"
+          ],
+          [
+            "Camera",
+            "Fine for family photos and video calls",
+            "Better, sharper photos"
+          ],
+          [
+            "Price",
+            "240 dollars",
+            "310 dollars"
+          ],
+          [
+            "Which suits him",
+            "This one: big screen, long battery, 70 dollars less",
+            "Only if photos matter most"
+          ]
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and what it is for.",
+          "quote": "to help my father choose one this weekend"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Real prices and facts, so the AI has no blanks to leave.",
+          "quote": "The Orbit costs 240 dollars with a 6.7 inch screen and a two day battery"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You described the person who will use it and what he finds hard.",
+          "quote": "finds small text hard to read"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "A table, its four rows and a last line are all named.",
+          "quote": "Compare only screen, battery, camera and price"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "Two clear limits on what to compare and how to say it.",
+          "quote": "in plain words with no technical terms"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. The reader details do the work.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check you can test by handing him the table.",
+          "quote": "It is right if he can decide in one minute without asking what anything means"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, reader, facts, shape, then the check. Easy to follow.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Describe the person who must choose, not just the things."
+    },
+    {
+      "id": "everyday-07",
+      "level": 2,
+      "mode": "mission",
+      "title": "Where does the money go?",
+      "situation": "You started your first job and your pay runs out before the month ends. You want an AI to build a simple monthly budget table.",
+      "resultKind": "table",
+      "focus": [
+        "output",
+        "example"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Make me a monthly budget. I earn about 1,800 a month.",
+      "weakResult": {
+        "kind": "table",
+        "title": "Monthly budget",
+        "columns": [
+          "Category",
+          "Share",
+          "Amount"
+        ],
+        "rows": [
+          [
+            "Income",
+            "100%",
+            "1,800"
+          ],
+          [
+            "Needs (rent, bills, food)",
+            "50%",
+            "900"
+          ],
+          [
+            "Wants (fun, shopping)",
+            "30%",
+            "540"
+          ],
+          [
+            "Savings",
+            "20%",
+            "360"
+          ],
+          [
+            "Your real spending",
+            "[fill in]",
+            "[fill in]"
+          ]
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 1,
+          "reason": "You named the thing only, not what you want the budget to do.",
+          "quote": "Make me a monthly budget"
+        },
+        {
+          "skill": "context",
+          "score": 1,
+          "reason": "One fact. Without your real costs the AI used a standard rule.",
+          "quote": "I earn about 1,800 a month"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "You did not say who will read it or how.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "A budget, but no word on its columns or rows.",
+          "quote": "a monthly budget"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No size limit or savings target.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample, so the AI chose its own usual layout.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please make a monthly budget table for me, so I can see where my pay goes and save 200 dollars a month for a laptop. I take home 1,800 dollars. Rent is 700, bills and phone are 150, the bus pass is 60, and I spend about 400 on food. Use three columns, the item, the amount, and what is left after it, and finish with a row showing what is left at the end. Make it look like a bank statement, plain rows and running totals, not the fifty thirty twenty rule with percentages. Keep it to six rows so it fits on my phone.",
+      "strongResult": {
+        "kind": "table",
+        "title": "My month: 1,800 dollars take-home",
+        "columns": [
+          "Item",
+          "Amount",
+          "Left after it"
+        ],
+        "rows": [
+          [
+            "Rent",
+            "700",
+            "1,100"
+          ],
+          [
+            "Bills and phone",
+            "150",
+            "950"
+          ],
+          [
+            "Bus pass",
+            "60",
+            "890"
+          ],
+          [
+            "Food",
+            "400",
+            "490"
+          ],
+          [
+            "Laptop savings",
+            "200",
+            "290"
+          ],
+          [
+            "Left at the end",
+            "",
+            "290"
+          ]
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and the target it serves.",
+          "quote": "so I can see where my pay goes and save 200 dollars a month for a laptop"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Your real costs, so the AI has nothing to make up.",
+          "quote": "Rent is 700, bills and phone are 150, the bus pass is 60"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "You said it is for you, to read on your phone.",
+          "quote": "a monthly budget table for me"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "The form, the three columns and the last row are named.",
+          "quote": "Use three columns, the item, the amount, and what is left after it"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "One clear size limit, with the reason.",
+          "quote": "Keep it to six rows so it fits on my phone"
+        },
+        {
+          "skill": "example",
+          "score": 3,
+          "reason": "You described the look you want and named one to avoid.",
+          "quote": "Make it look like a bank statement, plain rows and running totals, not the fifty thirty twenty rule with percentages"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "No check given. You could add what the last row must show.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, numbers, shape, sample, then the limit. No repeats.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Show the shape you want, and name the shape you do not."
+    },
+    {
+      "id": "everyday-08",
+      "level": 3,
+      "mode": "mission",
+      "title": "Fit in twenty minutes",
+      "situation": "You sit at a desk all day and want to get fitter. You have little time, no gym and a weak knee. You want a four week plan from an AI.",
+      "resultKind": "plan",
+      "focus": [
+        "limits",
+        "done"
+      ],
+      "extraSkills": [],
+      "weakBrief": "I want to get fit. Make me a workout plan, nothing too hard.",
+      "weakResult": {
+        "kind": "plan",
+        "title": "Workout plan",
+        "steps": [
+          {
+            "when": "Monday",
+            "what": "Cardio: 30 to 45 minutes of running or cycling"
+          },
+          {
+            "when": "Tuesday",
+            "what": "Upper body strength at the gym: 3 sets of 10"
+          },
+          {
+            "when": "Wednesday",
+            "what": "Rest or light stretching"
+          },
+          {
+            "when": "Thursday",
+            "what": "Lower body at the gym: squats, lunges and jump squats"
+          },
+          {
+            "when": "Friday",
+            "what": "Cardio intervals: 30 minutes"
+          },
+          {
+            "when": "Weekend",
+            "what": "Active rest, such as a long walk"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The thing is clear. Fit for what, and by when, is not.",
+          "quote": "I want to get fit. Make me a workout plan"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "The AI does not know your age, your fitness or your knee.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "You did not say the plan is for a beginner.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not how many weeks or sessions.",
+          "quote": "a workout plan"
+        },
+        {
+          "skill": "limits",
+          "score": 1,
+          "reason": "A loose wish. The AI still planned gym days and running.",
+          "quote": "nothing too hard"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will know the plan fits you.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "I want a four week home exercise plan so I can climb the four floors to my office without stopping for breath. I am 34, I sit at a desk all day, and I have not exercised in two years. I can do twenty minutes, three mornings a week, on Monday, Wednesday and Friday, before work. I have no gym and no equipment, only a mat, and my left knee is weak, so no jumping and no running. Show it week by week, with each week a little harder than the last. The plan is right if every session fits in twenty minutes and I could do week one tomorrow.",
+      "strongResult": {
+        "kind": "plan",
+        "title": "4 weeks, 3 mornings, 20 minutes: four floors without stopping",
+        "steps": [
+          {
+            "when": "Week 1: Mon, Wed, Fri",
+            "what": "5 min marching on the spot. Then 2 rounds: 8 chair squats, 8 wall push-ups, 20 second plank on the mat. 3 min stretching"
+          },
+          {
+            "when": "Week 2",
+            "what": "Same warm-up. 3 rounds: 10 chair squats, 10 wall push-ups, 25 second plank"
+          },
+          {
+            "when": "Week 3",
+            "what": "3 rounds: 12 slow squats, 8 knee push-ups, 30 second plank, 10 bridges on the mat"
+          },
+          {
+            "when": "Week 4",
+            "what": "4 rounds of week 3, then 2 minutes of brisk stair walking"
+          },
+          {
+            "when": "Every session",
+            "what": "20 minutes in total. No jumping, no running. Stop if the left knee hurts"
+          },
+          {
+            "when": "End of week 4",
+            "what": "Test: climb the four office floors at a steady pace without stopping"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "A clear thing with a purpose you can picture.",
+          "quote": "so I can climb the four floors to my office without stopping for breath"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Your age, your day and your starting point are all there.",
+          "quote": "I am 34, I sit at a desk all day, and I have not exercised in two years"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "The plan is for you, and you said you start from zero.",
+          "quote": "I have not exercised in two years"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "Four weeks, shown week by week, getting harder.",
+          "quote": "Show it week by week, with each week a little harder than the last"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Time, tools and two things to leave out.",
+          "quote": "my left knee is weak, so no jumping and no running"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. Your limits are clear enough without one.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "Two checks anyone could test with a clock.",
+          "quote": "The plan is right if every session fits in twenty minutes and I could do week one tomorrow"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, you, your time, your limits, shape, then the check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Say what you cannot do, and how you will know it worked."
+    },
+    {
+      "id": "everyday-09",
+      "level": 3,
+      "mode": "spot",
+      "title": "The number you never gave",
+      "situation": "You asked an AI for a cover note for a weekend job at a bookshop. You told it one fact: you ran your school library desk for two years. Look at what it made and say what needs fixing.",
+      "resultKind": "email",
+      "focus": [
+        "done"
+      ],
+      "extraSkills": [
+        "check"
+      ],
+      "given": "The note claims you increased book loans by 40 percent. You never gave that number. You only said you ran the school library desk for two years.",
+      "faultKeywords": [
+        "40 percent",
+        "40",
+        "made up",
+        "never gave",
+        "increased",
+        "loans"
+      ],
+      "weakBrief": "It sounds a bit too good and I am not sure about all of it. Can you make it more honest?",
+      "weakResult": {
+        "kind": "email",
+        "subject": "Application for the weekend bookseller job",
+        "body": "Dear Hiring Manager,\n\nI would like to apply for the weekend bookseller job at your shop.\n\nFor two years I ran the lending desk at my school library, where I increased book loans by 40 percent. I enjoy helping people find the right book.\n\nI am free on Saturdays and Sundays.\n\nThank you for your time.\n\nYours sincerely,\n[Your name]"
+      },
+      "weakScores": [
+        {
+          "skill": "check",
+          "score": 1,
+          "reason": "You sensed something was off, but the AI cannot tell which line you mean.",
+          "quote": "I am not sure about all of it"
+        }
+      ],
+      "modelBrief": "One line needs fixing. It says I increased book loans by 40 percent, but I never gave you that number and I cannot prove it. Please take it out and say only that I ran the school library desk for two years. Keep the rest as it is.",
+      "strongResult": {
+        "kind": "email",
+        "subject": "Application for the weekend bookseller job",
+        "body": "Dear Hiring Manager,\n\nI would like to apply for the weekend bookseller job at your shop.\n\nFor two years I ran the lending desk at my school library. I enjoy helping people find the right book.\n\nI am free on Saturdays and Sundays.\n\nThank you for your time.\n\nYours sincerely,\n[Your name]"
+      },
+      "strongScores": [
+        {
+          "skill": "check",
+          "score": 3,
+          "reason": "You named the made-up number, said why, and said what should be there.",
+          "quote": "It says I increased book loans by 40 percent, but I never gave you that number"
+        }
+      ],
+      "takeaway": "If you did not give the number, ask where it came from."
+    },
+    {
+      "id": "everyday-10",
+      "level": 3,
+      "mode": "mission",
+      "title": "The anniversary checklist",
+      "situation": "Your parents' 30th wedding anniversary lunch is in six weeks and you are organising it with your brother. You want a checklist so nothing is forgotten.",
+      "resultKind": "doc",
+      "focus": [
+        "order",
+        "example",
+        "output"
+      ],
+      "extraSkills": [],
+      "weakBrief": "My parents' anniversary is coming up. Give me a checklist for the party so I do not forget anything.",
+      "weakResult": {
+        "kind": "doc",
+        "title": "Anniversary party checklist",
+        "sections": [
+          {
+            "heading": "Planning",
+            "body": "Set a date and a budget.\nMake a guest list.\nChoose a venue."
+          },
+          {
+            "heading": "Food and drink",
+            "body": "Decide on a menu.\nOrder a cake.\nArrange drinks."
+          },
+          {
+            "heading": "Decorations",
+            "body": "Choose a theme.\nBuy decorations and flowers."
+          },
+          {
+            "heading": "On the day",
+            "body": "Set up the venue.\nWelcome the guests.\nEnjoy the celebration."
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said the thing, the event and why you want it.",
+          "quote": "Give me a checklist for the party so I do not forget anything"
+        },
+        {
+          "skill": "context",
+          "score": 1,
+          "reason": "One loose fact. No date, place, guests or budget.",
+          "quote": "My parents' anniversary is coming up"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "You did not say who will use the list with you.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not its sections or what a line looks like.",
+          "quote": "a checklist"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "Nothing to leave out, so the AI added general tips.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample line to copy.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge the list.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "I am organising a lunch for my parents' thirtieth wedding anniversary, and I need a checklist so that my brother Leo and I can split the jobs and nothing is missed. It is on Sunday the 21st of September at one, at the Riverside Hall, for forty guests, with a budget of 900 dollars. The hall and caterer are booked. Give me four sections in time order, six weeks before, two weeks before, the day before, and on the day. Write every line like this one: Leo, confirm the cake with the bakery, by the 7th. No general tips, only jobs. It is right if every job has a name and a date.",
+      "strongResult": {
+        "kind": "doc",
+        "title": "30th anniversary lunch: Sunday 21 September, 1 pm, Riverside Hall",
+        "sections": [
+          {
+            "heading": "Six weeks before",
+            "body": "Me, send invitations to the 40 guests, by 10 August.\nLeo, order the cake from the bakery, by 10 August.\nMe, agree with Leo how to split the 900 dollars, by 10 August."
+          },
+          {
+            "heading": "Two weeks before",
+            "body": "Leo, confirm the cake with the bakery, by the 7th.\nMe, give the caterer the final count of 40, by the 7th.\nLeo, collect family photos for a display, by the 7th."
+          },
+          {
+            "heading": "The day before",
+            "body": "Me, call Riverside Hall to confirm the 1 pm start, on the 20th.\nLeo, pick up the cake and the flowers, on the 20th."
+          },
+          {
+            "heading": "On the day",
+            "body": "Leo, open the hall and set out the photos, by 11:30 on the 21st.\nMe, welcome guests from 12:45 on the 21st.\nMe, pay the caterer and keep the receipts, on the 21st."
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you need and what it is for.",
+          "quote": "so that my brother Leo and I can split the jobs and nothing is missed"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Date, place, guests, budget and what is already booked.",
+          "quote": "at the Riverside Hall, for forty guests, with a budget of 900 dollars"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "You named the two people who will use the list.",
+          "quote": "my brother Leo and I"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "Four sections, each one named, in time order.",
+          "quote": "four sections in time order, six weeks before, two weeks before, the day before, and on the day"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "One clear thing to leave out.",
+          "quote": "No general tips, only jobs"
+        },
+        {
+          "skill": "example",
+          "score": 3,
+          "reason": "A real sample line shows the AI exactly what to copy.",
+          "quote": "Write every line like this one: Leo, confirm the cake with the bakery, by the 7th"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check you can test line by line.",
+          "quote": "It is right if every job has a name and a date"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Purpose, facts, shape, sample, limit, check. One straight line.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "One sample line teaches the AI more than ten rules."
+    }
+  ]
+}

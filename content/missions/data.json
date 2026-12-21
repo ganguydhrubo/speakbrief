@@ -1,0 +1,1618 @@
+{
+  "track": {
+    "id": "data",
+    "name": "Data",
+    "blurb": "Sheets, charts and summaries you can trust."
+  },
+  "missions": [
+    {
+      "id": "data-01",
+      "level": 1,
+      "mode": "mission",
+      "title": "Where the money goes",
+      "situation": "You share a flat with two friends. You want a simple table of this month's costs and what each person owes.",
+      "resultKind": "table",
+      "focus": [
+        "output"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Make me a spreadsheet to track expenses.",
+      "weakResult": {
+        "kind": "table",
+        "title": "Expense Tracker",
+        "columns": [
+          "Date",
+          "Category",
+          "Description",
+          "Amount"
+        ],
+        "rows": [
+          [
+            "[date]",
+            "Food",
+            "[description]",
+            "[amount]"
+          ],
+          [
+            "[date]",
+            "Transport",
+            "[description]",
+            "[amount]"
+          ],
+          [
+            "[date]",
+            "Utilities",
+            "[description]",
+            "[amount]"
+          ],
+          [
+            "",
+            "",
+            "Total",
+            "[sum]"
+          ]
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the thing and the subject, but not what it is for.",
+          "quote": "a spreadsheet to track expenses"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "No costs given, so the AI left blanks.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who will use the sheet.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not the columns or rows.",
+          "quote": "a spreadsheet"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "Nothing about size or what to leave out.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please make a simple monthly expense table for our flat, so the three of us can split the costs fairly. I share with Tom and Ali. This month we paid 900 dollars rent, 120 for electricity, 60 for internet and 240 for groceries. I want three columns: item, amount and each person's share, with a total row at the bottom. Split everything equally by three. Keep it small enough to read on a phone, with no extra categories. It is right if the three shares add up to the total.",
+      "strongResult": {
+        "kind": "table",
+        "title": "Flat costs this month: 1,320 dollars, 440 each",
+        "columns": [
+          "Item",
+          "Amount (dollars)",
+          "Each pays"
+        ],
+        "rows": [
+          [
+            "Rent",
+            "900",
+            "300"
+          ],
+          [
+            "Electricity",
+            "120",
+            "40"
+          ],
+          [
+            "Internet",
+            "60",
+            "20"
+          ],
+          [
+            "Groceries",
+            "240",
+            "80"
+          ],
+          [
+            "Total",
+            "1,320",
+            "440"
+          ]
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and what it is for.",
+          "quote": "so the three of us can split the costs fairly"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Real amounts, so the AI has nothing to make up.",
+          "quote": "we paid 900 dollars rent, 120 for electricity, 60 for internet and 240 for groceries"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "You named who will use it.",
+          "quote": "I share with Tom and Ali"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "The columns and the total row are clear.",
+          "quote": "three columns: item, amount and each person's share, with a total row at the bottom"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "A clear size and one thing to leave out.",
+          "quote": "small enough to read on a phone, with no extra categories"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given; the named columns are enough here.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check anyone could test with a calculator.",
+          "quote": "It is right if the three shares add up to the total"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "One clear line from goal to done check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Name your columns and you get the sheet you pictured."
+    },
+    {
+      "id": "data-02",
+      "level": 1,
+      "mode": "mission",
+      "title": "Who came to practice",
+      "situation": "You coach a youth football team of five. You want an attendance sheet for the three practices this month to show parents.",
+      "resultKind": "table",
+      "focus": [
+        "goal",
+        "context"
+      ],
+      "extraSkills": [],
+      "weakBrief": "I need an attendance sheet for my team.",
+      "weakResult": {
+        "kind": "table",
+        "title": "Attendance Sheet",
+        "columns": [
+          "Name",
+          "Day 1",
+          "Day 2",
+          "Day 3"
+        ],
+        "rows": [
+          [
+            "[Name 1]",
+            "",
+            "",
+            ""
+          ],
+          [
+            "[Name 2]",
+            "",
+            "",
+            ""
+          ],
+          [
+            "[Name 3]",
+            "",
+            "",
+            ""
+          ],
+          [
+            "[Name 4]",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the thing and the subject, but not what it is for.",
+          "quote": "I need an attendance sheet for my team"
+        },
+        {
+          "skill": "context",
+          "score": 1,
+          "reason": "One loose fact; no names or dates.",
+          "quote": "my team"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who will read the sheet.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not the rows and columns.",
+          "quote": "an attendance sheet"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "Nothing about size or what to leave out.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please make an attendance sheet for my under 14 football team, so I can show parents who came to practice this month. There are five players: Ana, Ben, Chen, Dev and Ela. We have three practices, on Saturday the 6th, the 13th and the 20th. Put the names down the side and the three dates across the top, with a last row that counts how many came each day. I will mark P for present and A for absent. Keep it to one small table, with no phone numbers or other private details. It is right if a parent can find their child in five seconds.",
+      "strongResult": {
+        "kind": "table",
+        "title": "Under 14 football: practice attendance",
+        "columns": [
+          "Player",
+          "Sat 6th",
+          "Sat 13th",
+          "Sat 20th"
+        ],
+        "rows": [
+          [
+            "Ana",
+            "P / A",
+            "P / A",
+            "P / A"
+          ],
+          [
+            "Ben",
+            "P / A",
+            "P / A",
+            "P / A"
+          ],
+          [
+            "Chen",
+            "P / A",
+            "P / A",
+            "P / A"
+          ],
+          [
+            "Dev",
+            "P / A",
+            "P / A",
+            "P / A"
+          ],
+          [
+            "Ela",
+            "P / A",
+            "P / A",
+            "P / A"
+          ],
+          [
+            "Total present",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and what it is for.",
+          "quote": "so I can show parents who came to practice this month"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Real names and dates, so no blanks to fill.",
+          "quote": "There are five players: Ana, Ben, Chen, Dev and Ela"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "You named the readers.",
+          "quote": "a parent can find their child"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "Rows, columns and the count row are all clear.",
+          "quote": "the names down the side and the three dates across the top"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "A clear size and one thing to leave out.",
+          "quote": "with no phone numbers or other private details"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given; the layout is described well enough.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check anyone could test.",
+          "quote": "It is right if a parent can find their child in five seconds"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "One clear line from goal to done check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Real names and real dates turn a template into your sheet."
+    },
+    {
+      "id": "data-03",
+      "level": 1,
+      "mode": "fix",
+      "title": "The messy customer list",
+      "situation": "Your shop's customer list has 300 rows with repeats and mixed-up phone numbers. A friend wrote this weak brief. Say a better one.",
+      "resultKind": "plan",
+      "focus": [
+        "limits"
+      ],
+      "extraSkills": [],
+      "given": "Clean up my customer list.",
+      "weakBrief": "Clean up my customer list.",
+      "weakResult": {
+        "kind": "plan",
+        "title": "Data cleaning plan",
+        "steps": [
+          {
+            "when": "Step 1",
+            "what": "Remove duplicate entries"
+          },
+          {
+            "when": "Step 2",
+            "what": "Fix formatting issues"
+          },
+          {
+            "when": "Step 3",
+            "what": "Fill in missing values where possible"
+          },
+          {
+            "when": "Step 4",
+            "what": "Review the final list"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the job and the subject, but not what clean means to you.",
+          "quote": "Clean up my customer list"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "The AI does not know what is in the list.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who will do the cleaning.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "You did not say what you want back.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No rules, so the AI will make up its own.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say when the list counts as clean.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please give me a step by step plan to clean my shop's customer list, so I can send one newsletter to each customer. It is a sheet of 300 rows with name, phone, email and city, and about 40 rows are repeats. My assistant Noor will do it and she is new to spreadsheets, so use plain words. Two rows are the same person when the email matches, and we keep the newest. Write every phone number as ten digits with no spaces, and start city names with a capital. Do not delete rows with a missing email, just mark them yellow. Five steps at most. It is done when no email appears twice.",
+      "strongResult": {
+        "kind": "plan",
+        "title": "Clean the customer list: 300 rows, 5 steps",
+        "steps": [
+          {
+            "when": "Step 1",
+            "what": "Sort the 300 rows by email so the same emails sit next to each other"
+          },
+          {
+            "when": "Step 2",
+            "what": "Where two rows have the same email, keep the newest and remove the other (about 40 repeats)"
+          },
+          {
+            "when": "Step 3",
+            "what": "Retype every phone number as ten digits with no spaces"
+          },
+          {
+            "when": "Step 4",
+            "what": "Make every city name start with a capital letter"
+          },
+          {
+            "when": "Step 5",
+            "what": "Colour rows with no email yellow, do not delete them. Then check that no email appears twice"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and what it is for.",
+          "quote": "so I can send one newsletter to each customer"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "The AI now knows the size and what is in the list.",
+          "quote": "a sheet of 300 rows with name, phone, email and city"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You named who will do it and what she knows.",
+          "quote": "My assistant Noor will do it and she is new to spreadsheets"
+        },
+        {
+          "skill": "output",
+          "score": 2,
+          "reason": "Form and length are clear.",
+          "quote": "Five steps at most"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Clear rules, and one thing the AI must not do.",
+          "quote": "Do not delete rows with a missing email, just mark them yellow"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given; your rules cover it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check anyone could test in the sheet.",
+          "quote": "It is done when no email appears twice"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, the list, the reader, the rules, then the done check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Tell the AI your rules, or it will invent its own."
+    },
+    {
+      "id": "data-04",
+      "level": 1,
+      "mode": "mission",
+      "title": "What does this formula do?",
+      "situation": "A colleague left a sheet with a formula in the bonus column. You must explain it to Jo, who is new and has never used formulas.",
+      "resultKind": "doc",
+      "focus": [
+        "reader",
+        "example"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Can you explain what this bonus formula does?",
+      "weakResult": {
+        "kind": "doc",
+        "title": "Formula explanation",
+        "sections": [
+          {
+            "heading": "Overview",
+            "body": "A formula tells the spreadsheet to calculate a value. Please share the formula so it can be explained in detail."
+          },
+          {
+            "heading": "How formulas work",
+            "body": "Formulas start with an equals sign and can use functions such as SUM, IF and AVERAGE."
+          },
+          {
+            "heading": "Next step",
+            "body": "Paste the formula here: [insert formula]"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the job and the subject, but not what it is for.",
+          "quote": "explain what this bonus formula does"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "You did not say the formula, so the AI cannot see it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who the explanation is for.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "You did not say what form or length you want.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "Nothing about tone or words to avoid.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please explain a spreadsheet formula in plain words for Jo, a new team member who has never used formulas, so she can check the bonuses herself. It is in the bonus column and reads: equals IF, B2 greater than 10000, then B2 times 0.05, otherwise 0. Column B holds each person's monthly sales in dollars. I want a short note with three parts: what it does, how it works step by step, and one worked example with sales of 12,000. Write it like a friendly recipe, not like a software manual, and keep it under 120 words. It is right if Jo can work out a bonus by hand afterwards.",
+      "strongResult": {
+        "kind": "doc",
+        "title": "The bonus formula, in plain words",
+        "sections": [
+          {
+            "heading": "What it does",
+            "body": "It gives a 5% bonus to anyone whose monthly sales are above 10,000 dollars. Everyone else gets 0."
+          },
+          {
+            "heading": "How it works",
+            "body": "1. Look at the sales in column B.\n2. Ask: is it more than 10,000?\n3. If yes, multiply the sales by 0.05.\n4. If no, the bonus is 0."
+          },
+          {
+            "heading": "Worked example",
+            "body": "Sales of 12,000 are above 10,000, so the bonus is 12,000 x 0.05 = 600 dollars. Sales of 8,000 would give a bonus of 0."
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and what it is for.",
+          "quote": "so she can check the bonuses herself"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "You read out the formula and said what the column holds.",
+          "quote": "Column B holds each person's monthly sales in dollars"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You named the reader and what she does not know yet.",
+          "quote": "a new team member who has never used formulas"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "Form, length and the three parts are clear.",
+          "quote": "a short note with three parts"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "One clear length limit, and plain words.",
+          "quote": "keep it under 120 words"
+        },
+        {
+          "skill": "example",
+          "score": 2,
+          "reason": "You named one style to follow and one to avoid.",
+          "quote": "like a friendly recipe, not like a software manual"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check you could test with Jo and a pencil.",
+          "quote": "It is right if Jo can work out a bonus by hand afterwards"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "One clear line from goal to done check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Say who is learning, and the explanation fits them."
+    },
+    {
+      "id": "data-05",
+      "level": 2,
+      "mode": "mission",
+      "title": "Sales by region",
+      "situation": "Your sales lead wants last quarter's sales by region in one small table for Monday's meeting. You know the four numbers.",
+      "resultKind": "table",
+      "focus": [
+        "context",
+        "done"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Make a table of our sales by region for the meeting.",
+      "weakResult": {
+        "kind": "table",
+        "title": "Sales by Region",
+        "columns": [
+          "Region",
+          "Sales",
+          "% of total"
+        ],
+        "rows": [
+          [
+            "Region 1",
+            "[insert figure]",
+            "[x%]"
+          ],
+          [
+            "Region 2",
+            "[insert figure]",
+            "[x%]"
+          ],
+          [
+            "Region 3",
+            "[insert figure]",
+            "[x%]"
+          ],
+          [
+            "Total",
+            "[sum]",
+            "100%"
+          ]
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the thing and the subject, but not what it is for.",
+          "quote": "a table of our sales by region"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "No numbers, so the AI left blanks.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 1,
+          "reason": "A reader is only hinted at; the AI does not know who.",
+          "quote": "for the meeting"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not the columns.",
+          "quote": "a table"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "Nothing about size, rounding or what to leave out.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "I need a small table of last quarter's sales by region for Monday's meeting, so my sales lead, Karim, can see which region needs help. The numbers are North 48,000 dollars, South 36,000, East 24,000 and West 12,000. He already knows the regions and just wants to compare them fast. Give me three columns: region, sales, and share of the total as a percent, sorted from biggest to smallest, with a total row. Whole numbers only and no notes under the table. It is right if the shares add up to 100 percent and the total says 120,000.",
+      "strongResult": {
+        "kind": "table",
+        "title": "Last quarter: sales by region",
+        "columns": [
+          "Region",
+          "Sales (dollars)",
+          "Share of total"
+        ],
+        "rows": [
+          [
+            "North",
+            "48,000",
+            "40%"
+          ],
+          [
+            "South",
+            "36,000",
+            "30%"
+          ],
+          [
+            "East",
+            "24,000",
+            "20%"
+          ],
+          [
+            "West",
+            "12,000",
+            "10%"
+          ],
+          [
+            "Total",
+            "120,000",
+            "100%"
+          ]
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what the table is for.",
+          "quote": "can see which region needs help"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "All four numbers are there, so nothing is made up.",
+          "quote": "North 48,000 dollars, South 36,000, East 24,000 and West 12,000"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You named the reader and what he wants from it.",
+          "quote": "He already knows the regions and just wants to compare them fast"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "The columns, the sort order and the total row are clear.",
+          "quote": "three columns: region, sales, and share of the total as a percent"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "Two clear limits, one of them a thing to leave out.",
+          "quote": "Whole numbers only and no notes under the table"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given; the named columns are enough here.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "Two checks the AI can run on its own table.",
+          "quote": "the shares add up to 100 percent and the total says 120,000"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "One clear line from goal to done check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Give a total the AI can check itself against."
+    },
+    {
+      "id": "data-06",
+      "level": 2,
+      "mode": "askback",
+      "title": "Three answers about the survey",
+      "situation": "You asked an AI to sum up your canteen survey in three slides for the staff meeting. Before it starts, it asks you three questions.",
+      "resultKind": "slides",
+      "focus": [
+        "context"
+      ],
+      "extraSkills": [
+        "answers"
+      ],
+      "given": "How many people answered, and out of how many?\nWhat were the main results?\nWhat do you want the staff to decide?",
+      "weakBrief": "Most people answered it. They mostly liked the food but the queues are a problem. I just want everyone to know the results.",
+      "weakResult": {
+        "kind": "slides",
+        "title": "Canteen survey results",
+        "slides": [
+          {
+            "title": "Who answered",
+            "bullets": [
+              "Most staff took part"
+            ]
+          },
+          {
+            "title": "What people said",
+            "bullets": [
+              "Most liked the food",
+              "Queues are a problem"
+            ]
+          },
+          {
+            "title": "Next steps",
+            "bullets": [
+              "Share the results",
+              "Discuss possible improvements"
+            ]
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "answers",
+          "score": 1,
+          "reason": "You answered each question, but with no numbers and no decision.",
+          "quote": "Most people answered it"
+        }
+      ],
+      "modelBrief": "120 of our 150 staff answered. 90 said the food is good, but 84 said the lunch queue is too long. I want the staff to choose between two fixes: a second till, or lunch in two shifts.",
+      "strongResult": {
+        "kind": "slides",
+        "title": "Canteen survey: good food, long queue",
+        "slides": [
+          {
+            "title": "120 of 150 staff answered",
+            "bullets": [
+              "That is 80% of all staff"
+            ]
+          },
+          {
+            "title": "The food is liked, the queue is not",
+            "bullets": [
+              "90 of 120 say the food is good (75%)",
+              "84 of 120 say the lunch queue is too long (70%)"
+            ]
+          },
+          {
+            "title": "Choose one fix today",
+            "bullets": [
+              "Option 1: a second till",
+              "Option 2: lunch in two shifts"
+            ]
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "answers",
+          "score": 3,
+          "reason": "Each answer is short and gives the exact count or choice asked for.",
+          "quote": "90 said the food is good, but 84 said the lunch queue is too long"
+        }
+      ],
+      "takeaway": "Counts beat words like most and many."
+    },
+    {
+      "id": "data-07",
+      "level": 2,
+      "mode": "mission",
+      "title": "Which chart fits?",
+      "situation": "You have six months of visitor numbers for your club's website. You want to show the committee how they changed, and need the right chart.",
+      "resultKind": "doc",
+      "focus": [
+        "goal",
+        "reader"
+      ],
+      "extraSkills": [],
+      "weakBrief": "What chart should I use for my website data?",
+      "weakResult": {
+        "kind": "doc",
+        "title": "Choosing a chart",
+        "sections": [
+          {
+            "heading": "It depends on your data",
+            "body": "Different charts suit different goals. The best choice depends on what you want to show."
+          },
+          {
+            "heading": "Common options",
+            "body": "Bar chart: compares categories.\nLine chart: shows change over time.\nPie chart: shows parts of a whole."
+          },
+          {
+            "heading": "Next step",
+            "body": "Tell me what your data contains and what you want to show."
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the question and the subject, but not what you want to show.",
+          "quote": "What chart should I use for my website data"
+        },
+        {
+          "skill": "context",
+          "score": 1,
+          "reason": "One loose fact; the AI cannot see what the data is.",
+          "quote": "my website data"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who will look at the chart.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "You did not say what you want back.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "Nothing about what to avoid.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please tell me which chart to use, and why, so I can show our club committee how website visits changed this year. I have one number a month for six months: 400 visits in January, then 450, 520, 500, 640 and 800 in June. The committee members are not data people and will see it on a projector for one minute. Give me a short note with your one chart choice, a title for it, and the two points it should make clear. No pie charts and nothing in 3D. It is right if someone at the back of the room can see the trend.",
+      "strongResult": {
+        "kind": "doc",
+        "title": "Use a line chart for your six months of visits",
+        "sections": [
+          {
+            "heading": "The chart",
+            "body": "A line chart, with January to June along the bottom and visits up the side. A line shows change over time at a glance."
+          },
+          {
+            "heading": "Title to use",
+            "body": "Website visits doubled from January to June"
+          },
+          {
+            "heading": "Two points to make clear",
+            "body": "1. Visits rose from 400 in January to 800 in June.\n2. The biggest jump was May to June, from 640 to 800."
+          },
+          {
+            "heading": "For the projector",
+            "body": "One thick line, six large labels, no pie and no 3D, so the back of the room can see the trend."
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what the chart must show, and to whom.",
+          "quote": "so I can show our club committee how website visits changed this year"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "All six numbers are there for the AI to use.",
+          "quote": "400 visits in January, then 450, 520, 500, 640 and 800 in June"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You said what the readers know and how they will see it.",
+          "quote": "The committee members are not data people and will see it on a projector for one minute"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "The form and its three parts are clear.",
+          "quote": "a short note with your one chart choice, a title for it"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "Two clear things to leave out.",
+          "quote": "No pie charts and nothing in 3D"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given; fine for a short note.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 2,
+          "reason": "One clear check; a set distance would make it exact.",
+          "quote": "It is right if someone at the back of the room can see the trend"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "One clear line from goal to done check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Say what the chart must show before asking which chart."
+    },
+    {
+      "id": "data-08",
+      "level": 3,
+      "mode": "mission",
+      "title": "The shop at a glance",
+      "situation": "You run a small online candle shop. You want one phone screen that shows yesterday's sales at a glance each morning.",
+      "resultKind": "screen",
+      "focus": [
+        "output",
+        "order"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Design a dashboard for my online shop.",
+      "weakResult": {
+        "kind": "screen",
+        "title": "Dashboard",
+        "elements": [
+          {
+            "type": "header",
+            "label": "Dashboard"
+          },
+          {
+            "type": "card",
+            "label": "Total Sales: [value]"
+          },
+          {
+            "type": "card",
+            "label": "Orders: [value]"
+          },
+          {
+            "type": "card",
+            "label": "Visitors: [value]"
+          },
+          {
+            "type": "image",
+            "label": "Chart: sales over time"
+          },
+          {
+            "type": "list",
+            "label": "Recent activity"
+          },
+          {
+            "type": "button",
+            "label": "View more"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the thing and the subject, but not what you check it for.",
+          "quote": "Design a dashboard for my online shop"
+        },
+        {
+          "skill": "context",
+          "score": 1,
+          "reason": "One loose fact; the AI does not know what you sell or track.",
+          "quote": "my online shop"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who will look at it, or when.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not what goes on it.",
+          "quote": "a dashboard"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "Nothing about size or what to leave out.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please design a one screen phone dashboard for my online candle shop, so I can check the business in ten seconds each morning. I am the only user and I look at it before work. Put things in this order from the top: yesterday's sales in big numbers, then the number of orders, then a seven day sales line, then the top three products, then a list of orders not yet shipped. At the bottom I want one button that says ship orders. No menus, no ads and no more than seven items. For sample numbers use yesterday: 18 orders and 540 dollars. It is right if I never need to scroll.",
+      "strongResult": {
+        "kind": "screen",
+        "title": "Candle shop: morning dashboard",
+        "elements": [
+          {
+            "type": "header",
+            "label": "Yesterday at a glance"
+          },
+          {
+            "type": "card",
+            "label": "Sales: 540 dollars"
+          },
+          {
+            "type": "card",
+            "label": "Orders: 18"
+          },
+          {
+            "type": "image",
+            "label": "Line chart: sales for the last 7 days"
+          },
+          {
+            "type": "list",
+            "label": "Top 3 products"
+          },
+          {
+            "type": "list",
+            "label": "Orders not yet shipped"
+          },
+          {
+            "type": "button",
+            "label": "Ship orders"
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and what it is for.",
+          "quote": "so I can check the business in ten seconds each morning"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "The shop and real sample numbers are both there.",
+          "quote": "For sample numbers use yesterday: 18 orders and 540 dollars"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You said who uses it and when.",
+          "quote": "I am the only user and I look at it before work"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "Every item on the screen is named, top to bottom.",
+          "quote": "yesterday's sales in big numbers, then the number of orders, then a seven day sales line"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Several clear limits, with things to leave out.",
+          "quote": "No menus, no ads and no more than seven items"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given; the top to bottom list does the job.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check anyone could test on a phone.",
+          "quote": "It is right if I never need to scroll"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "The screen is described from top to bottom, with no repeats.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Describe a screen from top to bottom."
+    },
+    {
+      "id": "data-09",
+      "level": 3,
+      "mode": "spot",
+      "title": "Does the percent match?",
+      "situation": "You asked an AI to sum up 200 support tickets by type, with each type's share. Look at the table it made and say what needs fixing.",
+      "resultKind": "table",
+      "focus": [
+        "done"
+      ],
+      "extraSkills": [
+        "check"
+      ],
+      "given": "The Returns row says 30% but 40 out of 200 is 20%, so the shares add up to 110% instead of 100%.",
+      "faultKeywords": [
+        "Returns",
+        "20 percent",
+        "20%",
+        "110",
+        "share",
+        "percent"
+      ],
+      "weakBrief": "I think one of the percentages might be off, please check them.",
+      "weakResult": {
+        "kind": "table",
+        "title": "Support tickets by type",
+        "columns": [
+          "Type",
+          "Tickets",
+          "Share"
+        ],
+        "rows": [
+          [
+            "Billing",
+            "80",
+            "40%"
+          ],
+          [
+            "Delivery",
+            "60",
+            "30%"
+          ],
+          [
+            "Returns",
+            "40",
+            "30%"
+          ],
+          [
+            "Other",
+            "20",
+            "10%"
+          ],
+          [
+            "Total",
+            "200",
+            "100%"
+          ]
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "check",
+          "score": 1,
+          "reason": "You sensed a fault but did not say which row, so the AI must hunt.",
+          "quote": "one of the percentages might be off"
+        }
+      ],
+      "modelBrief": "The share for Returns needs fixing. 40 tickets out of 200 is 20 percent, not 30 percent, and that is why the shares add up to 110. Please change it to 20 percent and leave the rest as it is.",
+      "strongResult": {
+        "kind": "table",
+        "title": "Support tickets by type",
+        "columns": [
+          "Type",
+          "Tickets",
+          "Share"
+        ],
+        "rows": [
+          [
+            "Billing",
+            "80",
+            "40%"
+          ],
+          [
+            "Delivery",
+            "60",
+            "30%"
+          ],
+          [
+            "Returns",
+            "40",
+            "20%"
+          ],
+          [
+            "Other",
+            "20",
+            "10%"
+          ],
+          [
+            "Total",
+            "200",
+            "100%"
+          ]
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "check",
+          "score": 3,
+          "reason": "You named the row, showed the sum, and said what should be there.",
+          "quote": "40 tickets out of 200 is 20 percent, not 30 percent"
+        }
+      ],
+      "takeaway": "Shares must add up to 100. Check before you share."
+    },
+    {
+      "id": "data-10",
+      "level": 3,
+      "mode": "mission",
+      "title": "Two suppliers, one choice",
+      "situation": "Your cafe must pick a coffee bean supplier for next year. You have two quotes and the owner wants a clear side by side table.",
+      "resultKind": "table",
+      "focus": [
+        "limits",
+        "example"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Compare these two suppliers and tell me which is better.",
+      "weakResult": {
+        "kind": "table",
+        "title": "Supplier Comparison",
+        "columns": [
+          "Criteria",
+          "Supplier A",
+          "Supplier B"
+        ],
+        "rows": [
+          [
+            "Price",
+            "[insert price]",
+            "[insert price]"
+          ],
+          [
+            "Quality",
+            "[insert rating]",
+            "[insert rating]"
+          ],
+          [
+            "Delivery time",
+            "[insert days]",
+            "[insert days]"
+          ],
+          [
+            "Payment terms",
+            "[insert terms]",
+            "[insert terms]"
+          ],
+          [
+            "Overall",
+            "[to be decided]",
+            "[to be decided]"
+          ]
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The AI knows the job and the subject, but not who must choose.",
+          "quote": "Compare these two suppliers and tell me which is better"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "No names or prices, so the AI left blanks.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The AI does not know who will read the comparison.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "You did not say what form you want back.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "Nothing about what to use or leave out.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say what better means to you.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please make a side by side table comparing two coffee bean suppliers, so the owner, Mr Okafor, can choose one this week. Beanline charges 14 dollars a kilo and delivers in two days. Roast House charges 12 dollars a kilo and delivers in five days. We use 40 kilos a month. He cares most about the monthly cost and never running out. One row each for price, monthly cost and delivery, then a last row with your pick. Use only my numbers, do not guess quality scores, and keep each cell short, like a price tag, not a paragraph. It is right if the monthly costs match 40 kilos times the price.",
+      "strongResult": {
+        "kind": "table",
+        "title": "Coffee beans: Beanline or Roast House",
+        "columns": [
+          "Compare",
+          "Beanline",
+          "Roast House"
+        ],
+        "rows": [
+          [
+            "Price per kilo",
+            "14 dollars",
+            "12 dollars"
+          ],
+          [
+            "Monthly cost (40 kg)",
+            "560 dollars",
+            "480 dollars"
+          ],
+          [
+            "Delivery",
+            "2 days",
+            "5 days"
+          ],
+          [
+            "Pick",
+            "No",
+            "Yes: saves 80 dollars a month. Order 5 days ahead."
+          ]
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what the table is for, and by when.",
+          "quote": "can choose one this week"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Both quotes and your own use are there in numbers.",
+          "quote": "Beanline charges 14 dollars a kilo and delivers in two days"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You named the reader and the two things he cares about.",
+          "quote": "He cares most about the monthly cost and never running out"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "Every row of the table is named.",
+          "quote": "One row each for price, monthly cost and delivery, then a last row with your pick"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Several clear limits, with one thing the AI must not guess.",
+          "quote": "Use only my numbers, do not guess quality scores"
+        },
+        {
+          "skill": "example",
+          "score": 2,
+          "reason": "You named one style to follow and one to avoid.",
+          "quote": "like a price tag, not a paragraph"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check anyone could test with a calculator.",
+          "quote": "It is right if the monthly costs match 40 kilos times the price"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "One clear line from goal to done check.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "No numbers given means numbers guessed."
+    }
+  ]
+}

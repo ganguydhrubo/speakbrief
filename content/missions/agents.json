@@ -1,0 +1,1468 @@
+{
+  "track": {
+    "id": "agents",
+    "name": "AI agents and teams",
+    "blurb": "Brief one agent, then a team, with clear handoffs and safe stops."
+  },
+  "missions": [
+    {
+      "id": "agents-01",
+      "level": 1,
+      "mode": "mission",
+      "title": "The price finder",
+      "situation": "You want new wireless earphones for online classes and have no time to compare shops. Ask one AI agent to gather the prices for you.",
+      "resultKind": "agents",
+      "focus": [
+        "goal",
+        "output"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Find me the best price for wireless earphones.",
+      "weakResult": {
+        "kind": "agents",
+        "title": "Price search",
+        "agents": [
+          {
+            "role": "Search agent",
+            "does": "Searches the web for wireless earphones and lists some prices",
+            "handsTo": "You"
+          }
+        ],
+        "approvals": [],
+        "stopWhen": "When some results are found"
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The agent knows the item, but not what you will do with the prices.",
+          "quote": "the best price for wireless earphones"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "No budget or use, so any earphones count.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The agent does not know what matters to you.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "You did not say what to bring back: a list, a table or one link.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No limits on where to look or what not to do.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "The agent does not know when to stop looking.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "I want you to gather prices for wireless earphones, so I can pick one pair this weekend. My budget is 2,000 rupees, and I use them for online classes, so a clear microphone matters more to me than bass. Check five well known shopping sites, and only pairs rated four stars or more. Give me one table of the five cheapest, with the name, price, shop and delivery days. Only look, do not buy anything or sign up anywhere. Stop when you have five pairs, or after thirty minutes, and tell me which sites you could not check.",
+      "strongResult": {
+        "kind": "agents",
+        "title": "Earphone price check: under 2,000 rupees",
+        "agents": [
+          {
+            "role": "Price finder",
+            "does": "Checks five well known shopping sites for wireless earphones under 2,000 rupees, rated 4 stars or more, with a clear microphone. Makes one table of the five cheapest: name, price, shop, delivery days.",
+            "handsTo": "You, to pick one pair this weekend"
+          }
+        ],
+        "approvals": [
+          "It only looks. It buys nothing and signs up nowhere."
+        ],
+        "stopWhen": "Five pairs are found, or 30 minutes have passed. It lists any site it could not check."
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what to gather and what you will do with it.",
+          "quote": "so I can pick one pair this weekend"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "A real budget and a real use, so the search is narrow.",
+          "quote": "My budget is 2,000 rupees, and I use them for online classes"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "The result is for you, and you said what you care about.",
+          "quote": "a clear microphone matters more to me than bass"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "One table, five rows, four named columns.",
+          "quote": "one table of the five cheapest, with the name, price, shop and delivery days"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Where to look, a rating floor, and two things never to do.",
+          "quote": "Only look, do not buy anything or sign up anywhere"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given, and the table is clear without one.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 2,
+          "reason": "A clear stop point. Add how you will judge the table is right.",
+          "quote": "Stop when you have five pairs, or after thirty minutes"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, needs, where to look, what to bring back, then when to stop.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Tell an agent what to bring back, and when to stop looking."
+    },
+    {
+      "id": "agents-02",
+      "level": 1,
+      "mode": "mission",
+      "title": "Sort my inbox",
+      "situation": "Your inbox has 300 unread emails: school notices, bills, shop offers and a few from real people. Ask one AI agent to sort it for you.",
+      "resultKind": "agents",
+      "focus": [
+        "limits",
+        "done"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Clean up my inbox and sort out the emails for me.",
+      "weakResult": {
+        "kind": "agents",
+        "title": "Inbox clean-up",
+        "agents": [
+          {
+            "role": "Inbox agent",
+            "does": "Goes through your emails, sorts them into folders and removes the ones that look unimportant",
+            "handsTo": "You"
+          }
+        ],
+        "approvals": [],
+        "stopWhen": "When the inbox is clean"
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The agent knows the job, but not what you want to see at the end.",
+          "quote": "Clean up my inbox and sort out the emails"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "The agent does not know how many emails or what kinds.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "Nothing on what matters most to you in the inbox.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "No folders named, so the agent invents its own.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "Clean up could mean delete. You did not say it must not.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "The agent does not know when the job is finished.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please sort my inbox, so I can see the emails from real people first. I have about 300 unread, mostly school notices, bills and shop offers. Put each one into one of four folders: People, School, Bills and Offers. Do not delete anything, do not reply to anyone, and do not open any links. If you are not sure about an email, leave it in the inbox. When you finish, give me a short list of how many went into each folder, and show me the bills due this week. You are done when only the unsure ones are left in the inbox.",
+      "strongResult": {
+        "kind": "agents",
+        "title": "Inbox sort: 300 emails into 4 folders",
+        "agents": [
+          {
+            "role": "Inbox sorter",
+            "does": "Moves each unread email into People, School, Bills or Offers. Leaves any email it is not sure about in the inbox.",
+            "handsTo": "You: a count for each folder, and the bills due this week"
+          }
+        ],
+        "approvals": [
+          "Deletes nothing",
+          "Replies to no one",
+          "Opens no links"
+        ],
+        "stopWhen": "Only the emails it is not sure about are left in the inbox."
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and why it helps you.",
+          "quote": "so I can see the emails from real people first"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "The agent knows how many emails and what kinds.",
+          "quote": "about 300 unread, mostly school notices, bills and shop offers"
+        },
+        {
+          "skill": "reader",
+          "score": 1,
+          "reason": "It is implied the list is for you. That is enough here.",
+          "quote": "give me a short list"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "Four named folders, plus a short count at the end.",
+          "quote": "one of four folders: People, School, Bills and Offers"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Three clear things the agent must never do.",
+          "quote": "Do not delete anything, do not reply to anyone, and do not open any links"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. One email for each folder would help.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A finish line you can check by opening the inbox.",
+          "quote": "You are done when only the unsure ones are left in the inbox"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, the inbox, folders, limits, report and finish line, in order.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Before an agent touches your things, say what it must never do."
+    },
+    {
+      "id": "agents-03",
+      "level": 1,
+      "mode": "fix",
+      "title": "Tidy the Downloads folder",
+      "situation": "Your laptop's Downloads folder holds 900 files from two years of college. A friend wrote this weak brief for an AI agent. Say a better one.",
+      "resultKind": "agents",
+      "focus": [
+        "context",
+        "limits"
+      ],
+      "extraSkills": [],
+      "given": "Tidy up my downloads folder and delete the junk.",
+      "weakBrief": "Tidy up my downloads folder and delete the junk.",
+      "weakResult": {
+        "kind": "agents",
+        "title": "Folder tidy-up",
+        "agents": [
+          {
+            "role": "File agent",
+            "does": "Sorts the files in Downloads into folders and deletes files that look like junk",
+            "handsTo": "You"
+          }
+        ],
+        "approvals": [],
+        "stopWhen": "When the folder is tidy"
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The agent knows the folder and the job, but not what you need after.",
+          "quote": "Tidy up my downloads folder and delete the junk"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "The agent does not know how many files or what kinds.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "Nothing on which files matter to you.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "No folders named, so the agent picks its own.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No safety limit, so the agent may delete what it likes.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "Junk is not described, so the agent has to guess.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "No point where the agent stops for you to check.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please tidy the Downloads folder on my laptop, so I can find my college files quickly. It has about 900 files from the last two years, mostly PDFs, photos and installers. Sort them into four folders, Study, Photos, Forms and Other, and work only inside Downloads. Do not delete anything yourself. Put files you think are junk, like copies and old installers, into a folder called To Review, and show me that list for my yes. Stop after the first 100 files so I can check your work, and stop at once if a file will not open. When you finish, tell me how many files went where.",
+      "strongResult": {
+        "kind": "agents",
+        "title": "Downloads tidy: 900 files, nothing deleted",
+        "agents": [
+          {
+            "role": "File tidier",
+            "does": "Works only inside Downloads. Sorts files into Study, Photos, Forms and Other. Moves likely junk, such as copies and old installers, into To Review.",
+            "handsTo": "You: the To Review list, and a count of files in each folder"
+          }
+        ],
+        "approvals": [
+          "You say yes before anything in To Review is deleted"
+        ],
+        "stopWhen": "After the first 100 files, for your check. At once if a file will not open."
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and why it helps.",
+          "quote": "so I can find my college files quickly"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "The agent knows the size of the job and the file types.",
+          "quote": "about 900 files from the last two years, mostly PDFs, photos and installers"
+        },
+        {
+          "skill": "reader",
+          "score": 1,
+          "reason": "It is implied the list is for you. Fine for a personal job.",
+          "quote": "show me that list for my yes"
+        },
+        {
+          "skill": "output",
+          "score": 2,
+          "reason": "The folders are named. The final count could say what form it takes.",
+          "quote": "four folders, Study, Photos, Forms and Other"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "One place to work in, and nothing deleted without you.",
+          "quote": "work only inside Downloads. Do not delete anything yourself"
+        },
+        {
+          "skill": "example",
+          "score": 2,
+          "reason": "You named what junk looks like, so the agent does not guess.",
+          "quote": "like copies and old installers"
+        },
+        {
+          "skill": "done",
+          "score": 2,
+          "reason": "A clear point to check the work. A final check would add more.",
+          "quote": "Stop after the first 100 files so I can check your work"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, the folder, sorting, safety, stops and report, in one line.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Never let an agent delete. Let it suggest, then you decide."
+    },
+    {
+      "id": "agents-04",
+      "level": 1,
+      "mode": "mission",
+      "title": "A trip, not yet booked",
+      "situation": "Your family wants a three day trip to the hills next month. Ask one AI agent to plan it. It must not book or pay for anything on its own.",
+      "resultKind": "plan",
+      "focus": [
+        "reader",
+        "limits"
+      ],
+      "extraSkills": [],
+      "weakBrief": "Plan a three day trip to the hills for my family and book it.",
+      "weakResult": {
+        "kind": "plan",
+        "title": "3 day hill trip",
+        "steps": [
+          {
+            "when": "Step 1",
+            "what": "Pick a popular hill town"
+          },
+          {
+            "when": "Step 2",
+            "what": "Book transport and a hotel"
+          },
+          {
+            "when": "Day 1",
+            "what": "Arrive, check in and see the main sights"
+          },
+          {
+            "when": "Day 2",
+            "what": "A trek to a viewpoint and local food"
+          },
+          {
+            "when": "Day 3",
+            "what": "Shopping and the journey home"
+          }
+        ]
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The agent knows the trip, but not what your family wants from it.",
+          "quote": "Plan a three day trip to the hills"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "No dates, budget or number of people.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "You named who it is for, but not what they need.",
+          "quote": "for my family"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "You did not say what the plan should show.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "You let the agent book, with no budget and no check.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge the plan.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        }
+      ],
+      "modelBrief": "Please plan a three day trip to the hills for my family, so we can rest after my sister's exams. We are five people, including my grandfather, who cannot climb many stairs, and we all eat vegetarian food. We leave by train on Friday the 14th and come home on Sunday night. The total budget is 30,000 rupees for travel, stay and food. Give me a day by day plan with two hotel choices and the cost of each part. Do not book or pay for anything. Show me the plan first and wait for my yes. It is right if the total is under budget and no day needs a long climb.",
+      "strongResult": {
+        "kind": "plan",
+        "title": "Hill trip: Fri 14th to Sun, 5 people, 30,000 rupees",
+        "steps": [
+          {
+            "when": "Friday 14th",
+            "what": "Morning train. Check in, a flat lakeside walk, vegetarian dinner. About 9,000 rupees."
+          },
+          {
+            "when": "Saturday",
+            "what": "Viewpoint by car, no climbing. Gardens and the market after lunch. About 6,000 rupees."
+          },
+          {
+            "when": "Sunday",
+            "what": "Slow morning, lunch, train home by night. About 5,000 rupees."
+          },
+          {
+            "when": "Hotel choice A",
+            "what": "Ground floor rooms and a vegetarian kitchen. 8,000 rupees for two nights. Trip total 28,000."
+          },
+          {
+            "when": "Hotel choice B",
+            "what": "Has a lift, near the market. 9,500 rupees for two nights. Trip total 29,500."
+          },
+          {
+            "when": "Before booking",
+            "what": "Nothing is booked or paid. The agent waits for your yes."
+          }
+        ]
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and what the trip is for.",
+          "quote": "so we can rest after my sister's exams"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Real dates and a real budget, so nothing is guessed.",
+          "quote": "The total budget is 30,000 rupees for travel, stay and food"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You said who is coming and what they need.",
+          "quote": "my grandfather, who cannot climb many stairs, and we all eat vegetarian food"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "The form, the choices and the costs to show are clear.",
+          "quote": "a day by day plan with two hotel choices and the cost of each part"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "A budget, fixed dates, and no spending without your yes.",
+          "quote": "Do not book or pay for anything. Show me the plan first and wait for my yes"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. A past trip you liked would help.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "Two checks you can test by reading the plan.",
+          "quote": "It is right if the total is under budget and no day needs a long climb"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, people, dates, money, output, safety and check, in one line.",
+          "quote": ""
+        }
+      ],
+      "takeaway": "Plan first, pay later. Money moves only after your yes."
+    },
+    {
+      "id": "agents-05",
+      "level": 2,
+      "mode": "mission",
+      "title": "Writer and checker",
+      "situation": "You run the monthly newsletter for your housing society. Ask two AI agents, a writer and a checker, to prepare the June issue.",
+      "resultKind": "agents",
+      "focus": [
+        "reader",
+        "example"
+      ],
+      "extraSkills": [
+        "team"
+      ],
+      "weakBrief": "Use two agents to write our society newsletter, one writes and one checks.",
+      "weakResult": {
+        "kind": "agents",
+        "title": "Newsletter team",
+        "agents": [
+          {
+            "role": "Writer",
+            "does": "Writes the newsletter",
+            "handsTo": "Checker"
+          },
+          {
+            "role": "Checker",
+            "does": "Checks the newsletter for mistakes and sends it out",
+            "handsTo": "Residents"
+          }
+        ],
+        "approvals": [],
+        "stopWhen": "When the newsletter is sent"
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The agents know the thing, but not what this issue is for.",
+          "quote": "write our society newsletter"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "No news or dates, so the writer has nothing real to say.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The agents do not know who reads it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "No length or layout was given.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No tone, and no rule about who may send it.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No past issue to follow.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "The checker does not know what to check against.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        },
+        {
+          "skill": "team",
+          "score": 1,
+          "reason": "You named the two agents, but not who passes what, or who approves.",
+          "quote": "one writes and one checks"
+        }
+      ],
+      "modelBrief": "I need the June newsletter for our housing society, Lake View, so all 80 families know about the tank cleaning and the summer fair. The tank is cleaned on the 10th, so there is no water from ten to two, and the fair is on the 21st in the park. Readers are residents, many of them elderly, so use short lines and large headings. Use two agents. The writer drafts one page, in the friendly style of our May issue, and hands it to the checker. The checker checks every date and time against my notes and hands it to me. Nothing is sent until I approve it. Stop after two rounds of fixes.",
+      "strongResult": {
+        "kind": "agents",
+        "title": "Lake View newsletter: June issue",
+        "agents": [
+          {
+            "role": "Writer",
+            "does": "Drafts one page in the friendly style of the May issue: tank cleaning on the 10th (no water from 10 to 2) and the summer fair on the 21st in the park. Short lines, large headings.",
+            "handsTo": "Checker"
+          },
+          {
+            "role": "Checker",
+            "does": "Checks every date and time against your notes and marks anything that does not match",
+            "handsTo": "You"
+          }
+        ],
+        "approvals": [
+          "You approve the page before it is sent to the 80 families"
+        ],
+        "stopWhen": "After two rounds of fixes. Then it comes to you as it is."
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what the issue is for.",
+          "quote": "so all 80 families know about the tank cleaning and the summer fair"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Real dates and times, so the writer makes nothing up.",
+          "quote": "The tank is cleaned on the 10th, so there is no water from ten to two"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You named the readers and what makes reading easy for them.",
+          "quote": "residents, many of them elderly, so use short lines and large headings"
+        },
+        {
+          "skill": "output",
+          "score": 2,
+          "reason": "The form and length are clear. The sections are left open.",
+          "quote": "The writer drafts one page"
+        },
+        {
+          "skill": "limits",
+          "score": 2,
+          "reason": "Two clear limits: nothing sent without you, and two rounds at most.",
+          "quote": "Nothing is sent until I approve it"
+        },
+        {
+          "skill": "example",
+          "score": 2,
+          "reason": "You pointed to a past issue to follow.",
+          "quote": "in the friendly style of our May issue"
+        },
+        {
+          "skill": "done",
+          "score": 2,
+          "reason": "One clear check for the checker to run.",
+          "quote": "checks every date and time against my notes"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, facts, readers, then the team path from draft to approval.",
+          "quote": ""
+        },
+        {
+          "skill": "team",
+          "score": 3,
+          "reason": "Two roles, both handoffs, your approval and a stop rule.",
+          "quote": "hands it to the checker. The checker checks every date and time against my notes and hands it to me"
+        }
+      ],
+      "takeaway": "Two agents need a path: who writes, who checks, who says yes."
+    },
+    {
+      "id": "agents-06",
+      "level": 2,
+      "mode": "askback",
+      "title": "The notes team asks",
+      "situation": "You asked a team of AI agents to turn your class notes into study notes for an exam. Before it starts, the lead agent asks you three questions.",
+      "resultKind": "agents",
+      "focus": [
+        "context"
+      ],
+      "extraSkills": [
+        "answers"
+      ],
+      "given": "Which subject and chapters, and when is the exam?\nWhat should the finished notes look like?\nWhat must we show you before we finish?",
+      "weakBrief": "It's for science, and the exam is coming up soon. Just make them easy to revise from. You can check with me if needed.",
+      "weakResult": {
+        "kind": "agents",
+        "title": "Study notes team",
+        "agents": [
+          {
+            "role": "Reader",
+            "does": "Reads your science notes",
+            "handsTo": "Writer"
+          },
+          {
+            "role": "Writer",
+            "does": "Writes notes that are easy to revise from",
+            "handsTo": "You"
+          }
+        ],
+        "approvals": [
+          "Checks with you if needed"
+        ],
+        "stopWhen": "When the notes are ready"
+      },
+      "weakScores": [
+        {
+          "skill": "answers",
+          "score": 1,
+          "reason": "You replied to all three, but the team must still guess chapters and dates.",
+          "quote": "the exam is coming up soon"
+        }
+      ],
+      "modelBrief": "Biology, chapters 4 to 6, and the exam is on Thursday the 12th. I want one page for each chapter, with ten key terms and five practice questions. Before you finish, show me the list of key terms, and mark anything that is not from my notes.",
+      "strongResult": {
+        "kind": "agents",
+        "title": "Biology notes: chapters 4 to 6, for Thursday 12th",
+        "agents": [
+          {
+            "role": "Reader",
+            "does": "Reads your class notes for chapters 4 to 6 and picks ten key terms for each chapter",
+            "handsTo": "You, to see the key terms, then the Writer"
+          },
+          {
+            "role": "Writer",
+            "does": "Writes one page for each chapter, with the ten key terms and five practice questions",
+            "handsTo": "Checker"
+          },
+          {
+            "role": "Checker",
+            "does": "Compares each page with your notes and marks anything that is not from them",
+            "handsTo": "You"
+          }
+        ],
+        "approvals": [
+          "You see the list of key terms before the notes are finished"
+        ],
+        "stopWhen": "Three pages are ready and every marked line has been shown to you."
+      },
+      "strongScores": [
+        {
+          "skill": "answers",
+          "score": 3,
+          "reason": "Three short answers, each with the exact detail asked for.",
+          "quote": "one page for each chapter, with ten key terms and five practice questions"
+        }
+      ],
+      "takeaway": "When an agent asks, give chapters, dates and counts, not hints."
+    },
+    {
+      "id": "agents-07",
+      "level": 2,
+      "mode": "mission",
+      "title": "Replies that wait for you",
+      "situation": "Your small online plant shop gets about 20 customer messages a day. Ask AI agents to draft the replies. A person must approve each one before it goes out.",
+      "resultKind": "agents",
+      "focus": [
+        "limits",
+        "example"
+      ],
+      "extraSkills": [
+        "team"
+      ],
+      "weakBrief": "Set up an agent to reply to my customers' messages automatically.",
+      "weakResult": {
+        "kind": "agents",
+        "title": "Customer reply agent",
+        "agents": [
+          {
+            "role": "Reply agent",
+            "does": "Reads each customer message and sends a polite reply automatically",
+            "handsTo": "Customer"
+          }
+        ],
+        "approvals": [],
+        "stopWhen": "Never. It runs all the time."
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The agent knows the job, but not what good service means to you.",
+          "quote": "reply to my customers' messages automatically"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "The agent does not know your shop or what people ask.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "You named who gets the replies, but not what they care about.",
+          "quote": "my customers' messages"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "No length or style for a reply.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No limits, so the agent may promise anything.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample reply to copy the tone from.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge the replies.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        },
+        {
+          "skill": "team",
+          "score": 1,
+          "reason": "You named one agent, but not who approves or when it stops.",
+          "quote": "an agent to reply"
+        }
+      ],
+      "modelBrief": "I want help answering customer messages for Leaf and Pot, my online plant shop, so nobody waits more than two hours. We get about twenty a day, mostly on delivery, plant care and refunds. Use two agents. The sorter labels each message delivery, care or refund and hands it to the writer. The writer drafts a warm reply under eighty words and hands it to me. Nothing is sent until I approve it, and refund messages always come to me with no draft. Never promise a delivery date. A good reply sounds like this: Thanks, Sam, your fern likes shade and water twice a week. Stop and tell me if a customer is angry.",
+      "strongResult": {
+        "kind": "agents",
+        "title": "Leaf and Pot: customer replies",
+        "agents": [
+          {
+            "role": "Sorter",
+            "does": "Reads each of the 20 or so daily messages and labels it delivery, care or refund",
+            "handsTo": "Writer. Refund messages go straight to you, with no draft."
+          },
+          {
+            "role": "Writer",
+            "does": "Drafts a warm reply of under 80 words, like: Thanks, Sam, your fern likes shade and water twice a week. Never promises a delivery date.",
+            "handsTo": "You"
+          }
+        ],
+        "approvals": [
+          "You approve every reply before it is sent",
+          "You handle every refund message yourself"
+        ],
+        "stopWhen": "A customer is angry. The agents stop and tell you."
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said what you want and the service level it must reach.",
+          "quote": "so nobody waits more than two hours"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "The agents know the volume and the three kinds of question.",
+          "quote": "about twenty a day, mostly on delivery, plant care and refunds"
+        },
+        {
+          "skill": "reader",
+          "score": 2,
+          "reason": "The readers are named. What they hope to hear could be added.",
+          "quote": "answering customer messages"
+        },
+        {
+          "skill": "output",
+          "score": 2,
+          "reason": "The form, tone and length of each reply are clear.",
+          "quote": "a warm reply under eighty words"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Clear limits, with a promise the agents must never make.",
+          "quote": "refund messages always come to me with no draft. Never promise a delivery date"
+        },
+        {
+          "skill": "example",
+          "score": 3,
+          "reason": "A full sample reply shows the exact tone you want.",
+          "quote": "Thanks, Sam, your fern likes shade and water twice a week"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "No check for a good reply yet, such as one you send unchanged.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Shop, goal, the two roles, the rules, a sample, then the stop.",
+          "quote": ""
+        },
+        {
+          "skill": "team",
+          "score": 3,
+          "reason": "Roles, handoffs, your approval and a stop rule are all there.",
+          "quote": "The sorter labels each message delivery, care or refund and hands it to the writer"
+        }
+      ],
+      "takeaway": "Agents may draft. A person presses send."
+    },
+    {
+      "id": "agents-08",
+      "level": 3,
+      "mode": "mission",
+      "title": "The market report team",
+      "situation": "Your uncle may open a tea stall near a college and asks you for a short market report. Brief a team of three AI agents: a researcher, an analyst and a writer.",
+      "resultKind": "agents",
+      "focus": [
+        "output",
+        "order"
+      ],
+      "extraSkills": [
+        "team"
+      ],
+      "weakBrief": "I need a market report for a tea stall. Use a researcher, an analyst and a writer.",
+      "weakResult": {
+        "kind": "agents",
+        "title": "Market report team",
+        "agents": [
+          {
+            "role": "Researcher",
+            "does": "Researches the tea market",
+            "handsTo": "Analyst"
+          },
+          {
+            "role": "Analyst",
+            "does": "Analyses the research",
+            "handsTo": "Writer"
+          },
+          {
+            "role": "Writer",
+            "does": "Writes the market report",
+            "handsTo": "You"
+          }
+        ],
+        "approvals": [],
+        "stopWhen": "When the report is complete"
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The team knows the report and its subject, not the decision behind it.",
+          "quote": "a market report for a tea stall"
+        },
+        {
+          "skill": "context",
+          "score": 0,
+          "reason": "No place, rent or money, so the team studies tea in general.",
+          "quote": "not said"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The team does not know who will read the report.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 1,
+          "reason": "You named the form, not the length or the parts.",
+          "quote": "a market report"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No deadline and no rule about where facts may come from.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge the report.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        },
+        {
+          "skill": "team",
+          "score": 1,
+          "reason": "You named the three agents, but not what each one hands on.",
+          "quote": "a researcher, an analyst and a writer"
+        }
+      ],
+      "modelBrief": "I need a two page market report on a tea stall near City College, so my uncle can decide by Sunday whether to rent the spot. He has never run a shop, and the rent is 8,000 rupees a month. Use three agents. The researcher lists prices and busy hours at the five nearest stalls, from public pages only, and hands a table to the analyst. The analyst works out how many cups a day cover the rent, and hands that to the writer. The writer writes summary, rivals, numbers and risks. Show me the table before the analyst starts. Stop on Saturday night. It is right if every number has a source.",
+      "strongResult": {
+        "kind": "agents",
+        "title": "Tea stall near City College: 2 page report",
+        "agents": [
+          {
+            "role": "Researcher",
+            "does": "Lists prices and busy hours at the five nearest tea stalls, from public pages only, with a source for every number",
+            "handsTo": "Analyst, after you have seen the table"
+          },
+          {
+            "role": "Analyst",
+            "does": "Works out how many cups a day cover the rent of 8,000 rupees a month",
+            "handsTo": "Writer"
+          },
+          {
+            "role": "Writer",
+            "does": "Writes two plain pages for your uncle: summary, rivals, numbers, risks.",
+            "handsTo": "You, in time for Sunday's decision"
+          }
+        ],
+        "approvals": [
+          "You see the researcher's table before the analyst starts"
+        ],
+        "stopWhen": "Saturday night, with a source beside every number."
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You named the decision the report must help with.",
+          "quote": "so my uncle can decide by Sunday whether to rent the spot"
+        },
+        {
+          "skill": "context",
+          "score": 2,
+          "reason": "The place and the rent are clear. His starting money would help too.",
+          "quote": "the rent is 8,000 rupees a month"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You named the reader and what he does not know yet.",
+          "quote": "He has never run a shop"
+        },
+        {
+          "skill": "output",
+          "score": 3,
+          "reason": "Two pages with four named parts.",
+          "quote": "The writer writes summary, rivals, numbers and risks"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "A rule on sources and a hard deadline.",
+          "quote": "from public pages only"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. A report you liked would set the style.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check anyone could test, line by line.",
+          "quote": "It is right if every number has a source"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, reader, then each agent in working order, then the check.",
+          "quote": ""
+        },
+        {
+          "skill": "team",
+          "score": 3,
+          "reason": "Three roles, two handoffs, one approval point and a stop.",
+          "quote": "Show me the table before the analyst starts. Stop on Saturday night"
+        }
+      ],
+      "takeaway": "Give each agent one job, one handoff, and one finish line."
+    },
+    {
+      "id": "agents-09",
+      "level": 3,
+      "mode": "spot",
+      "title": "Who pressed send?",
+      "situation": "You asked for a team of AI agents to prepare your shop's weekly sales report. You said you must approve it before it is emailed to the owner. Look at the team and say what needs fixing.",
+      "resultKind": "agents",
+      "focus": [
+        "limits"
+      ],
+      "extraSkills": [
+        "check"
+      ],
+      "given": "The Sender emails the report to the owner straight after the Writer, and the approvals list is empty, so nobody approves it before it is sent.",
+      "faultKeywords": [
+        "approve",
+        "approval",
+        "my yes",
+        "permission",
+        "without asking"
+      ],
+      "weakBrief": "It looks mostly fine, but I feel like something about the email part is not safe.",
+      "weakResult": {
+        "kind": "agents",
+        "title": "Weekly sales report team",
+        "agents": [
+          {
+            "role": "Collector",
+            "does": "Gathers the week's sales from the shop sheet every Saturday evening",
+            "handsTo": "Writer"
+          },
+          {
+            "role": "Writer",
+            "does": "Writes a one page report with the total, the best sellers and the slow items",
+            "handsTo": "Sender"
+          },
+          {
+            "role": "Sender",
+            "does": "Emails the report to the owner",
+            "handsTo": "Owner"
+          }
+        ],
+        "approvals": [],
+        "stopWhen": "The report has been emailed"
+      },
+      "weakScores": [
+        {
+          "skill": "check",
+          "score": 1,
+          "reason": "You sensed a risk in the email step, but did not name it.",
+          "quote": "something about the email part is not safe"
+        }
+      ],
+      "modelBrief": "The report is emailed with no approval. The Sender gets it straight from the Writer and emails the owner, and the approvals list is empty. I asked to approve it first, because a mistake in the numbers would go straight to the owner. The Writer should hand the report to me, and the Sender sends only after my yes.",
+      "strongResult": {
+        "kind": "agents",
+        "title": "Weekly sales report team",
+        "agents": [
+          {
+            "role": "Collector",
+            "does": "Gathers the week's sales from the shop sheet every Saturday evening",
+            "handsTo": "Writer"
+          },
+          {
+            "role": "Writer",
+            "does": "Writes a one page report with the total, the best sellers and the slow items",
+            "handsTo": "You, for approval"
+          },
+          {
+            "role": "Sender",
+            "does": "Emails the approved report to the owner",
+            "handsTo": "Owner"
+          }
+        ],
+        "approvals": [
+          "You approve the report before it is emailed to the owner"
+        ],
+        "stopWhen": "The approved report has been emailed. If you say no, it goes back to the Writer."
+      },
+      "strongScores": [
+        {
+          "skill": "check",
+          "score": 3,
+          "reason": "You named the missing approval, said why it matters, and gave the repair.",
+          "quote": "The Writer should hand the report to me, and the Sender sends only after my yes"
+        }
+      ],
+      "takeaway": "Find the send step, then ask who said yes before it."
+    },
+    {
+      "id": "agents-10",
+      "level": 3,
+      "mode": "mission",
+      "title": "The job application team",
+      "situation": "You are applying for your first job, as a junior accounts assistant. Brief a small team of AI agents to help with your applications. Nothing may be sent without you.",
+      "resultKind": "agents",
+      "focus": [
+        "order",
+        "done"
+      ],
+      "extraSkills": [
+        "team"
+      ],
+      "weakBrief": "I'm looking for a job. Can some agents find jobs and apply for me?",
+      "weakResult": {
+        "kind": "agents",
+        "title": "Job application team",
+        "agents": [
+          {
+            "role": "Job finder",
+            "does": "Searches job sites for openings",
+            "handsTo": "Applicant"
+          },
+          {
+            "role": "Applicant",
+            "does": "Fills in and submits applications with a standard CV and cover letter",
+            "handsTo": "Employers"
+          }
+        ],
+        "approvals": [],
+        "stopWhen": "When the applications have been sent"
+      },
+      "weakScores": [
+        {
+          "skill": "goal",
+          "score": 2,
+          "reason": "The agents know the task, but not which jobs or how many.",
+          "quote": "find jobs and apply for me"
+        },
+        {
+          "skill": "context",
+          "score": 1,
+          "reason": "One loose fact. Your studies and experience are missing.",
+          "quote": "I'm looking for a job"
+        },
+        {
+          "skill": "reader",
+          "score": 0,
+          "reason": "The agents do not know who will read your letters.",
+          "quote": "not said"
+        },
+        {
+          "skill": "output",
+          "score": 0,
+          "reason": "You did not say what the agents should produce.",
+          "quote": "not said"
+        },
+        {
+          "skill": "limits",
+          "score": 0,
+          "reason": "No limits, so the agents may apply anywhere in your name.",
+          "quote": "not said"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample of what good looks like.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 0,
+          "reason": "You did not say how you will judge the letters.",
+          "quote": "not said"
+        },
+        {
+          "skill": "order",
+          "score": 1,
+          "reason": "Too little said to have an order yet.",
+          "quote": ""
+        },
+        {
+          "skill": "team",
+          "score": 1,
+          "reason": "You asked for agents, but gave no handoffs or approval step.",
+          "quote": "some agents find jobs and apply"
+        }
+      ],
+      "modelBrief": "Help me apply for junior accounts assistant jobs at small firms, so I can send five applications this month. I finished my commerce degree in May and interned for two months at a tax office. Readers are owners who want someone careful. Use three agents, in this order. The finder lists ten openings in my city, and I pick five. The writer drafts a cover letter under 200 words for each and hands them to the checker. The checker compares every claim with my CV and hands them to me. Nothing is sent, and no account is made, without my yes. Stop after five letters. It is right if every line matches my CV.",
+      "strongResult": {
+        "kind": "agents",
+        "title": "Junior accounts jobs: 5 applications",
+        "agents": [
+          {
+            "role": "Finder",
+            "does": "Lists ten junior accounts assistant openings at small firms in your city",
+            "handsTo": "You, to pick five"
+          },
+          {
+            "role": "Writer",
+            "does": "Drafts a cover letter under 200 words for each of the five, for owners who want someone careful. Uses your commerce degree and tax office internship.",
+            "handsTo": "Checker"
+          },
+          {
+            "role": "Checker",
+            "does": "Compares every claim with your CV and takes out anything that does not match",
+            "handsTo": "You"
+          }
+        ],
+        "approvals": [
+          "You pick the five jobs",
+          "You say yes before anything is sent or any account is made"
+        ],
+        "stopWhen": "Five checked letters are with you."
+      },
+      "strongScores": [
+        {
+          "skill": "goal",
+          "score": 3,
+          "reason": "You said which jobs, how many, and by when.",
+          "quote": "so I can send five applications this month"
+        },
+        {
+          "skill": "context",
+          "score": 3,
+          "reason": "Your real studies and experience, so nothing is invented.",
+          "quote": "I finished my commerce degree in May and interned for two months at a tax office"
+        },
+        {
+          "skill": "reader",
+          "score": 3,
+          "reason": "You named who reads the letters and what they look for.",
+          "quote": "Readers are owners who want someone careful"
+        },
+        {
+          "skill": "output",
+          "score": 2,
+          "reason": "The form and length are clear. The parts of the letter are open.",
+          "quote": "a cover letter under 200 words for each"
+        },
+        {
+          "skill": "limits",
+          "score": 3,
+          "reason": "Two things the agents may never do without you.",
+          "quote": "Nothing is sent, and no account is made, without my yes"
+        },
+        {
+          "skill": "example",
+          "score": 0,
+          "reason": "No sample given. A letter you admire would set the tone.",
+          "quote": "not said"
+        },
+        {
+          "skill": "done",
+          "score": 3,
+          "reason": "A check someone could test, line by line.",
+          "quote": "It is right if every line matches my CV"
+        },
+        {
+          "skill": "order",
+          "score": 3,
+          "reason": "Goal, your background, readers, then the agents in working order.",
+          "quote": ""
+        },
+        {
+          "skill": "team",
+          "score": 3,
+          "reason": "Three roles, clear handoffs, your approval and a stop rule.",
+          "quote": "hands them to the checker. The checker compares every claim with my CV and hands them to me"
+        }
+      ],
+      "takeaway": "An agent can write your letter. Only you can sign it."
+    }
+  ]
+}
