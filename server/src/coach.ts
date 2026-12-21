@@ -28,6 +28,9 @@ export type Deps = {
   globalDailyLimit?: number;
   today?: () => string;
   log?: (line: string) => void;
+  // A signed-in account: tries are counted for the person, with their plan's limit,
+  // instead of for the phone.
+  who?: { key: string; limit: number };
 };
 
 const utcDay = () => new Date().toISOString().slice(0, 10);
@@ -60,14 +63,14 @@ async function askOnce(provider: Provider, req: CoachRequest, system: string, us
 }
 
 export async function coach(body: unknown, deps: Deps): Promise<{ status: number; reply: CoachReply }> {
-  const limit = deps.dailyLimit ?? DAILY_LIMIT;
+  const limit = deps.who?.limit ?? deps.dailyLimit ?? DAILY_LIMIT;
   const day = (deps.today ?? utcDay)();
   const log = deps.log ?? (() => {});
 
   const req = parseRequest(body);
   if (typeof req === 'string') return { status: 400, reply: { ok: false, error: 'bad_request', message: req } };
 
-  const deviceKey = `${day}:${req.deviceId}`;
+  const deviceKey = `${day}:${deps.who?.key ?? req.deviceId}`;
   const globalKey = `${day}:all`;
 
   const taken = await deps.counter.take(deviceKey, limit);
@@ -114,7 +117,7 @@ export async function coach(body: unknown, deps: Deps): Promise<{ status: number
 }
 
 export async function quotaFor(deviceId: string, deps: Deps): Promise<Quota> {
-  const limit = deps.dailyLimit ?? DAILY_LIMIT;
-  const used = await deps.counter.peek(`${(deps.today ?? utcDay)()}:${deviceId}`);
+  const limit = deps.who?.limit ?? deps.dailyLimit ?? DAILY_LIMIT;
+  const used = await deps.counter.peek(`${(deps.today ?? utcDay)()}:${deps.who?.key ?? deviceId}`);
   return { used: Math.min(used, limit), limit };
 }

@@ -1,0 +1,10 @@
+# Copy to .dev.vars for local runs. Never commit .dev.vars.
+# DEV_AUTH=1 returns the sign-in code in the reply instead of emailing it.
+# It only works while RESEND_API_KEY is empty. Never set it on the live Worker.
+DEV_AUTH=1
+PEPPER=change-me-to-long-random-text
+ADMIN_TOKEN=change-me-too
+# GROQ_API_KEY=
+# RESEND_API_KEY=
+# DODO_API_KEY=
+# DODO_WEBHOOK_SECRET=

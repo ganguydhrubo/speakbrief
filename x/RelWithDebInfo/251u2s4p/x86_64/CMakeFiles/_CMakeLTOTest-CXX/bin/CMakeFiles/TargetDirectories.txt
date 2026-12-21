@@ -1,0 +1,4 @@
+C:/sb/x/RelWithDebInfo/251u2s4p/x86_64/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/foo.dir
+C:/sb/x/RelWithDebInfo/251u2s4p/x86_64/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/boo.dir
+C:/sb/x/RelWithDebInfo/251u2s4p/x86_64/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/edit_cache.dir
+C:/sb/x/RelWithDebInfo/251u2s4p/x86_64/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/rebuild_cache.dir
