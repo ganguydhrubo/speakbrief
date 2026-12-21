@@ -11,5 +11,9 @@
     "@cloudflare/workers-types": "latest",
     "typescript": "~6.0.3",
     "wrangler": "^4.176.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261216.1": true,
+    "esbuild@0.28.2": true
   }
 }

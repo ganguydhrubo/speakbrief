@@ -1,0 +1,48 @@
+// Ink and saffron: a deep ink ground with one warm accent. Every text pair used in the app
+// meets WCAG AA (4.5:1); the ratios are checked in palette.test.ts.
+export const palettes = {
+  light: {
+    ground: '#FBF7F0',
+    card: '#FFFFFF',
+    sunk: '#F1EADD',
+    ink: '#14213D',
+    soft: '#4E5872',
+    line: '#DDD3C2',
+    accent: '#9A4508',
+    onAccent: '#FFFFFF',
+    accentSoft: '#FCE9D2',
+    good: '#17694A',
+    goodSoft: '#DDF1E7',
+    mid: '#7A4F00',
+    midSoft: '#FBEBC4',
+    low: '#5F6675',
+    lowSoft: '#E9E6E0',
+    before: '#5B6478',
+    hero: '#14213D',
+    onHero: '#FBF7F0',
+    onHeroSoft: '#C7CEDF',
+  },
+  dark: {
+    ground: '#0C1322',
+    card: '#172238',
+    sunk: '#101A2D',
+    ink: '#F4EFE6',
+    soft: '#AEB7CC',
+    line: '#2B3852',
+    accent: '#FFB454',
+    onAccent: '#1B1204',
+    accentSoft: '#3A2A12',
+    good: '#6FDDA8',
+    goodSoft: '#15382B',
+    mid: '#F5C76B',
+    midSoft: '#3B2F12',
+    low: '#9AA3B8',
+    lowSoft: '#232E45',
+    before: '#AEB7CC',
+    hero: '#1D2B49',
+    onHero: '#F4EFE6',
+    onHeroSoft: '#B9C2D8',
+  },
+} as const;
+
+export type Palette = { [K in keyof typeof palettes.light]: string };
