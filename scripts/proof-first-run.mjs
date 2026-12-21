@@ -81,7 +81,7 @@ swipeUp();
 await snap('side-by-side-results');
 await tap('Hear a model brief');
 
-await waitFor('A model brief');
+await waitFor('Listen');
 await snap('model-brief');
 await tap('Finish');
 
