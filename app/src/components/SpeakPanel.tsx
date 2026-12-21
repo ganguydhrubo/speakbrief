@@ -59,7 +59,8 @@ export function SpeakPanel({ value, onText, placeholder }: { value: string; onTe
     else speech.start(value);
   };
 
-  const shown = listening ? cleanForDisplay(value, locale) : value;
+  // Filler sounds are tidied in what is shown. What is sent for scoring is what was really said.
+  const shown = cleanForDisplay(value, locale);
   const problemText = speech.problem ? S.errors[speech.problem] : null;
 
   return (

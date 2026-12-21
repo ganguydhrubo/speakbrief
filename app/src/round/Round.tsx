@@ -11,7 +11,7 @@ import { PartsMeter, ScoreDial } from '../components/Meter.tsx';
 import { ResultView } from '../components/ResultView.tsx';
 import { SpeakPanel } from '../components/SpeakPanel.tsx';
 import { nextLesson, type Lesson } from '../content.ts';
-import { NOT_SAID, briefScore, levelFor, wantedSkills, wordCount, type Result, type SkillScore } from '../core.ts';
+import { NOT_SAID, briefScore, cleanForDisplay, levelFor, wantedSkills, wordCount, type Result, type SkillScore } from '../core.ts';
 import { dayOf, finishRound, xpFor } from '../progress.ts';
 import { getState, setState, useStore } from '../store.ts';
 import { APP_NAME, S, SKILL_ASKS, SKILL_NAMES, fill } from '../strings.ts';
@@ -143,7 +143,7 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
           </Row>
           <Card tone="hero">
             <Label color={c.onHeroSoft}>{S.round.mission}</Label>
-            <Txt v="title" color={c.onHero} style={{ marginTop: space.s }}>
+            <Txt v="heading" color={c.onHero} style={{ marginTop: space.s, fontSize: 22, lineHeight: 30 }}>
               {lesson.situation}
             </Txt>
           </Card>
@@ -262,6 +262,7 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
           <Txt v="heading" style={{ textAlign: 'center' }} accessibilityLiveRegion="polite">
             {getState().settings.coachUrl ? S.round.thinking : S.round.thinkingPhone}
           </Txt>
+          <SlowNote />
         </View>
       </Screen>
     );
@@ -273,7 +274,7 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
       <Screen header={header} footer={<Button title={S.round.seeGap} onPress={() => setStep('gap')} />}>
         <Animated.View entering={FadeInDown.duration(420)} style={{ gap: space.l }}>
           <Txt v="title">{S.round.resultTitle}</Txt>
-          <Quote text={firstText} />
+          <Quote text={cleanForDisplay(firstText, locale)} />
           <ResultView result={first.coach.result} />
           <SourceNote text={note(first)} live={first.source === 'live'} />
         </Animated.View>
@@ -363,7 +364,7 @@ export function Round({ lesson, firstRun }: { lesson: Lesson | null; firstRun?: 
         header={header}
         footer={
           firstRun ? (
-            <Button title={S.setup.done} onPress={() => router.replace('/setup')} />
+            <Button title={S.round.goOn} onPress={() => router.replace('/setup')} />
           ) : (
             <>
               {next ? <Button title={S.round.next} onPress={() => router.replace({ pathname: '/round/[id]', params: { id: next.id } })} /> : !lesson ? <Button title={S.free.again} onPress={() => router.replace('/free')} /> : null}
@@ -479,6 +480,21 @@ function Thinking() {
         <ThinkingDot key={i} delay={i * 160} color={c.accent} />
       ))}
     </Row>
+  );
+}
+
+// On a weak network the wait can be long; say so rather than leave the learner guessing.
+function SlowNote() {
+  const { c } = useTheme();
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setSlow(true), 6000);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <Txt color={c.soft} style={{ textAlign: 'center', minHeight: 50 }} accessibilityLiveRegion="polite">
+      {slow ? S.round.slow : ''}
+    </Txt>
   );
 }
 

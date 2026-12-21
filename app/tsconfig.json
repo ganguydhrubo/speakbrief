@@ -24,6 +24,7 @@
     "node_modules",
     "android",
     "ios",
-    "../shared/*.test.ts"
+    "../shared/*.test.ts",
+    "src/*.test.ts"
   ]
 }

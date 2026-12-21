@@ -12,7 +12,7 @@ export type Source = 'live' | 'phone' | 'fallback' | 'limit';
 
 export type Coached = { coach: CoachResponse; source: Source; quota: Quota | null };
 
-const TIMEOUT_MS = 30_000;
+const TIMEOUT_MS = 20_000;
 
 async function fetchWithTimeout(url: string, init: RequestInit, ms: number): Promise<Response> {
   const stop = new AbortController();
